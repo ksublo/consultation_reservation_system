@@ -14,14 +14,15 @@ Tento záznam zachycuje provedení **metody B — strukturovaného rozhovoru a p
 
 | Položka | Záznam |
 |---|---|
-| Datum, čas a časové pásmo | 5. 12. 2026 (sobota); rezervace vytvořena v 18:33:10 Europe/Budapest; začátek sezení je v evidenci testu. |
-| Testovaná verze — commit/tag | Zaznamenáno v evidenci testovacího sezení. |
+| Datum, čas a časové pásmo | 5. 12. 2026 (sobota); rezervace vytvořena v 18:33:10 Europe/Budapest. Přesný začátek sezení nebyl zaznamenán. |
+| Commit záznamu C12 | [`38d32948951f013ced8a04fccd5a795b5465b519`](https://github.com/ksublo/consultation_reservation_system/commit/38d32948951f013ced8a04fccd5a795b5465b519), PR #78; commit byl vytvořen v 19:30 Europe/Budapest. |
+| Verze aplikace spuštěná během sezení | Samostatný commit/tag aplikace ze sezení zaznamenán nebyl. Commit výše přidává dokumentaci C12 a její frontendové zobrazení; sám o sobě tedy nedokládá přesný zdrojový snapshot spuštěné aplikace. |
 | Anonymní označení | P1; jméno se v tomto záznamu neuvádí. |
 | Role účastníka | Student. |
 | Vztah k cílovému uživateli | Cílový uživatel — student provádějící rezervaci konzultace. |
 | Předchozí zkušenost s aplikací a podobnými systémy | Aplikaci před testem neznal; na univerzitě běžně domlouvá konzultace e-mailem. |
 | Souhlas s účastí | Ano, potvrzeno moderátorem. |
-| Rozhraní a zařízení | Zaznamenáno v evidenci testovacího sezení. |
+| Rozhraní a zařízení | Jazyk rozhraní, prohlížeč a zařízení nebyly zaznamenány. |
 | Testovací prostředí | Test aplikace proběhl lokálně; readback rezervace proběhl proti PostgreSQL databázi. |
 | Testovací data | Pondělí 7. 12. 2026, 14:00–14:30 Europe/Budapest, učitel Karel Černý; slot `67c22312-963d-48f2-a116-9c66cab42111`, před rezervací aktivní a volný; dostupnost a tříhodinová hranice ověřeny. |
 
@@ -87,7 +88,8 @@ Interpretace nesmí zaměnit názor účastníka za technický důkaz ani techni
 
 - [x] Zúčastnil se člověk mimo tým, který aplikaci dosud neznal.
 - [x] Účastník souhlasil; v záznamu není jeho jméno ani zbytečné osobní údaje.
-- [x] Testovaná verze a podmínky sezení jsou zaznamenány v evidenci.
+- [x] Commit související se záznamem C12 je uveden výše.
+- [ ] Přesný začátek sezení, jazyk rozhraní, prohlížeč a zařízení nebyly zaznamenány; známé datum a čas vytvoření rezervace jsou uvedeny výše.
 - [x] Byly zachovány všechny čtyři připravené protokoly C11 A–D.
 - [x] Skutečný výsledek sondy byl ověřen vůči uloženému stavu.
 - [x] Odpovědi, pozorování, interpretace, rozhodnutí a omezení jsou od sebe rozlišené.

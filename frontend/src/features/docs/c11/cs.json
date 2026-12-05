@@ -8,7 +8,7 @@
         {
           "type": "note",
           "variant": "info",
-          "content": "PŘIPRAVENO / NOT RUN znamená: příprava C11 je hotová, vlastní studie C12 ještě neproběhla. Zadání požaduje vyplněné protokoly A–D, ale výslovně ponechává skutečné výsledky prázdné. Níže jsou konkrétní úlohy, otázky, karty, kritéria a ověření. NOT RUN se týká pouze budoucích pozorování, časů, výroků a výsledků; nejde o chybějící plán."
+          "content": "Plán C11 je připraven; metoda B byla provedena a je zaznamenána v C12. Prázdné záznamy A, C a D zůstávají NOT RUN. Jejich šablony jsou zachovány jako protokoly a neznamenají, že sezení metody B neproběhlo."
         },
         {
           "type": "paragraph",
@@ -437,18 +437,18 @@
               "done": true
             },
             {
-              "label": "Zapsaná metoda vybraná vyučujícím pro C12 — NOT RUN",
-              "done": false
+              "label": "Vybraná metoda B a její výsledek jsou zaznamenány v C12",
+              "done": true
             },
             {
-              "label": "Pozorování účastníka a skutečné readbacky — NOT RUN",
-              "done": false
+              "label": "Metody A, C a D zůstávají neprovedené — NOT RUN",
+              "done": true
             }
           ]
         },
         {
           "type": "paragraph",
-          "content": "Dokončené kontroly hodnotí **plán**, nikoliv výsledek validace produktu. Poslední dvě položky záměrně zůstávají otevřené pro C12. Úplné karty účastníka, SQL readbacky a prázdné formuláře jsou v `docs/C11_validation_plan.md`."
+          "content": "Kontroly hodnotí úplnost plánu a správné propojení na provedenou metodu B. Záznam této metody a readback jsou v C12; prázdné protokoly A, C a D zůstávají NOT RUN."
         }
       ]
     }

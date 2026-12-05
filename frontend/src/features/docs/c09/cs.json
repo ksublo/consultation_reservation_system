@@ -19,23 +19,23 @@
             ],
             [
               "Testovaný zdroj",
-              "Commit main@dab241327841908d39a442b909f3b79cf977727e (5. 12. 2026), čistý pracovní strom; C08 implementace je v 3a49a89, shodná se zdrojovým stromem a5cf9d9."
+              "Historický backend/Compose ověřovací commit main@dab241327841908d39a442b909f3b79cf977727e (5. 12. 2026); frontend a audit byly ověřeny na main@69d9c2ab6696d70a5ea0eaeef593e22983961058. C08 implementace je v 3a49a89, shodná se zdrojovým stromem a5cf9d9."
             ],
             ["Baseline", "main@99210f0; před změnou Flyway V14."],
             [
               "Kandidát",
-              "Aktuální kandidát: main@dab241327841908d39a442b909f3b79cf977727e; package-lock.json aktualizován a ověřen 5. 12. 2026."
+              "Historický C09 kandidát: main@69d9c2ab6696d70a5ea0eaeef593e22983961058. Aktuální pracovní strom obsahuje následné bezpečnostní opravy a dosud nemá finální commit."
             ],
             [
               "Rozhodnutí",
-              "READY pro ověřený rozsah C09 — backendová sada a Compose procházejí na uvedeném SHA, včetně souběžného testu schedulerů a měření zpoždění storna. Tým přijímá kontrolu logů; samostatné provozní alerty pro toto vydání nejsou požadované."
+              "Historický kandidát na uvedeném SHA byl READY pro vyhodnocený rozsah. Následné opravy prošly kompletní backendovou sadou 57/57, frontendovými kontrolami a izolovanými Compose/runtime testy na aktuálním pracovním stromu. Rozhodnutí zůstává CONDITIONAL, dokud nebude ověřený pracovní strom commitnut a identifikován jako konečná revize."
             ]
           ]
         },
         {
           "type": "note",
           "variant": "warning",
-          "content": "TC-C08-02 baseline test byl 22. 11. 2026 dokončen a vytvoření i dostupnost nyní používají stejnou uzavřenou tříhodinovou hranici. Dne 5. 12. 2026 prošla celá backendová sada 50/50 a Docker Compose byl sestaven a spuštěn na commitu dab241327841908d39a442b909f3b79cf977727e. Souběh dvou schedulerů je integračně otestován. Tým přijímá sledování zpoždění přes logy a samostatné provozní alerty pro toto vydání nepožaduje. Rozhodnutí je READY pro ověřený rozsah C09."
+          "content": "Historické ověření C09 je vázáno na uvedené commity a READY záznam se na pozdější opravy nevztahuje. Na aktuálním pracovním stromu prošly frontendové testy 20/20, typecheck, build a kompletní backendová sada 57/57 (Java 21.0.12, izolovaná PostgreSQL 17.11, Flyway V16); lint má 0 chyb a jedno dříve existující varování. Izolovaný Compose/runtime smoke ověřil migrace, tvorbu termínu, rezervaci PENDING a ochranu notifikací. Rozhodnutí zůstává CONDITIONAL, dokud nebude ověřený pracovní strom commitnut a identifikován jako konečná revize."
         }
       ]
     },

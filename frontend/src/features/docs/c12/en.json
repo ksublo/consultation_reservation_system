@@ -36,16 +36,26 @@
           "rows": [
             [
               "Date, time and time zone",
-              "5 Dec 2026 (Saturday); reservation created at 18:33:10 Europe/Budapest; session start time is in the session evidence"
+              "5 Dec 2026 (Saturday); reservation created at 18:33:10 Europe/Budapest. The exact session start time was not recorded."
             ],
-            ["Tested commit/tag", "Recorded in the session evidence."],
+            [
+              "Commit recording C12",
+              "38d32948951f013ced8a04fccd5a795b5465b519 (PR #78), created 5 Dec 2026 at 19:30 Europe/Budapest."
+            ],
+            [
+              "Application version running during the session",
+              "A separate application commit/tag from the session was not recorded. The C12 commit adds the validation record and its frontend presentation; by itself it does not identify the exact source snapshot used to run the application."
+            ],
             ["Anonymous code and participant role", "P1 — student, target user."],
             [
               "Target user or proxy; previous experience",
               "Target user; unfamiliar with the application; usually arranges university consultations by email."
             ],
             ["Participant consent", "Yes, confirmed by the moderator."],
-            ["Interface language, browser and device", "Recorded in the session evidence."],
+            [
+              "Interface language, browser and device",
+              "The interface language, browser and device were not recorded."
+            ],
             [
               "Local environment and test data",
               "Application testing was performed locally; the database readback used PostgreSQL."
@@ -260,7 +270,8 @@
           "rows": [
             ["Participant outside the team and unfamiliar with the app", "Complete"],
             ["Consent and anonymization", "Complete"],
-            ["Tested version and session conditions recorded", "Complete — session evidence"],
+            ["Commit associated with the C12 record included", "Complete — 38d32948951f013ced8a04fccd5a795b5465b519"],
+            ["Exact start time, interface language, browser and device recorded", "Not recorded"],
             ["C11 protocols A–D preserved", "Complete"],
             ["Readback of persisted state", "Complete — regular database"],
             [

@@ -36,16 +36,26 @@
           "rows": [
             [
               "Datum, čas a časové pásmo",
-              "5. 12. 2026 (sobota); rezervace vytvořena v 18:33:10 Europe/Budapest; začátek sezení je v evidenci testu"
+              "5. 12. 2026 (sobota); rezervace vytvořena v 18:33:10 Europe/Budapest. Přesný začátek sezení nebyl zaznamenán."
             ],
-            ["Testovaný commit/tag", "Zaznamenáno v evidenci testovacího sezení."],
+            [
+              "Commit záznamu C12",
+              "38d32948951f013ced8a04fccd5a795b5465b519 (PR #78), vytvořen 5. 12. 2026 v 19:30 Europe/Budapest."
+            ],
+            [
+              "Verze aplikace spuštěná během sezení",
+              "Samostatný commit/tag aplikace nebyl zaznamenán. Commit C12 přidává dokumentaci a její frontendové zobrazení; sám o sobě nedokládá přesný zdrojový snapshot spuštěné aplikace."
+            ],
             ["Anonymní kód a role účastníka", "P1 — student, cílový uživatel."],
             [
               "Cílový uživatel nebo proxy; předchozí zkušenost",
               "Cílový uživatel; aplikaci před testem neznal, konzultace běžně domlouvá e-mailem."
             ],
             ["Souhlas účastníka", "Ano, potvrzeno moderátorem."],
-            ["Jazyk rozhraní, prohlížeč a zařízení", "Zaznamenáno v evidenci testovacího sezení."],
+            [
+              "Jazyk rozhraní, prohlížeč a zařízení",
+              "Jazyk rozhraní, prohlížeč a zařízení nebyly zaznamenány."
+            ],
             [
               "Lokální prostředí a testovací data",
               "Testování aplikace proběhlo lokálně; databázový readback proběhl v PostgreSQL."
@@ -260,7 +270,8 @@
           "rows": [
             ["Účastník mimo tým, aplikaci předem neznal", "Splněno"],
             ["Souhlas a anonymizace", "Splněno"],
-            ["Testovaná verze a podmínky sezení zaznamenány", "Splněno — evidence sezení"],
+            ["Commit související se záznamem C12 uveden", "Splněno — 38d32948951f013ced8a04fccd5a795b5465b519"],
+            ["Přesný začátek, jazyk rozhraní, prohlížeč a zařízení zaznamenány", "Nezaznamenáno"],
             ["Protokoly C11 A–D zachovány", "Splněno"],
             ["Readback skutečného uloženého stavu", "Splněno — běžná databáze"],
             ["Odpovědi, pozorování a technické důkazy rozlišené", "Splněno"],

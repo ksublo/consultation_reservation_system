@@ -1,13 +1,13 @@
 # C11 — Validation plan
 
-- Status: **PREPARED / NOT RUN**
+- Status: **PLAN PREPARED; METHOD B EXECUTED (see C12); methods A, C and D NOT RUN**
 - Plan version: `C11-plan-v2`
 - Tracking issue: [#75](https://github.com/ksublo/consultation_reservation_system/issues/75)
 - Planning baseline: `ebcc5fd177155d5fb95bff4d6c2e2322d105fab2`
 
-This document prepares four validation approaches for the existing Consultation Reservation System. It contains protocols and blank records, not experimental results. Every result remains **NOT RUN** until C12 selects and executes a method.
+This document prepares four validation approaches for the existing Consultation Reservation System. Method B was selected and executed as documented in C12. The plan's blank records for methods A, C and D remain **NOT RUN**; their presence does not negate the separately recorded method B result.
 
-**C11 preparation is complete; C12 execution is pending.** The assignment and its worked example explicitly require actual observations to remain empty. `NOT RUN` in a recording form is therefore intentional, not a missing scenario or acceptance criterion. All tasks, questions, starting conditions, evidence checks and interpretation rules below are prepared. Participant quotations, elapsed times and study conclusions can only be filled from a real session.
+**C11 preparation is complete; method B execution is recorded in C12.** The assignment's blank forms remain unchanged as reusable protocols. Their `NOT RUN` cells apply only to methods A, C and D; method B observations and conclusions are in `docs/C12_validation_execution_template.md`. Do not treat blank plan forms as evidence that the C12 session did not occur.
 
 ### Session procedure and recording rules
 
@@ -263,7 +263,7 @@ Do not execute a method until the instructor selects it and the team records the
 - [x] The environment is isolated and has a targeted reset procedure.
 - [x] Every method states its limits and the proxy limitation.
 - [x] Blank records contain `NOT RUN`; there are no fabricated findings or `PASS` claims.
-- [ ] Instructor-selected C12 method recorded — **NOT RUN / not selected in C11**.
-- [ ] Actual participant observations and readbacks — **NOT RUN**.
+- [x] C12 method selected and recorded — **B, structured interview and product use; executed 5 Dec 2026.** See `docs/C12_validation_execution_template.md`.
+- [x] Actual participant observations and private readback recorded in C12. The C11 A–D cards and blank protocol tables remain the reusable plan templates.
 
-The checked items describe review of this plan, not validation results. The two unchecked items intentionally remain for C12.
+The checked planning items describe review of this plan. Execution results belong to the separate C12 record; do not treat blank A, C or D protocols as executed.

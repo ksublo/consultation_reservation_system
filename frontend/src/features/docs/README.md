@@ -27,6 +27,8 @@ docs/
   c11/en.json
   c12/cs.json
   c12/en.json
+  final/cs.json
+  final/en.json
 ```
 
 Every file contains one document with `title` and `sections`. Each section has
@@ -68,10 +70,12 @@ rejections into technical errors.
 
 C11 presents the prepared product-validation plan from
 `docs/C11_validation_plan.md`. Keep all four A–D protocols aligned with the real
-seed data and lifecycle, preserve the participant/private-protocol separation,
-and leave every actual observation and result as `NOT RUN` until C12.
+seed data and lifecycle and preserve the participant/private-protocol separation.
 
-C12 presents the execution record template selected from the C11 protocols.
-Keep its Czech and English copies aligned with the standalone working form at
-`docs/C12_validation_execution_template.md`; retain `NOT RUN` until a real
-participant session has been completed and independently read back.
+C12 presents the completed method B execution record. Keep its Czech and English
+copies aligned with `docs/C12_validation_execution_template.md` and preserve the
+documented OFFLINE deviation from the planned ONLINE probe.
+
+Final presents the filled submission index from the project-root
+`SUBMISSION.md`. Keep its Czech and English copies aligned with that file and the
+submission instructions in `Final_Project_Submission_CZ_EN.md`.

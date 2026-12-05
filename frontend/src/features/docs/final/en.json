@@ -1,0 +1,257 @@
+{
+  "title": "Final submission · Consultify",
+  "sections": [
+    {
+      "id": "identification",
+      "title": "Identification and run instructions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": "Consultify — university consultation reservation system. Team members: Fatima Tangatarova (tan0075) and Kseniia Blokhina (blo0021). Repository: https://github.com/ksublo/consultation_reservation_system."
+        },
+        {
+          "type": "paragraph",
+          "content": "From the project root, run docker compose up --build. See README.md and DOCKER.md. Frontend commands are in frontend/package.json; on Windows, backend tests can be run with backend/mvnw.cmd test."
+        },
+        {
+          "type": "note",
+          "variant": "warning",
+          "content": "The checked-out baseline was main@0a58dd7086dc1cb7546b3cad1bc3af92d3c2b892. This index and the FINAL section follow that revision; replace the revision with the actual final commit before packaging and ensure the ZIP contains that same revision."
+        }
+      ]
+    },
+    {
+      "id": "product-status",
+      "title": "Product status",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Function",
+            "Specified",
+            "Designed",
+            "Implemented",
+            "Verified",
+            "Evidence / limitation"
+          ],
+          "rows": [
+            [
+              "Create Reservation",
+              "YES",
+              "YES",
+              "YES",
+              "YES",
+              "C02 OP-01 / REQ-01; ReservationService.create and backend tests; C09 evidence."
+            ],
+            [
+              "Check Availability",
+              "YES",
+              "YES",
+              "YES",
+              "YES",
+              "C02 OP-02 / REQ-02; availability API, three-hour boundary and C08 tests."
+            ],
+            [
+              "Confirm Reservation",
+              "YES",
+              "YES",
+              "YES",
+              "YES",
+              "C02 OP-05 / REQ-05; slot owner approves; details below."
+            ],
+            [
+              "Cancel Reservation",
+              "YES",
+              "YES",
+              "YES",
+              "YES",
+              "C02 OP-04 / REQ-04; authorization, lifecycle, history and persistence tests."
+            ],
+            [
+              "Approval workflow v0.2",
+              "YES",
+              "YES",
+              "YES",
+              "YES",
+              "A new request is PENDING; the teacher confirms it. C12 verified request creation, not the subsequent approval."
+            ],
+            [
+              "Business rules / invariants",
+              "YES",
+              "YES",
+              "YES",
+              "YES within stated scope",
+              "Active reservations prevent double booking; the slot owner approves; expiry and cutoff are covered by C08/C09 evidence."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": "Test results are tied to the versions and dates stated in docs/C09_release_candidate.md; they are not automatically results for a newer final commit."
+        }
+      ]
+    },
+    {
+      "id": "feature-evidence",
+      "title": "Completed functionality: teacher approval",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": "A student submits a request for a consultation slot. It remains PENDING until the teacher who owns the slot approves it, changing it to CONFIRMED. The server checks identity, authorization and valid state, then records the lifecycle transition."
+        },
+        {
+          "type": "table",
+          "headers": ["Traceability step", "Existing evidence and exact locator"],
+          "rows": [
+            [
+              "Requirements and scenarios",
+              "frontend/src/features/docs/c02/cs.json and en.json: c02-approve, c02-3 through c02-6, c02-8; docs/evidence-and-evolution.md, Evidence C02."
+            ],
+            [
+              "Use case, state and rules",
+              "frontend/src/features/docs/c02/; docs/intent-and-change.md; docs/architecture-and-decisions.md, C05 Detailed Design."
+            ],
+            [
+              "Architecture and ADR",
+              "docs/architecture-and-decisions.md: C03 AS-IS and ADR-01, including the 2026-10-26 follow-up."
+            ],
+            [
+              "Sequence and lifecycle diagrams",
+              "docs/diagrams/c05-approval-sequence.svg and docs/diagrams/c05-reservation-lifecycle.dot."
+            ],
+            [
+              "Detailed design",
+              "docs/architecture-and-decisions.md: C05 Detailed Design, OP-05 / REQ-05."
+            ],
+            [
+              "Implementation",
+              "backend/src/main/java/consultation_reservation_backend/service/ReservationService.java, method approve; related domain and notification/history services in the same source tree."
+            ],
+            [
+              "Tests",
+              "backend/src/test/java/consultation_reservation_backend/ReservationApprovalDesignTests.java, ReservationApprovalPersistenceTests.java, ReservationAuthorizationTests.java and ReservationExpiryPersistenceTests.java."
+            ],
+            [
+              "Executed results",
+              "docs/C09_release_candidate.md: backend 50/50 and Compose on commit dab241327841908d39a442b909f3b79cf977727e (5 Dec 2026); frontend checks and audit have their own stated revisions."
+            ],
+            [
+              "Change, validation and operations",
+              "docs/evidence-and-evolution.md (C03/C05/C08/C10); docs/C11_validation_plan.md; docs/C12_validation_execution_template.md."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": "Limitations: C12 is one local session with one participant. He selected OFFLINE instead of the planned ONLINE mode; the deviation is documented. Only method B was executed; methods A, C and D remain plans. This result does not establish general accessibility or long-term usability."
+        }
+      ]
+    },
+    {
+      "id": "deliverables-index",
+      "title": "Index of existing C01–C12 deliverables",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Assignment", "Existing documents and evidence"],
+          "rows": [
+            [
+              "C01",
+              "docs/intent-and-change.md; Engineering Spike in docs/evidence-and-evolution.md; frontend/src/features/docs/c01/."
+            ],
+            [
+              "C02",
+              "frontend/src/features/docs/c02/; Evidence C02 in docs/evidence-and-evolution.md; historical baseline and v0.2."
+            ],
+            [
+              "C03–C04",
+              "docs/architecture-and-decisions.md: C03, ADR-01 and C03B L2 (quality/measurement); frontend C03A/C03B. C04 is embedded in C03B, not a separate report."
+            ],
+            [
+              "C05",
+              "docs/architecture-and-decisions.md, C05 Detailed Design; docs/evidence-and-evolution.md, C05 DD Verification Evidence; docs/diagrams/ and backend tests."
+            ],
+            [
+              "C06",
+              "docs/C06_Assessment_consultation_reservation_system.md and frontend/src/features/docs/c06/. The recorded assessment is retained."
+            ],
+            [
+              "C07 / CP1",
+              "docs/C07_Complete_Assignment.html; frontend C07; original PDFs under frontend/public/docs/c07/. Older counts are historical snapshots."
+            ],
+            [
+              "C08",
+              "docs/intent-and-change.md, docs/architecture-and-decisions.md, docs/evidence-and-evolution.md and docs/evidence/C08_baseline_TC-C08-02_2026-11-22/; frontend C08."
+            ],
+            [
+              "C09",
+              "docs/C09_release_candidate.md and frontend C09; evidence is labeled with commit and date."
+            ],
+            [
+              "C10",
+              "C10 in docs/evidence-and-evolution.md, docs/C09_release_candidate.md and frontend C10."
+            ],
+            [
+              "C11",
+              "docs/C11_validation_plan.md and frontend C11; protocols A–D are prepared, only method B was executed."
+            ],
+            [
+              "C12",
+              "docs/C12_validation_execution_template.md and frontend C12: interview, practical probe and read-only PostgreSQL readback."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pre-submission-fixes",
+      "title": "Changes made before submission",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": "The final review found the following issues; each was corrected as described."
+        },
+        {
+          "type": "table",
+          "headers": ["Issue found", "Fix applied"],
+          "rows": [
+            [
+              "An authenticated user could create an account with the teacher role.",
+              "The user-creation endpoint was removed; the required teacher-list endpoint remains."
+            ],
+            [
+              "A slot could be created under another teacher's identity.",
+              "Slot creation now requires the TEACHER role and a teacher ID matching the authenticated account."
+            ],
+            [
+              "A user could read or mark another user's notification as read.",
+              "Listing and marking notifications now use the authenticated recipient."
+            ],
+            [
+              "Some API errors appeared in the source language.",
+              "Known errors are localized; unknown errors and server-connection failures use a generic message in the selected language."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "title": "Final engineering conclusion",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": "The team can demonstrate slot selection and request submission by a student, teacher approval, authorization and lifecycle persistence. The claims are supported by the referenced tests and commit-scoped C09 evidence. C12 separately records one participant completing the local request flow without help and finding its pending status; it is an observation from that session only."
+        },
+        {
+          "type": "paragraph",
+          "content": "Key decision — ADR-01 derives actor identity from authenticated login and keeps lifecycle rules in the backend service. This supports consistent ownership checks and truthful audit history, while centralizing domain transition logic in that service."
+        },
+        {
+          "type": "paragraph",
+          "content": "Release decision: CONDITIONAL for the current working tree. The historical READY status in C09 applies only to its identified commit. Frontend checks, isolated Compose/runtime smoke checks and the complete backend suite (57/57) passed on the current working tree; the final revision can be identified after it is committed."
+        }
+      ]
+    }
+  ]
+}
