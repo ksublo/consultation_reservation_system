@@ -12,6 +12,10 @@ public record NotificationResponse(
     String message,
     OffsetDateTime startsAt,
     OffsetDateTime endsAt,
+    String studentName,
+    String teacherName,
+    String cancelledByName,
+    String cancellationNote,
     OffsetDateTime createdAt,
     OffsetDateTime readAt) {
   public static NotificationResponse from(Notification notification) {
@@ -27,6 +31,25 @@ public record NotificationResponse(
         notification.getReservationId() == null
             ? null
             : notification.getReservation().getSlot().getEndsAt(),
+        notification.getReservationId() == null
+            ? null
+            : notification.getReservation().getStudent().getFirstName()
+                + " "
+                + notification.getReservation().getStudent().getLastName(),
+        notification.getReservationId() == null
+            ? null
+            : notification.getReservation().getSlot().getTeacher().getFirstName()
+                + " "
+                + notification.getReservation().getSlot().getTeacher().getLastName(),
+        notification.getReservation() == null
+                || notification.getReservation().getCancelledByUser() == null
+            ? null
+            : notification.getReservation().getCancelledByUser().getFirstName()
+                + " "
+                + notification.getReservation().getCancelledByUser().getLastName(),
+        notification.getReservation() == null
+            ? null
+            : notification.getReservation().getCancellationNote(),
         notification.getCreatedAt(),
         notification.getReadAt());
   }

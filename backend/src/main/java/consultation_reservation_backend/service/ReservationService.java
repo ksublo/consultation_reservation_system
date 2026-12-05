@@ -55,12 +55,12 @@ public class ReservationService {
       throw new ApiException(HttpStatus.FORBIDDEN, "Only a student can create a reservation.");
     if (request == null)
       throw new ApiException(HttpStatus.BAD_REQUEST, "Reservation request is required.");
-    AppUser student = users.get(authenticatedActor.id());
+    AppUser student = users.getForUpdate(authenticatedActor.id());
     if (!student.hasRole(UserRole.STUDENT))
       throw new ApiException(HttpStatus.FORBIDDEN, "Only a student can create a reservation.");
     ConsultationSlot slot =
         slots
-            .findById(request.slotId())
+            .findByIdForUpdate(request.slotId())
             .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Slot not found."));
     OffsetDateTime now = OffsetDateTime.now(clock);
     if (slot.getStatus() != SlotStatus.ACTIVE || !slot.getStartsAt().isAfter(now))
@@ -178,7 +178,7 @@ public class ReservationService {
 
   public void cancelSlot(UUID slotId, AuthenticatedUser authenticatedActor) {
     AppUser teacher = requireTeacher(authenticatedActor);
-    ConsultationSlot slot = getSlot(slotId);
+    ConsultationSlot slot = getSlotForUpdate(slotId);
     requireSlotOwner(slot, teacher);
     if (reservations.findBySlotIdAndStatusIn(slot.getId(), ACTIVE).isPresent())
       throw new ApiException(HttpStatus.CONFLICT, "An occupied slot cannot be cancelled.");
@@ -190,7 +190,7 @@ public class ReservationService {
     AppUser teacher = requireTeacher(authenticatedActor);
     if (request == null)
       throw new ApiException(HttpStatus.BAD_REQUEST, "Cancellation request is required.");
-    ConsultationSlot slot = getSlot(slotId);
+    ConsultationSlot slot = getSlotForUpdate(slotId);
     requireSlotOwner(slot, teacher);
     reservations
         .findBySlotIdAndStatusIn(slot.getId(), ACTIVE)
@@ -220,7 +220,7 @@ public class ReservationService {
     if (!reservation.getSlot().getStartsAt().isAfter(cancellationCutoff))
       throw new ApiException(
           HttpStatus.CONFLICT,
-          "Reservations cannot be cancelled less than 3 hours before the consultation starts.");
+          "Reservations cannot be cancelled 3 hours or less before the consultation starts.");
     ReservationStatus previous = reservation.getStatus();
     reservation.cancel(actor, request.note());
     history.save(
@@ -328,6 +328,12 @@ public class ReservationService {
   private ConsultationSlot getSlot(UUID id) {
     return slots
         .findById(id)
+        .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Slot not found."));
+  }
+
+  private ConsultationSlot getSlotForUpdate(UUID id) {
+    return slots
+        .findByIdForUpdate(id)
         .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Slot not found."));
   }
 }

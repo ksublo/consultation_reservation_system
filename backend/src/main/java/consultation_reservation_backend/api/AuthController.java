@@ -83,6 +83,7 @@ public class AuthController {
     if (registrationFlows.size() + authenticationFlows.size() >= MAX_PENDING_CEREMONIES)
       throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "Zkuste přihlášení za chvíli znovu.");
     AppUser user = findUser(request.login());
+    if (!auth.accountEnabled(user)) throw invalidLogin();
     if (!auth.matchesPassword(user, request.password())) throw invalidLogin();
     if (!user.hasRole(request.role()))
       throw new ApiException(HttpStatus.FORBIDDEN, "Tento účet nemá zvolenou roli.");
@@ -134,6 +135,7 @@ public class AuthController {
     if (registrationFlows.size() + authenticationFlows.size() >= MAX_PENDING_CEREMONIES)
       throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "Zkuste přihlášení za chvíli znovu.");
     AppUser user = findUser(request.login());
+    if (!auth.accountEnabled(user)) throw invalidLogin();
     if (!user.hasRole(request.role()))
       throw new ApiException(HttpStatus.FORBIDDEN, "Tento účet nemá zvolenou roli.");
     if (credentials.findByUserId(userId(user)).isEmpty())

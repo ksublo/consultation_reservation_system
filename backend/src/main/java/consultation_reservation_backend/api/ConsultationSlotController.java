@@ -25,8 +25,10 @@ public class ConsultationSlotController {
 
   @PostMapping
   @ResponseStatus(HttpStatus.CREATED)
-  public SlotResponse create(@Valid @RequestBody CreateSlotRequest request) {
-    return slots.create(request);
+  public SlotResponse create(
+      @Valid @RequestBody CreateSlotRequest request,
+      @AuthenticationPrincipal AuthenticatedUser actor) {
+    return slots.create(request, actor);
   }
 
   @GetMapping

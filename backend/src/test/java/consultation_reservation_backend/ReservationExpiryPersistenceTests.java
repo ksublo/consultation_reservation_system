@@ -60,14 +60,9 @@ class ReservationExpiryPersistenceTests {
 
   @DynamicPropertySource
   static void database(DynamicPropertyRegistry properties) {
-    properties.add(
-        "spring.datasource.url",
-        () ->
-            "jdbc:postgresql://localhost:5432/consultation_reservation?currentSchema="
-                + SCHEMA
-                + ",public");
-    properties.add("spring.datasource.username", () -> "consultation_reservation");
-    properties.add("spring.datasource.password", () -> "change-me");
+    properties.add("spring.datasource.url", () -> TestDatabase.url(SCHEMA));
+    properties.add("spring.datasource.username", TestDatabase::user);
+    properties.add("spring.datasource.password", TestDatabase::password);
     properties.add("spring.flyway.schemas", () -> SCHEMA);
     properties.add("spring.flyway.default-schema", () -> SCHEMA);
     properties.add("spring.jpa.properties.hibernate.default_schema", () -> SCHEMA);
