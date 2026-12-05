@@ -270,7 +270,10 @@
           "rows": [
             ["Participant outside the team and unfamiliar with the app", "Complete"],
             ["Consent and anonymization", "Complete"],
-            ["Commit associated with the C12 record included", "Complete — 38d32948951f013ced8a04fccd5a795b5465b519"],
+            [
+              "Commit associated with the C12 record included",
+              "Complete — 38d32948951f013ced8a04fccd5a795b5465b519"
+            ],
             ["Exact start time, interface language, browser and device recorded", "Not recorded"],
             ["C11 protocols A–D preserved", "Complete"],
             ["Readback of persisted state", "Complete — regular database"],

@@ -270,7 +270,10 @@
           "rows": [
             ["Účastník mimo tým, aplikaci předem neznal", "Splněno"],
             ["Souhlas a anonymizace", "Splněno"],
-            ["Commit související se záznamem C12 uveden", "Splněno — 38d32948951f013ced8a04fccd5a795b5465b519"],
+            [
+              "Commit související se záznamem C12 uveden",
+              "Splněno — 38d32948951f013ced8a04fccd5a795b5465b519"
+            ],
             ["Přesný začátek, jazyk rozhraní, prohlížeč a zařízení zaznamenány", "Nezaznamenáno"],
             ["Protokoly C11 A–D zachovány", "Splněno"],
             ["Readback skutečného uloženého stavu", "Splněno — běžná databáze"],
