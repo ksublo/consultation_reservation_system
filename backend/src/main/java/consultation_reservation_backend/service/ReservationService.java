@@ -5,6 +5,7 @@ import consultation_reservation_backend.domain.*;
 import consultation_reservation_backend.repository.*;
 import consultation_reservation_backend.security.AuthenticatedUser;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -270,15 +271,25 @@ public class ReservationService {
   }
 
   @Transactional
-  public void cancelExpiredPendingReservations() {
-    OffsetDateTime latestStart = OffsetDateTime.now(clock).plusHours(RESERVATION_CUTOFF_HOURS);
-    reservations
-        .findPendingForAutomaticCancellation(ReservationStatus.PENDING, latestStart)
-        .forEach(this::cancelAutomatically);
+  public ExpiryRunResult cancelExpiredPendingReservations() {
+    OffsetDateTime now = OffsetDateTime.now(clock);
+    OffsetDateTime latestStart = now.plusHours(RESERVATION_CUTOFF_HOURS);
+    int cancelledCount = 0;
+    long maxCutoffDelayMs = 0;
+    for (Reservation reservation :
+        reservations.findPendingForAutomaticCancellation(ReservationStatus.PENDING, latestStart)) {
+      if (cancelAutomatically(reservation)) {
+        cancelledCount++;
+        OffsetDateTime cancellationDueAt = reservation.getSlot().getStartsAt().minusHours(3);
+        maxCutoffDelayMs =
+            Math.max(maxCutoffDelayMs, Duration.between(cancellationDueAt, now).toMillis());
+      }
+    }
+    return new ExpiryRunResult(cancelledCount, maxCutoffDelayMs);
   }
 
-  private void cancelAutomatically(Reservation reservation) {
-    if (reservation.getStatus() != ReservationStatus.PENDING) return;
+  private boolean cancelAutomatically(Reservation reservation) {
+    if (reservation.getStatus() != ReservationStatus.PENDING) return false;
     var slot = reservation.getSlot();
     var teacher = slot.getTeacher();
     String reason = "Pedagog žádost včas neschválil.";
@@ -303,7 +314,10 @@ public class ReservationService {
             + " "
             + teacher.getLastName()
             + " byla automaticky stornována. Pedagog žádost včas neschválil.");
+    return true;
   }
+
+  public record ExpiryRunResult(int cancelledCount, long maxCutoffDelayMs) {}
 
   private Reservation get(UUID id) {
     return reservations

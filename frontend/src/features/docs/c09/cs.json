@@ -19,23 +19,23 @@
             ],
             [
               "Testovaný zdroj",
-              "c79b07251ea114cf2725bc01ae21b60dfe556680; C08 implementace je v 3a49a89."
+              "Aktuální revize main@2535f854bba7d701673d60ea2df7dd6d6eea64cd (5. 12. 2026) + opravený lockfile; C08 implementace je v 3a49a89, shodná se zdrojovým stromem a5cf9d9."
             ],
             ["Baseline", "main@99210f0; před změnou Flyway V14."],
             [
               "Kandidát",
-              "Kontrolovaný kandidát: větev docs/docs09, commit e6e2e9c; checkout byl při kontrole čistý."
+              "Aktuální kandidát: main@2535f854bba7d701673d60ea2df7dd6d6eea64cd; package-lock.json aktualizován a ověřen 5. 12. 2026."
             ],
             [
               "Rozhodnutí",
-              "CONDITIONAL — nezávislá reprodukce z čistého checkoutu byla provedena jiným členem týmu 22. 11. 2026; TC-C08-02 zůstává BLOCKED."
+              "CONDITIONAL do doložení neměnného SHA — backendová sada a Compose procházejí, včetně souběžného testu schedulerů a měření zpoždění storna. Tým přijímá kontrolu logů; samostatné provozní alerty pro toto vydání nejsou požadované."
             ]
           ]
         },
         {
           "type": "note",
           "variant": "warning",
-          "content": "CONDITIONAL není povolení k nasazení. Nezávislá kontrola z čistého checkoutu proběhla; otevřeným blockerem zůstává TC-C08-02 na baseline. Přesná hranice tří hodin je navíc zdokumentovaná jako otevřené produktové rozhodnutí."
+          "content": "TC-C08-02 baseline test byl 22. 11. 2026 dokončen a vytvoření i dostupnost nyní používají stejnou uzavřenou tříhodinovou hranici. Dne 5. 12. 2026 prošla celá backendová sada 50/50 a aktuální obrazy Docker Compose byly sestaveny a spuštěny. Souběh dvou schedulerů je integračně otestován. Tým přijímá sledování zpoždění přes logy a samostatné provozní alerty pro toto vydání nepožaduje. CONDITIONAL zůstává do commitu změn a ověření výsledného SHA."
         }
       ]
     },
@@ -66,7 +66,7 @@
             ["Schéma", "Flyway V1–V15; běžící backend úspěšně aplikoval V15 nad PostgreSQL 17.11."],
             [
               "Závislosti",
-              "frontend/package-lock.json byl aktualizován; npm audit po čisté instalaci hlásí 0 vulnerabilities."
+              "5. 12. 2026 byly opraveny vývojové závislosti cross-spawn 7.1.2 a minimatch 11.0.10; npm audit hlásí 0 vulnerabilities."
             ]
           ]
         }
@@ -83,7 +83,12 @@
             [
               "Backend",
               "Maven clean test s PostgreSQL a Byte Buddy agentem",
-              "PASS — 45 testů, 0 failures, 0 errors, BUILD SUCCESS."
+              "Aktuální PASS dne 5. 12. 2026 — `mvnw test`, 50 testů, 0 failures, 0 errors, 0 skipped; HEAD 2535f85 plus necommitnuté backendové změny. PostgreSQL 17.11, Flyway V15, Java 21.0.2. Obsahuje souběh dvou schedulerů a měření zpoždění."
+            ],
+            [
+              "Backend kompletní běh po C10",
+              "C10 evidence: c79b072 + necommitnutá oprava logování; samotný Maven běh nemá samostatně zaznamenané datum ani SHA. Oprava byla později commitnuta jako cf56a603b169ad5c092a6c066193c5077b08df4d dne 17. 11. 2026.",
+              "Historický PASS — 46 testů, 0 failures, 0 errors, 0 skipped. Předchází pozdější opravě hranice C08; nejde o běh na aktuálním kombinovaném backendu."
             ],
             [
               "C08 integrační hranice",
@@ -93,22 +98,22 @@
             [
               "Backend regrese",
               "Approval, cancellation, creation, authorization a application tests",
-              "PASS — celkem 45/45."
+              "Zahrnuto v historickém běhu 47/47 dne 22. 11. 2026; neoznačovat za nový běh na revizi 2535f85."
             ],
             [
               "Frontend",
               "npm ci, npm test, npm run typecheck, npm run lint, npm run build",
-              "PASS — 12/12 testů, typecheck a build; lint 0 errors a 1 existující warning."
+              "PASS dne 5. 12. 2026 na main@2535f85 + opraveném lockfile — 15/15 testů, typecheck a build; lint 0 errors a 1 existující warning."
             ],
             [
               "Dependency audit",
               "npm ci && npm audit --audit-level=moderate",
-              "PASS — 0 vulnerabilities po aktualizaci frontendového lockfile."
+              "PASS dne 5. 12. 2026 po npm audit fix — 0 vulnerabilities; cross-spawn 7.1.2, minimatch 11.0.10."
             ],
             [
               "Compose",
               "docker compose up -d --build",
-              "PASS — databáze, backend a frontend se sestavily a nastartovaly; backend ověřil PostgreSQL 17.11 a migraci V15."
+              "PASS dne 5. 12. 2026 — `docker compose up -d --build`; backend, frontend a zdravá PostgreSQL 17 běží. Backendové logy potvrzují polling a metriku zpoždění."
             ],
             [
               "Peer review",
@@ -137,9 +142,12 @@
           "items": [
             "Při běžícím backendu polling přidává prodlevu intervalu, ve výchozím nastavení 1 s, plus dobu databázové operace.",
             "Výpadek backendu odloží automatické storno a oznámení do restartu backendu.",
-            "Create přesně na hranici tří hodin je stále přijato, zatímco expiry a approve považují stejnou hranici za uzavřenou; produkt musí rozhodnout, zda se hranice sjednotí, nebo se tento stav formálně přijme.",
-            "Není doložen samostatný test souběhu více scheduler instancí ani monitoring zpoždění jobu; doplní se, pokud to vyžaduje provozní nasazení.",
-            "Pokus o TC-C08-02 baseline boundary běh proběhl, ale TC zůstává BLOCKED: create na baseline odmítne rezervaci pod hranicí 3 hodin (409), takže nelze ověřit navazující approve. Čeká se na opravu.",
+            "Tříhodinová hranice je sjednocená: create i availability vyžadují startsAt > now + 3 h; přesnou hranici ověřuje ReservationCreationPersistenceTests.",
+            "Souběh dvou scheduler instancí je otestován nad PostgreSQL: nad stejnou expirovanou rezervací vznikne právě jedno storno, jeden záznam historie a jedno oznámení.",
+            "Každý polling zapisuje cancelledCount, maxCutoffDelayMs a durationMs; test pevného času ověřil zpoždění 7 200 000 ms. Tým přijímá kontrolu těchto logů; samostatné provozní alerty pro toto vydání nejsou požadované.",
+            "TC-C08-02 je dokončen na původní baseline main@99210f0 dne 22. 11. 2026; fixture připravila PENDING mimo create API, approve přes HTTP vrátil 200 a committed SQL potvrdilo CONFIRMED.",
+            "Aktuální ověření platí pro HEAD 2535f85 a necommitnuté změny z 5. 12. 2026; pro neměnnou release evidenci je potřeba změny commitnout a ověření zopakovat na výsledném SHA.",
+            "Release zůstává CONDITIONAL pouze do commitu aktuálních změn a opakování backend/Compose ověření na výsledném neměnném SHA.",
             "Peer review PR #67 je doloženo v projektu a v docs/evidence-and-evolution.md."
           ]
         }
@@ -160,7 +168,7 @@
               "label": "Baseline a TC-C08-01/02 jsou popsány; TC-C08-01 má skutečný důkaz",
               "done": true
             },
-            { "label": "TC-C08-02 baseline boundary běh je dokončen", "done": false },
+            { "label": "TC-C08-02 baseline boundary běh je dokončen", "done": true },
             { "label": "Impact matrix a alternativy jsou zaznamenány", "done": true },
             {
               "label": "Implementační testy a omezení jsou rozlišeny podle skutečných běhů",
