@@ -15,6 +15,30 @@ const apiMessages: Record<string, Record<Language, string>> = {
     cs: 'Server vrátil neplatnou odpověď.',
     en: 'The server returned an invalid response.',
   },
+  'Service temporarily unavailable.': {
+    cs: 'Služba je dočasně nedostupná. Zkuste to prosím znovu.',
+    en: 'The service is temporarily unavailable. Please try again.',
+  },
+  'Passkeys require a supported browser on HTTPS or localhost.': {
+    cs: 'Pro passkey použijte podporovaný prohlížeč a zabezpečené připojení HTTPS nebo localhost.',
+    en: 'Passkeys require a supported browser on HTTPS or localhost.',
+  },
+  'Passkey login was cancelled.': {
+    cs: 'Přihlášení pomocí passkey bylo zrušeno.',
+    en: 'Passkey sign-in was cancelled.',
+  },
+  'Passkey setup was cancelled.': {
+    cs: 'Nastavení passkey bylo zrušeno.',
+    en: 'Passkey setup was cancelled.',
+  },
+  'Authentication is required.': {
+    cs: 'Pro tuto akci se musíte přihlásit.',
+    en: 'You must sign in to perform this action.',
+  },
+  'Zkuste přihlášení za chvíli znovu.': {
+    cs: 'Zkuste přihlášení za chvíli znovu.',
+    en: 'Too many sign-in attempts. Please try again shortly.',
+  },
   'Login nesmí být delší než 7 znaků.': {
     cs: 'Login nesmí být delší než 7 znaků.',
     en: 'Login cannot be longer than 7 characters.',
@@ -70,6 +94,10 @@ const apiMessages: Record<string, Record<Language, string>> = {
     cs: 'Termíny může vytvářet pouze pedagog.',
     en: 'Only a teacher can create slots.',
   },
+  'Teachers can create slots only for themselves.': {
+    cs: 'Pedagog může vytvářet termíny pouze pod vlastním účtem.',
+    en: 'Teachers can create slots only for themselves.',
+  },
   'This slot overlaps another active slot of the teacher.': {
     cs: 'Tento termín se překrývá s jiným aktivním termínem pedagoga.',
     en: 'This slot overlaps another active slot of the teacher.',
@@ -78,7 +106,7 @@ const apiMessages: Record<string, Record<Language, string>> = {
     cs: 'Termín může zrušit pouze jeho vlastník.',
     en: 'Only the slot owner can cancel it.',
   },
-  'Obsazený termín nelze zrušit.': {
+  'An occupied slot cannot be cancelled.': {
     cs: 'Obsazený termín nelze zrušit.',
     en: 'An occupied slot cannot be cancelled.',
   },
@@ -97,6 +125,10 @@ const apiMessages: Record<string, Record<Language, string>> = {
   'Only a student can create a reservation.': {
     cs: 'Rezervaci může vytvořit pouze student.',
     en: 'Only a student can create a reservation.',
+  },
+  'Reservation request is required.': {
+    cs: 'Vyplňte údaje žádosti o rezervaci.',
+    en: 'Reservation request details are required.',
   },
   'This slot is not available.': {
     cs: 'Tento termín není dostupný.',
@@ -118,10 +150,6 @@ const apiMessages: Record<string, Record<Language, string>> = {
     cs: 'Tento termín je již rezervovaný.',
     en: 'This slot is already reserved.',
   },
-  'A student can have at most 3 pending reservations.': {
-    cs: 'Student může mít nejvýše 3 rezervace čekající na schválení.',
-    en: 'A student can have at most 3 pending reservations.',
-  },
   'A student can have at most 5 pending reservations.': {
     cs: 'Student může mít nejvýše 5 rezervací čekajících na schválení.',
     en: 'A student can have at most 5 pending reservations.',
@@ -138,6 +166,18 @@ const apiMessages: Record<string, Record<Language, string>> = {
     cs: 'Rezervaci může schválit pouze pedagog daného termínu.',
     en: "Only the slot's teacher can approve it.",
   },
+  'Only a teacher can approve a reservation.': {
+    cs: 'Rezervaci může schválit pouze pedagog.',
+    en: 'Only a teacher can approve a reservation.',
+  },
+  'Reservation ID and request are required.': {
+    cs: 'Chybí identifikátor rezervace nebo údaje žádosti.',
+    en: 'The reservation ID and request details are required.',
+  },
+  'The reservation was automatically cancelled because it was not approved in time.': {
+    cs: 'Žádost byla automaticky stornována, protože ji pedagog včas neschválil.',
+    en: 'The request was automatically cancelled because the teacher did not approve it in time.',
+  },
   'Only a pending reservation can be approved.': {
     cs: 'Schválit lze pouze rezervaci čekající na schválení.',
     en: 'Only a pending reservation can be approved.',
@@ -146,21 +186,42 @@ const apiMessages: Record<string, Record<Language, string>> = {
     cs: 'Rezervaci může zrušit pouze student nebo pedagog daného termínu.',
     en: "Only the student or the slot's teacher can cancel it.",
   },
+  'Cancellation request is required.': {
+    cs: 'Vyplňte údaje žádosti o zrušení.',
+    en: 'Cancellation request details are required.',
+  },
   'Reservation is already cancelled.': {
     cs: 'Rezervace je již stornovaná.',
     en: 'Reservation is already cancelled.',
   },
-  'Reservations cannot be cancelled less than 3 hours before the consultation starts.': {
-    cs: 'Rezervaci nelze zrušit méně než 3 hodiny před začátkem konzultace.',
-    en: 'Reservations cannot be cancelled less than 3 hours before the consultation starts.',
+  'Reservations cannot be cancelled 3 hours or less before the consultation starts.': {
+    cs: 'Rezervaci nelze zrušit 3 hodiny nebo méně před začátkem konzultace.',
+    en: 'Reservations cannot be cancelled 3 hours or less before the consultation starts.',
   },
   'Cancelling a confirmed reservation requires a reason.': {
     cs: 'Zrušení schválené rezervace vyžaduje důvod.',
     en: 'Cancelling a confirmed reservation requires a reason.',
   },
 }
+const genericApiError: Record<Language, string> = {
+  cs: 'Operaci se nepodařilo dokončit. Zkuste to prosím znovu.',
+  en: 'The operation could not be completed. Please try again.',
+}
+
 function translateApiMessage(message: string): string {
-  return apiMessages[message]?.[apiLanguage] ?? message
+  return apiMessages[message]?.[apiLanguage] ?? genericApiError[apiLanguage]
+}
+
+async function apiFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  try {
+    return await fetch(input, init)
+  } catch {
+    throw new Error(
+      apiLanguage === 'cs'
+        ? 'Server není dostupný. Zkontrolujte připojení a zkuste to znovu.'
+        : 'The server could not be reached. Check your connection and try again.',
+    )
+  }
 }
 async function readJson<T>(response: Response): Promise<T> {
   const raw = await response.text()
@@ -177,7 +238,7 @@ async function readJson<T>(response: Response): Promise<T> {
     throw new Error(
       message
         ? translateApiMessage(message)
-        : `${apiLanguage === 'cs' ? 'Operaci se nepodařilo dokončit' : 'The operation could not be completed'} (${response.status}).`,
+        : `${genericApiError[apiLanguage]} (${response.status}).`,
     )
   }
   return body as T
@@ -236,7 +297,9 @@ function credentialToJson(credential: PublicKeyCredential) {
 
 function requireWebAuthn(): CredentialsContainer {
   if (!window.isSecureContext || !navigator.credentials || !window.PublicKeyCredential) {
-    throw new Error('Passkeys require a supported browser on HTTPS or localhost.')
+    throw new Error(
+      translateApiMessage('Passkeys require a supported browser on HTTPS or localhost.'),
+    )
   }
   return navigator.credentials
 }
@@ -244,7 +307,7 @@ function requireWebAuthn(): CredentialsContainer {
 async function loginWithPasskey(login: string, role: UserRole): Promise<Session> {
   const credentials = requireWebAuthn()
   const ceremony = await readJson<PasskeyCeremonyOptions>(
-    await fetch(`${API_ROOT}/auth/passkey/login/options`, {
+    await apiFetch(`${API_ROOT}/auth/passkey/login/options`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ login, role }),
@@ -260,9 +323,10 @@ async function loginWithPasskey(login: string, role: UserRole): Promise<Session>
     allowCredentials,
   } as PublicKeyCredentialRequestOptions
   const credential = await credentials.get({ publicKey })
-  if (!(credential instanceof PublicKeyCredential)) throw new Error('Passkey login was cancelled.')
+  if (!(credential instanceof PublicKeyCredential))
+    throw new Error(translateApiMessage('Passkey login was cancelled.'))
   return readJson<Session>(
-    await fetch(`${API_ROOT}/auth/passkey/login/verify`, {
+    await apiFetch(`${API_ROOT}/auth/passkey/login/verify`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ flowId: ceremony.flowId, credential: credentialToJson(credential) }),
@@ -276,7 +340,7 @@ async function loginWithPassword(
   role: UserRole,
 ): Promise<Session> {
   return readJson<Session>(
-    await fetch(`${API_ROOT}/auth/password/login`, {
+    await apiFetch(`${API_ROOT}/auth/password/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ login, password, role }),
@@ -287,7 +351,7 @@ async function loginWithPassword(
 async function registerPasskey(login: string, password: string, role: UserRole): Promise<Session> {
   const credentials = requireWebAuthn()
   const ceremony = await readJson<PasskeyCeremonyOptions>(
-    await fetch(`${API_ROOT}/auth/passkey/register/options`, {
+    await apiFetch(`${API_ROOT}/auth/passkey/register/options`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ login, password, role }),
@@ -305,9 +369,10 @@ async function registerPasskey(login: string, password: string, role: UserRole):
     excludeCredentials,
   } as PublicKeyCredentialCreationOptions
   const credential = await credentials.create({ publicKey })
-  if (!(credential instanceof PublicKeyCredential)) throw new Error('Passkey setup was cancelled.')
+  if (!(credential instanceof PublicKeyCredential))
+    throw new Error(translateApiMessage('Passkey setup was cancelled.'))
   return readJson<Session>(
-    await fetch(`${API_ROOT}/auth/passkey/register/verify`, {
+    await apiFetch(`${API_ROOT}/auth/passkey/register/verify`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -327,19 +392,19 @@ export const api = {
   loginWithPassword,
   registerPasskey,
   logout: async (token: string): Promise<void> => {
-    await fetch(`${API_ROOT}/auth/logout`, { method: 'POST', headers: authorization(token) })
+    await apiFetch(`${API_ROOT}/auth/logout`, { method: 'POST', headers: authorization(token) })
   },
   getSlots: async (token: string): Promise<ConsultationSlot[]> =>
     readJson<ConsultationSlot[]>(
-      await fetch(`${API_ROOT}/slots`, { headers: authorization(token) }),
+      await apiFetch(`${API_ROOT}/slots`, { headers: authorization(token) }),
     ),
   getTeachers: async (token: string): Promise<Teacher[]> =>
     readJson<Teacher[]>(
-      await fetch(`${API_ROOT}/users/teachers`, { headers: authorization(token) }),
+      await apiFetch(`${API_ROOT}/users/teachers`, { headers: authorization(token) }),
     ),
   getTeacherSlots: async (token: string, teacherId: string): Promise<ConsultationSlot[]> =>
     readJson<ConsultationSlot[]>(
-      await fetch(`${API_ROOT}/slots/mine?teacherId=${teacherId}`, {
+      await apiFetch(`${API_ROOT}/slots/mine?teacherId=${teacherId}`, {
         headers: authorization(token),
       }),
     ),
@@ -352,7 +417,7 @@ export const api = {
     offlineAvailable: boolean,
   ): Promise<ConsultationSlot> =>
     readJson<ConsultationSlot>(
-      await fetch(`${API_ROOT}/slots`, {
+      await apiFetch(`${API_ROOT}/slots`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...authorization(token) },
         body: JSON.stringify({ teacherId, startsAt, endsAt, onlineAvailable, offlineAvailable }),
@@ -360,7 +425,7 @@ export const api = {
     ),
   cancelSlot: async (token: string, slotId: string): Promise<void> => {
     await readJson<void>(
-      await fetch(`${API_ROOT}/slots/${slotId}/cancel`, {
+      await apiFetch(`${API_ROOT}/slots/${slotId}/cancel`, {
         method: 'POST',
         headers: authorization(token),
       }),
@@ -368,7 +433,7 @@ export const api = {
   },
   cancelSlotWithReservation: async (token: string, slotId: string, note: string): Promise<void> => {
     await readJson<void>(
-      await fetch(`${API_ROOT}/slots/${slotId}/cancel-with-reservation`, {
+      await apiFetch(`${API_ROOT}/slots/${slotId}/cancel-with-reservation`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...authorization(token) },
         body: JSON.stringify({ note }),
@@ -377,19 +442,17 @@ export const api = {
   },
   getReservations: async (token: string, userId: string): Promise<Reservation[]> =>
     readJson<Reservation[]>(
-      await fetch(`${API_ROOT}/reservations?userId=${userId}`, { headers: authorization(token) }),
+      await apiFetch(`${API_ROOT}/reservations?userId=${userId}`, {
+        headers: authorization(token),
+      }),
     ),
-  getNotifications: async (token: string, userId: string): Promise<Notification[]> =>
+  getNotifications: async (token: string): Promise<Notification[]> =>
     readJson<Notification[]>(
-      await fetch(`${API_ROOT}/notifications?userId=${userId}`, { headers: authorization(token) }),
+      await apiFetch(`${API_ROOT}/notifications`, { headers: authorization(token) }),
     ),
-  markNotificationRead: async (
-    token: string,
-    userId: string,
-    notificationId: string,
-  ): Promise<void> => {
+  markNotificationRead: async (token: string, notificationId: string): Promise<void> => {
     await readJson<void>(
-      await fetch(`${API_ROOT}/notifications/${notificationId}/read?userId=${userId}`, {
+      await apiFetch(`${API_ROOT}/notifications/${notificationId}/read`, {
         method: 'POST',
         headers: authorization(token),
       }),
@@ -397,7 +460,7 @@ export const api = {
   },
   approveReservation: async (token: string, id: string): Promise<void> => {
     await readJson<void>(
-      await fetch(`${API_ROOT}/reservations/${id}/approve`, {
+      await apiFetch(`${API_ROOT}/reservations/${id}/approve`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...authorization(token) },
         body: JSON.stringify({}),
@@ -410,7 +473,7 @@ export const api = {
     note = 'Cancelled by user.',
   ): Promise<void> => {
     await readJson<void>(
-      await fetch(`${API_ROOT}/reservations/${id}/cancel`, {
+      await apiFetch(`${API_ROOT}/reservations/${id}/cancel`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...authorization(token) },
         body: JSON.stringify({ note }),
@@ -427,7 +490,7 @@ export const api = {
     },
   ): Promise<void> => {
     await readJson<void>(
-      await fetch(`${API_ROOT}/reservations`, {
+      await apiFetch(`${API_ROOT}/reservations`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...authorization(token) },
         body: JSON.stringify(payload),
