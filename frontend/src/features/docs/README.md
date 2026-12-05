@@ -25,6 +25,8 @@ docs/
   c10/en.json
   c11/cs.json
   c11/en.json
+  c12/cs.json
+  c12/en.json
 ```
 
 Every file contains one document with `title` and `sections`. Each section has
@@ -68,3 +70,8 @@ C11 presents the prepared product-validation plan from
 `docs/C11_validation_plan.md`. Keep all four A–D protocols aligned with the real
 seed data and lifecycle, preserve the participant/private-protocol separation,
 and leave every actual observation and result as `NOT RUN` until C12.
+
+C12 presents the execution record template selected from the C11 protocols.
+Keep its Czech and English copies aligned with the standalone working form at
+`docs/C12_validation_execution_template.md`; retain `NOT RUN` until a real
+participant session has been completed and independently read back.

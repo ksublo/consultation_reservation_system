@@ -42,4 +42,20 @@ describe('DocumentationPage structured evidence', () => {
     expect(screen.getByText(/PREPARED \/ NOT RUN/)).toBeTruthy()
     expect(screen.getAllByText(/Observed user tasks/).length).toBeGreaterThan(0)
   })
+
+  it('opens the C12 execution template in both languages', () => {
+    const page = render(<DocumentationPage language="cs" t={translate} />)
+
+    fireEvent.click(screen.getByRole('tab', { name: 'C12' }))
+    expect(screen.getByRole('heading', { level: 1, name: 'C12 · Provedení validace' })).toBeTruthy()
+    expect(screen.getByText(/Vyplňujte až po skutečném sezení/)).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 2, name: 'Praktická sonda B' })).toBeTruthy()
+
+    page.rerender(<DocumentationPage language="en" t={translate} />)
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'C12 · Validation execution' }),
+    ).toBeTruthy()
+    expect(screen.getByText(/Do not invent answers or results/)).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 2, name: 'Practical probe B' })).toBeTruthy()
+  })
 })
