@@ -18,12 +18,19 @@ public class ReservationExpiryScheduler {
 
   @Scheduled(fixedDelayString = "${app.reservations.expiry-poll-interval-ms:1000}")
   public void cancelExpiredPendingReservations() {
+    long startedAtNanos = System.nanoTime();
     try {
-      reservations.cancelExpiredPendingReservations();
+      ReservationService.ExpiryRunResult result = reservations.cancelExpiredPendingReservations();
+      LOG.info(
+          "event=reservation_expiry_poll outcome=success cancelledCount={} maxCutoffDelayMs={} durationMs={}",
+          result.cancelledCount(),
+          result.maxCutoffDelayMs(),
+          (System.nanoTime() - startedAtNanos) / 1_000_000);
     } catch (DataAccessException | TransactionException exception) {
       LOG.error(
-          "event=reservation_expiry_dependency_failure operation=cancelExpiredPendingReservations failureType={} outcome=retry_on_next_schedule",
-          exception.getClass().getSimpleName());
+          "event=reservation_expiry_dependency_failure operation=cancelExpiredPendingReservations failureType={} outcome=retry_on_next_schedule durationMs={}",
+          exception.getClass().getSimpleName(),
+          (System.nanoTime() - startedAtNanos) / 1_000_000);
     }
   }
 }

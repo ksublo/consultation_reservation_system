@@ -7,6 +7,7 @@ import consultation_reservation_backend.api.CreateReservationRequest;
 import consultation_reservation_backend.domain.*;
 import consultation_reservation_backend.security.AuthenticatedUser;
 import consultation_reservation_backend.service.ConsultationSlotService;
+import consultation_reservation_backend.service.ReservationExpiryScheduler;
 import consultation_reservation_backend.service.ReservationService;
 import jakarta.persistence.EntityManager;
 import java.time.Clock;
@@ -26,6 +27,7 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
@@ -66,6 +68,7 @@ class ReservationCreationPersistenceTests {
   @Autowired ConsultationSlotService consultationSlots;
   @Autowired EntityManager entityManager;
   @Autowired PlatformTransactionManager transactions;
+  @MockitoBean ReservationExpiryScheduler expiryScheduler;
   @Autowired Clock clock;
 
   private TransactionTemplate transaction;

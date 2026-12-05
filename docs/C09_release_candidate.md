@@ -1,83 +1,56 @@
 # C09 — Release candidate record
 
-Datum ověření: 16. 11. 2026  
-Větev: `docs/docs09`  
-Ověřovaný zdrojový commit před dokumentační změnou: `c79b07251ea114cf2725bc01ae21b60dfe556680`  
-Navazující C08 implementace: `3a49a89` (`feat: Add automatic cancellation for unapproved reservations (#67)`)  
-Výchozí C08 baseline: `99210f0`
+## Current reassessment — 5 December 2026
 
-## Vazba na C08
+This reassessment supersedes the stale C09 status recorded on 16 November. It incorporates the completed baseline test and cutoff alignment documented in C08, the fresh backend and Compose checks on the exact commit below, and the frontend/dependency checks from 5 December.
 
-C09 ověřuje skutečné rozhodnutí C08 `ACCEPT`, variantu B: scheduler, kontrola při schválení a kontrola při načtení. Ověřovaný rozsah je omezen na automatické storno čekajících rezervací tři hodiny před začátkem konzultace.
-
-Acceptance criteria C08 jsou `AC-01` až `AC-06` v dokumentech [`intent-and-change.md`](intent-and-change.md) a [`architecture-and-decisions.md`](architecture-and-decisions.md). Změna zahrnuje lifecycle rezervace, scheduler, audit, interní oznámení, API/UI hranici a migraci Flyway V15. Nezměněné zůstávají identity a role, tvorba konzultačních termínů a použití existujícího stavu `CANCELLED`.
-
-## Identita kandidáta
-
-| Položka | Hodnota |
+| Item | Current identification |
 |---|---|
-| Runtime | Java 21, Spring Boot 4.1.1, Maven wrapper |
-| Frontend | React, TypeScript, Vite, Node/npm |
-| Databáze | PostgreSQL 17.11 |
-| Schéma | Flyway V1–V15; V15 povoluje `NULL` systémového aktéra v `reservation_history` |
-| Konfigurace | Docker Compose; backend používá PostgreSQL službu `database` |
-| Backend image | `consultation-reservation-backend:latest`, build manifest `sha256:070411fdaac96f586663155a579c13a580c21eb698222b6d2f7801d28bfbfc3f` |
-| Frontend image | `consultation-reservation-frontend:latest`, build manifest `sha256:802e0833a718f4af75886860bd528fb00cfad0993571cc0204d0b68` |
-| Frontend dependency lock | `frontend/package-lock.json` aktualizován; `npm audit` po aktualizaci hlásí 0 vulnerabilities |
+| Repository revision | `main@dab241327841908d39a442b909f3b79cf977727e` (`test: verify concurrent reservation expiry and log scheduler delay`, 5 Dec 2026) |
+| Current backend code revision | `dab241327841908d39a442b909f3b79cf977727e`, clean working tree at verification |
+| C08 implementation | PR #67 merge `3a49a89`; original implementation commit `a5cf9d9` has the same source tree |
+| Before-change baseline | `main@99210f0`, Flyway V14 |
+| Frontend check environment | Windows, Node `v22.22.3`, npm `11.15.0`; commit `dab241327841908d39a442b909f3b79cf977727e`, checked 5 Dec 2026 |
+| Current release decision | **READY for the evaluated C09 scope** — backend suite and Compose pass on the identified commit, including concurrent scheduler coverage and measurable cutoff-delay logs. The team accepts log-based observation; dedicated operational alerting is not required for this release. |
 
-## Provedené kontroly
+### C08 status and cutoff
 
-| Kontrola | Příkaz | Očekávání | Skutečný výsledek |
-|---|---|---|---|
-| Backend build, unit a integrační testy | `JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 bash backend/mvnw -f backend/pom.xml --batch-mode --no-transfer-progress -DargLine=-javaagent:/home/netopus/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.11/byte-buddy-agent-1.18.11.jar clean test` | Build success, žádná chyba | PASS — 45 testů, 0 failures, 0 errors; `BUILD SUCCESS` |
-| C08 expiry integrační testy | součást Maven běhu, `ReservationExpiryPersistenceTests` | 6 testů nad skutečným PostgreSQL a Flyway | PASS — 6/6 |
-| C08 approval regrese | součást Maven běhu, `ReservationApprovalPersistenceTests`, `ReservationApprovalDesignTests` | zachování schválení a transakčního rollbacku | PASS — 16/16 |
-| API a oprávnění regrese | součást Maven běhu, `ReservationAuthorizationTests` | zachování API hranic a cutoffu | PASS — 17/17 |
-| Ostatní backendové regrese | součást Maven běhu | zachování lifecycle a persistence | PASS — 6/6 |
-| Frontend testy | `cd frontend && npm ci && npm test` | všechny testy projdou | PASS — 12/12 |
-| Frontend typecheck | `cd frontend && npm run typecheck` | bez TypeScript chyb | PASS |
-| Frontend lint | `cd frontend && npm run lint` | bez lint errors | PASS — 0 errors, 1 existující warning v `HistoryPeriodFilter.tsx:34` |
-| Frontend build | `cd frontend && npm run build` | produkční build projde | PASS |
-| Frontend dependency audit | `cd frontend && npm ci && npm audit --audit-level=moderate` | žádné známé zranitelnosti | PASS — 0 vulnerabilities po aktualizaci lockfile |
-| Compose build a start | `docker compose up -d --build` | PostgreSQL, backend a frontend healthy/running | PASS — všechny tři kontejnery nastartovaly |
-| Flyway v běžícím backendu | `docker compose logs backend` | migrace V15 se aplikuje | PASS — PostgreSQL 17.11, schéma na V15 |
+The old statement that **TC-C08-02 is BLOCKED** is superseded. The test was completed on 22 November 2026 against the unchanged before-change baseline `main@99210f0`. An isolated database fixture prepared the historical `PENDING` state; the real HTTP/security/service/persistence approval path returned HTTP 200, and committed SQL readback showed `CONFIRMED`. This validates the old baseline behavior; it is not a test of the new scheduler.
 
-Při prvním hostitelském běhu bez PostgreSQL a bez Byte Buddy agenta testy neprošly kvůli prostředí. Tento výsledek není kandidátní testovací výsledek. Opakovaný běh s běžícím Compose PostgreSQL a explicitním `-javaagent` skončil výsledkem uvedeným výše.
+The three-hour boundary is also aligned in the current implementation. Creation and availability require `startsAt > now + 3 h`; at exactly three hours creation returns 409 and the slot is not offered. The post-change PostgreSQL persistence test for the exact boundary and one second beyond it passed 3/3 on 22 November. The corresponding implementation and evidence are recorded in [`intent-and-change.md`](intent-and-change.md) and [`evidence-and-evolution.md`](evidence-and-evolution.md).
 
-## Review a reprodukce
+### Dependency audit and decision
 
-Review C08 implementace je doložen v PR #67. Pro C09 musí jiný člen týmu z čistého checkoutu kandidátního commitu zopakovat minimálně:
+Before remediation on 5 December, `npm audit` reported two development-only transitive vulnerabilities: `cross-spawn@7.0.6` (Critical) and `minimatch@11.0.8` (Low). The production-only audit reported zero vulnerabilities. Because patched versions were available, the decision was to remediate the development dependencies before release. `npm audit fix` updated the lockfile to `cross-spawn@7.1.2` and `minimatch@11.0.10`. A subsequent full `npm audit` reported **0 vulnerabilities**. No direct package dependency or application runtime code was changed.
 
-```bash
-git clone <repository-url>
-cd consultation_reservation_system
-git checkout <candidate-commit>
-docker compose up -d --build
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 \
-  bash backend/mvnw -f backend/pom.xml --batch-mode --no-transfer-progress \
-  -DargLine=-javaagent:/home/netopus/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.11/byte-buddy-agent-1.18.11.jar \
-  clean test
-cd frontend
-npm ci
-npm test
-npm run typecheck
-npm run lint
-npm run build
-```
+### Verification evidence
 
-Stav nezávislé reprodukce: **PASS** — jiný člen týmu zopakoval kontrolu z čistého checkoutu na `e6e2e9c` dne 22. 11. 2026.
+| Check | Version/date | Actual result |
+|---|---|---|
+| Frontend tests | Commit `dab241327841908d39a442b909f3b79cf977727e`, 5 Dec 2026 | PASS — 15 tests in 5 files |
+| Frontend typecheck | Same checkout and date | PASS — `npm run typecheck` |
+| Frontend production build | Same checkout and date | PASS — `npm run build` |
+| Frontend lint | Same checkout and date | PASS — 0 errors; 1 existing Fast Refresh warning at `HistoryPeriodFilter.tsx:34` |
+| Full dependency audit | Updated lockfile, 5 Dec 2026 | PASS — 0 vulnerabilities; patched versions are `cross-spawn@7.1.2` and `minimatch@11.0.10` |
+| Backend full suite, C08 change | Final C08 working tree on 22 Nov 2026; evidence recorded in `0403f72`, but no separate tested SHA is stated | PASS — 47/47. Includes create/availability at the exact cutoff. This run predates the C10 outage-handling changes. |
+| Backend full suite, C10 change | C10 record reports `c79b072` plus the uncommitted logging fix. It does not record a separate Maven run date or tested SHA; the fix was later committed as `cf56a603b169ad5c092a6c066193c5077b08df4d` on 17 Nov 2026. | PASS — 46 tests, 0 failures, 0 errors, 0 skipped. This run predates the later C08 boundary correction. |
+| Frontend suite in stored C08 evidence | Final working tree on 22 Nov 2026 | PASS — 13/13; typecheck/build passed, lint had 0 errors and 1 warning |
+| Independent clean-checkout review | Candidate `e6e2e9c`, 22 Nov 2026 | PASS — another team member repeated the documented checks. This is historical evidence for that candidate, not a fresh review of the 5 Dec lockfile. |
+| Compose build/start and Flyway V15 | C09 historical candidate evidence, 22 Nov 2026 | PASS — all three services started and the backend applied V15 to PostgreSQL 17.11. The current commit's separate rerun is recorded below. |
+| Backend full suite | Commit `dab241327841908d39a442b909f3b79cf977727e`, 5 Dec 2026; Java 21.0.2; PostgreSQL 17.11; Flyway V15 | PASS — `.\mvnw.cmd test`, 50 tests, 0 failures, 0 errors, 0 skipped. The suite includes an actual PostgreSQL test with two concurrent scheduler instances; one reservation is transitioned once, with one history entry and notification. |
+| Expiry delay measurement | Commit `dab241327841908d39a442b909f3b79cf977727e`, 5 Dec 2026 | PASS — a fixed-clock test reports a maximum delay of 7,200,000 ms for a reservation processed two hours after the three-hour cutoff. Scheduler emits structured success/failure logs with `cancelledCount`, `maxCutoffDelayMs`, and `durationMs`; Compose logs showed successful polls with zero delay. |
+| Compose build/start and runtime | Commit `dab241327841908d39a442b909f3b79cf977727e`, 5 Dec 2026 | PASS — `docker compose up -d --build`; backend and frontend images built, all three services started, PostgreSQL 17 healthy, and backend startup logs confirm schema V15 and successful scheduler polling. Frontend returned HTTP 200; unauthenticated backend API returned HTTP 403 as expected by its security configuration. |
 
-**TC-C08-02: BLOCKED.** Pokus o baseline boundary běh byl skutečně proveden, ale test zůstává blokován: baseline create odmítá rezervaci za 2 h 59 min (`409 CONFLICT`), takže nelze dokončit ověření následného approve. Čeká se na opravu tohoto blokujícího nesouladu.
+The detailed historical C08 test results and the separately identified baseline test are in [`evidence-and-evolution.md`](evidence-and-evolution.md) and `docs/evidence/C08_baseline_TC-C08-02_2026-11-22/`.
 
-## Známá omezení
+### Remaining limitations
 
-- Scheduler pracuje s pevným intervalem; automatické storno může být opožděno o interval a dobu databázové operace.
-- Při výpadku backendu se scheduler spustí až po obnovení backendu.
-- Není doložen dedikovaný test závodu dvou scheduler instancí.
-- Vytvoření rezervace přesně na hranici tří hodin je stále přijato, zatímco expiry a approve považují stejnou hranici za uzavřenou.
+- Multi-scheduler concurrency is covered by a PostgreSQL-backed test: two scheduler instances racing over the same expired reservation produce one cancellation, one history entry, and one notification.
+- Scheduler delay is measured and emitted on every poll as `maxCutoffDelayMs`; the log also reports cancelled count and poll duration. The team accepts reviewing these logs and does not require centralized alerting for this release.
+- Backend downtime delays automatic processing until recovery; synchronous checks on reservation reads and late approval provide additional safeguards.
+- The team accepts log-based operational observation for this release; the scheduler metric does not route alerts to operators.
+- The verification above is tied to commit `dab241327841908d39a442b909f3b79cf977727e`; frontend tests/typecheck/lint/build and dependency audit were previously checked on the same committed tree on 5 Dec 2026.
 
-## Release decision
+## Historical C09 snapshot — 16 November 2026
 
-**CONDITIONAL**
-
-Důvod: kandidát prošel backendovým během 45/45 testů, skutečnou PostgreSQL integrační kontrolou, migrací V15, frontendovými testy, Compose buildem a kontrolou jiným členem týmu z čistého checkoutu. Release zůstává `CONDITIONAL`, protože TC-C08-02 je stále blokován baseline boundary nesouladem a čeká na opravu. Pokud se při opakování kontroly po opravě objeví selhání, kandidát přechází na `HOLD`.
+The original C09 candidate was assessed before the 22 November follow-up. Its recorded values (45 backend tests, 12 frontend tests, TC-C08-02 blocked, the cutoff mismatch, and zero audit findings) describe that historical snapshot only. The baseline issue and cutoff mismatch were subsequently resolved; the dependency audit was rerun and the development dependencies were patched on 5 December. Do not use the historical `BLOCKED` or `0 vulnerabilities` statements as the current status.

@@ -14,10 +14,14 @@ import consultation_reservation_backend.service.ReservationExpiryScheduler;
 import consultation_reservation_backend.service.ReservationService;
 import jakarta.persistence.EntityManager;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import javax.sql.DataSource;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -89,6 +93,9 @@ class ReservationExpiryPersistenceTests {
   void prepare() {
     transaction = new TransactionTemplate(transactions);
     assertTrue(AopUtils.isAopProxy(service));
+    jdbc.update(
+        "UPDATE reservations SET status = 'CANCELLED', cancelled_at = NOW(), "
+            + "cancellation_note = 'test fixture reset' WHERE status = 'PENDING'");
     reset(history, notifications);
   }
 
@@ -148,8 +155,10 @@ class ReservationExpiryPersistenceTests {
     var startsAt = OffsetDateTime.now(clock).plusHours(3);
     createReservation(startsAt);
 
-    service.cancelExpiredPendingReservations();
+    var firstRun = service.cancelExpiredPendingReservations();
 
+    assertEquals(1, firstRun.cancelledCount());
+    assertEquals(0, firstRun.maxCutoffDelayMs());
     assertEquals("CANCELLED", status());
     assertEquals(2, historyCount());
     assertEquals(1, cancellationNotificationCount());
@@ -179,7 +188,64 @@ class ReservationExpiryPersistenceTests {
     assertTrue(notification.contains("C08 Test"));
     assertTrue(notification.contains("Pedagog žádost včas neschválil."));
 
-    service.cancelExpiredPendingReservations();
+    var secondRun = service.cancelExpiredPendingReservations();
+    assertEquals(0, secondRun.cancelledCount());
+    assertEquals(0, secondRun.maxCutoffDelayMs());
+    assertEquals(2, historyCount());
+    assertEquals(1, cancellationNotificationCount());
+  }
+
+  @Test
+  void expiryRunReportsTheMaximumDelayAfterTheThreeHourCutoff() {
+    createReservation(OffsetDateTime.now(clock).plusHours(1));
+
+    var result = service.cancelExpiredPendingReservations();
+
+    assertEquals(1, result.cancelledCount());
+    assertEquals(Duration.ofHours(2).toMillis(), result.maxCutoffDelayMs());
+    assertEquals("CANCELLED", status());
+  }
+
+  @Test
+  void concurrentSchedulerInstancesCancelAnExpiredReservationOnlyOnce() throws Exception {
+    createReservation(OffsetDateTime.now(clock).plusHours(3));
+    var start = new CountDownLatch(1);
+    var ready = new CountDownLatch(2);
+    var executor = Executors.newFixedThreadPool(2);
+    var firstScheduler = new ReservationExpiryScheduler(service);
+    var secondScheduler = new ReservationExpiryScheduler(service);
+
+    try {
+      var first =
+          executor.submit(
+              () -> {
+                ready.countDown();
+                if (!start.await(10, TimeUnit.SECONDS))
+                  throw new IllegalStateException("Timed out waiting to start the first scheduler.");
+                firstScheduler.cancelExpiredPendingReservations();
+                return null;
+              });
+      var second =
+          executor.submit(
+              () -> {
+                ready.countDown();
+                if (!start.await(10, TimeUnit.SECONDS))
+                  throw new IllegalStateException("Timed out waiting to start the second scheduler.");
+                secondScheduler.cancelExpiredPendingReservations();
+                return null;
+              });
+
+      assertTrue(ready.await(10, TimeUnit.SECONDS));
+      start.countDown();
+      first.get(20, TimeUnit.SECONDS);
+      second.get(20, TimeUnit.SECONDS);
+    } finally {
+      start.countDown();
+      executor.shutdownNow();
+      assertTrue(executor.awaitTermination(10, TimeUnit.SECONDS));
+    }
+
+    assertEquals("CANCELLED", status());
     assertEquals(2, historyCount());
     assertEquals(1, cancellationNotificationCount());
   }
