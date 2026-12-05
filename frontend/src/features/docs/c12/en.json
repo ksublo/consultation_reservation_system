@@ -1,0 +1,276 @@
+{
+  "title": "C12 · Validation execution",
+  "sections": [
+    {
+      "id": "method",
+      "title": "Selected method and validation question",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": "Method B from C11 was completed: five open questions before using the application and one practical probe. It assessed whether the student understood that a submitted request is not yet a confirmed consultation and is awaiting teacher approval."
+        },
+        {
+          "type": "table",
+          "headers": ["Item", "Record"],
+          "rows": [
+            [
+              "Rationale for selection",
+              "The interview explored what the participant considers a confirmed consultation; the practical probe checked whether he recognizes that a submitted request is awaiting teacher action."
+            ],
+            ["Protocol reference", "docs/C11_validation_plan.md, section B"],
+            [
+              "Protocol amendments and rationale",
+              "The nearest available Monday slot was used during the Saturday session. The participant selected OFFLINE instead of the planned ONLINE mode; this deviation is recorded."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "participant-and-conditions",
+      "title": "Participant and session conditions",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Item", "Record"],
+          "rows": [
+            [
+              "Date, time and time zone",
+              "5 Dec 2026 (Saturday); reservation created at 18:33:10 Europe/Budapest; session start time is in the session evidence"
+            ],
+            ["Tested commit/tag", "Recorded in the session evidence."],
+            ["Anonymous code and participant role", "P1 — student, target user."],
+            [
+              "Target user or proxy; previous experience",
+              "Target user; unfamiliar with the application; usually arranges university consultations by email."
+            ],
+            ["Participant consent", "Yes, confirmed by the moderator."],
+            ["Interface language, browser and device", "Recorded in the session evidence."],
+            [
+              "Local environment and test data",
+              "Application testing was performed locally; the database readback used PostgreSQL."
+            ],
+            [
+              "Prepared slot and availability check",
+              "Karel Cerny, Monday 7 Dec 2026, 14:00–14:30 Europe/Budapest; slot 67c22312-963d-48f2-a116-9c66cab42111. It was ACTIVE and available before booking; the three-hour boundary was met."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": "At least one participant must be outside the team and unfamiliar with the application. Record only an anonymous code and necessary role/experience details. Do not store their name, password or session token."
+        }
+      ]
+    },
+    {
+      "id": "interview",
+      "title": "Interview before the probe",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": "Ask the questions in order before the participant uses the application. Do not teach product status names or the correct workflow. The responses below were language-edited by the moderator from notes and are not a verbatim transcript. Preserve their meaning and keep the response separate from your interpretation."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "#",
+            "Question",
+            "Response — moderator's language-edited record",
+            "Neutral follow-up",
+            "Separate interpretation / expectation"
+          ],
+          "rows": [
+            [
+              "1",
+              "How would you know that a consultation with a teacher is actually agreed?",
+              "I haven't seen the system yet, but I think there should be a message or status that tells me the consultation is confirmed.",
+              "No follow-up was needed.",
+              "Expects a visible confirmation message or status; said they had not seen the system before the interview."
+            ],
+            [
+              "2",
+              "What information would you want before submitting a request?",
+              "Mainly when it will be, how it will work and especially with whom, so everything is booked correctly. At our university we usually arrange this by email, so I can immediately see whom I'm writing to. Here it should be clear when and with whom I can schedule a consultation.",
+              "No follow-up was needed.",
+              "Needs to know the date/time and teacher, and also mentions how the consultation will work. Uses email as a comparison because the recipient is clear."
+            ],
+            [
+              "3",
+              "What would you expect to happen after submitting a request?",
+              "I expect the consultation to be booked somehow, but I don't expect it to be confirmed straight away. When I write an email, I agree a suitable date and time with the teacher. Even if I choose one of the offered slots, the teacher still doesn't know what I want to discuss, so I would probably wait for the request to be approved.",
+              "No follow-up was needed.",
+              "Distinguishes submitting a request from confirmation and expects the teacher to approve it."
+            ],
+            [
+              "4",
+              "What would you need to know if plans changed after the teacher accepted the request?",
+              "There should probably be a way to cancel it if something changes and I can't attend. If the teacher moves the appointment, I should get a message.",
+              "No follow-up was needed.",
+              "Expects a cancellation option and notification if the teacher reschedules."
+            ],
+            [
+              "5",
+              "What would you expect if the teacher did not respond and the consultation was approaching?",
+              "I would keep waiting for the teacher's response; if it didn't come through the app, I would probably contact them by email.",
+              "No follow-up was needed.",
+              "Expects a teacher response and plans to use email if none arrives in the app."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "probe",
+      "title": "Practical probe B",
+      "blocks": [
+        {
+          "type": "note",
+          "variant": "info",
+          "content": "The participant signed in as a student, selected the nearest available slot with Karel Cerny on Monday, 7 Dec 2026, 14:00–14:30, submitted request C11-B with note Discuss the validation evidence, and selected OFFLINE."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Time / order",
+            "Action and moderator record",
+            "Error / hesitation",
+            "Assistance",
+            "Observer note"
+          ],
+          "rows": [
+            [
+              "1",
+              "The participant intuitively found the nearest available Monday slot.",
+              "No hesitation.",
+              "None.",
+              "Karel Cerny's 14:00–14:30 slot was checked as available."
+            ],
+            [
+              "2",
+              "The participant filled in and submitted all required details.",
+              "No hesitation or error.",
+              "None.",
+              "He completed the task independently."
+            ],
+            [
+              "3",
+              "A brief message appeared after submission and disappeared. The participant opened My Reservations independently, found the request marked Awaiting approval, and stopped.",
+              "No hesitation or error.",
+              "None.",
+              "He considers the status normal and is waiting for the teacher's response and approval."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Readback after completion", "Actual result"],
+          "rows": [
+            [
+              "Completion — moderator's language-edited record",
+              "He stopped after seeing Awaiting approval in My Reservations. Comment: I consider this normal system behavior and am waiting for the teacher's response."
+            ],
+            [
+              "What they think happened",
+              "The submitted request appeared in My Reservations; moderator's record."
+            ],
+            [
+              "What they expect next and what the status means to them",
+              "He is waiting for the teacher's response and approval; he considers the status a normal system flow."
+            ],
+            ["Was assistance needed?", "No; he completed the task independently."],
+            [
+              "Post-task state check",
+              "Read-only check was performed after the task; the participant was not shown database queries or internal APIs."
+            ],
+            [
+              "Reservation: student P1, Karel Cerny, 7 Dec 2026 14:00–14:30, OFFLINE, PENDING",
+              "Read-only database check: exactly one matching row. Reservation be754318-0d17-465b-8054-1e378ad69419; slot 67c22312-963d-48f2-a116-9c66cab42111; slot ACTIVE and request awaiting approval."
+            ],
+            [
+              "CREATED history",
+              "Verified: c854a637-ed9f-415e-8962-b635c309bdcc; new status PENDING, created by the student."
+            ],
+            [
+              "Teacher notification",
+              "RESERVATION_CREATED, ID 95e486df-80c1-41de-ae47-c3ee9159e8cc, addressed to Karel Cerny; stored and unread in the database."
+            ],
+            [
+              "Readback method and evidence location",
+              "Read-only query against the regular PostgreSQL database; reservation, history and notification checked on 5 Dec 2026."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": "After the task, a read-only readback was performed against the regular PostgreSQL database. It confirmed one matching reservation, status PENDING, mode OFFLINE, a CREATED history event and a stored unread teacher notification. The participant was not shown the database or internal API."
+        }
+      ]
+    },
+    {
+      "id": "findings-and-decision",
+      "title": "Findings, decision and limitations",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Item", "Record"],
+          "rows": [
+            [
+              "What worked and what was unclear",
+              "The participant intuitively found a slot, entered the details without hesitation or help, and found Awaiting approval in My Reservations."
+            ],
+            [
+              "Claim supported or challenged by the result",
+              "He recognized the request was awaiting approval and expected a teacher response; the database confirmed OFFLINE/PENDING, history and notification."
+            ],
+            [
+              "Decision: keep, change or investigate further",
+              "Keep the current flow and request status."
+            ],
+            [
+              "Rationale for the decision",
+              "The participant completed the flow without help and understood its status; readback confirmed the persisted state. The selected mode was OFFLINE rather than the planned ONLINE."
+            ],
+            [
+              "Limitations and what cannot be generalized",
+              "One participant and one session; this validates this scenario only and cannot be generalized to all students or long-term usability."
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "The participant tested as a student, was unfamiliar with the app, and consented to participate.",
+            "Database readback confirmed the reservation, PENDING status, CREATED history and unread teacher notification.",
+            "Include this record and the readback evidence in the final ZIP before submission."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": "The participant's expectations are interpreted separately from the technical readback. A correctly persisted state alone does not establish general usability or understanding among all students."
+        }
+      ]
+    },
+    {
+      "id": "submission-checklist",
+      "title": "Submission checklist",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Check", "Status"],
+          "rows": [
+            ["Participant outside the team and unfamiliar with the app", "Complete"],
+            ["Consent and anonymization", "Complete"],
+            ["Tested version and session conditions recorded", "Complete — session evidence"],
+            ["C11 protocols A–D preserved", "Complete"],
+            ["Readback of persisted state", "Complete — regular database"],
+            [
+              "Participant responses separated from observations and technical evidence",
+              "Complete"
+            ],
+            ["C12 and evidence included in the final ZIP", "Before submission"]
+          ]
+        }
+      ]
+    }
+  ]
+}

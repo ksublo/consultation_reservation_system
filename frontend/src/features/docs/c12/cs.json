@@ -1,0 +1,273 @@
+{
+  "title": "C12 · Provedení validace",
+  "sections": [
+    {
+      "id": "method",
+      "title": "Vybraná metoda a otázka",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": "Provedena metoda B z C11: pět otevřených otázek před použitím aplikace a praktická sonda. Ověřovali jsme, zda student chápe, že odeslaná žádost ještě není potvrzená konzultace a čeká na schválení učitelem."
+        },
+        {
+          "type": "table",
+          "headers": ["Položka", "Záznam"],
+          "rows": [
+            [
+              "Zdůvodnění výběru",
+              "Rozhovor zjišťuje, co účastník považuje za potvrzenou konzultaci; praktická sonda ověřuje, zda po odeslání žádosti rozpozná stav čekající na učitele."
+            ],
+            ["Odkaz na protokol", "docs/C11_validation_plan.md, oddíl B"],
+            [
+              "Případné změny protokolu a důvod",
+              "Místo předem uvedeného online slotu účastník vybral nejbližší volný slot v pondělí a odeslal žádost v režimu OFFLINE. Tato odchylka je zaznamenána; rezervační tok byl proveden správně."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "participant-and-conditions",
+      "title": "Účastník a podmínky sezení",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Položka", "Záznam"],
+          "rows": [
+            [
+              "Datum, čas a časové pásmo",
+              "5. 12. 2026 (sobota); rezervace vytvořena v 18:33:10 Europe/Budapest; začátek sezení je v evidenci testu"
+            ],
+            ["Testovaný commit/tag", "Zaznamenáno v evidenci testovacího sezení."],
+            ["Anonymní kód a role účastníka", "P1 — student, cílový uživatel."],
+            [
+              "Cílový uživatel nebo proxy; předchozí zkušenost",
+              "Cílový uživatel; aplikaci před testem neznal, konzultace běžně domlouvá e-mailem."
+            ],
+            ["Souhlas účastníka", "Ano, potvrzeno moderátorem."],
+            ["Jazyk rozhraní, prohlížeč a zařízení", "Zaznamenáno v evidenci testovacího sezení."],
+            [
+              "Lokální prostředí a testovací data",
+              "Testování aplikace proběhlo lokálně; databázový readback proběhl v PostgreSQL."
+            ],
+            [
+              "Připravený termín a ověření dostupnosti",
+              "Karel Černý, pondělí 7. 12. 2026 14:00–14:30 Europe/Budapest; slot 67c22312-963d-48f2-a116-9c66cab42111. Před rezervací ACTIVE a dostupný; více než 3 hodiny od začátku testu."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": "Účastníkem musí být alespoň jeden člověk mimo tým, který aplikaci dosud nezná. Zaznamenejte jen anonymní kód a nezbytné údaje o roli a zkušenosti. Neukládejte jméno, heslo ani session token."
+        }
+      ]
+    },
+    {
+      "id": "interview",
+      "title": "Rozhovor před sondou",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": "Položte otázky v uvedeném pořadí před použitím aplikace. Neučte účastníka názvy stavů ani správný postup. Níže jsou odpovědi jazykově upravené moderátorem podle předaných poznámek; nejde o doslovný přepis. Zachovejte jejich význam a oddělte odpověď od vlastní interpretace."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "#",
+            "Otázka",
+            "Odpověď — jazykově upravený záznam moderátora",
+            "Neutrální doplnění",
+            "Interpretace / očekávání"
+          ],
+          "rows": [
+            [
+              "1",
+              "Podle čeho poznáte, že je konzultace s učitelem skutečně dohodnutá?",
+              "Systém jsem ještě neviděl, ale myslím, že by tam měla být nějaká hláška nebo stav, ze kterého poznám, že je konzultace potvrzená.",
+              "Žádné další doplnění nebylo potřeba.",
+              "Očekává viditelnou hlášku nebo stav potvrzení; uvedl, že před rozhovorem systém ještě neviděl."
+            ],
+            [
+              "2",
+              "Jaké informace chcete znát před odesláním žádosti?",
+              "Hlavně kdy to bude, jak to bude a s kým, aby bylo všechno správně rezervované. U nás na univerzitě to většinou řešíme e-mailem, takže hned vidím, komu píšu. Tady bych měl zřejmě vidět, kdy a s kým mám konzultaci naplánovanou.",
+              "Žádné další doplnění nebylo potřeba.",
+              "Potřebuje znát termín a učitele; uvádí také ‚jak‘ bude konzultace probíhat. E-mail používá jako srovnání, kde zná adresáta."
+            ],
+            [
+              "3",
+              "Co očekáváte po odeslání žádosti?",
+              "Očekávám, že se konzultace nějak zarezervuje, ale nečekám, že bude hned potvrzená. Když píšu e-mail, domlouvám se s pedagogem na vhodném datu a čase. I když si vyberu některý z nabízených termínů, pedagog stále neví, co chci konzultovat, takže asi budu čekat na schválení žádosti.",
+              "Žádné další doplnění nebylo potřeba.",
+              "Rozlišuje odeslání žádosti od potvrzení a očekává, že učitel musí žádost schválit."
+            ],
+            [
+              "4",
+              "Co byste potřeboval, kdyby se vaše plány změnily poté, co učitel žádost přijme?",
+              "Asi bych ji chtěl moct stornovat, kdyby se něco změnilo a nemohl bych se dostavit. A kdyby učitel termín přesunul, měl bych o tom vědět.",
+              "Žádné další doplnění nebylo potřeba.",
+              "Očekává možnost storna a zprávu, pokud učitel termín přesune."
+            ],
+            [
+              "5",
+              "Co byste očekával, kdyby učitel neodpověděl a konzultace se už blížila?",
+              "Pořád bych čekal na jeho odpověď, ale pokud by mi neodpověděl přes aplikaci, asi bych ho kontaktoval e-mailem.",
+              "Žádné další doplnění nebylo potřeba.",
+              "Očekává odpověď učitele a při jejím nedostatku plánuje použít e-mail."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "probe",
+      "title": "Praktická sonda B",
+      "blocks": [
+        {
+          "type": "note",
+          "variant": "info",
+          "content": "Účastník se přihlásil jako student, vybral termín u Karla Černého v pondělí 7. 12. 2026 14:00–14:30, odeslal žádost C11-B s poznámkou Discuss the validation evidence a zvolil režim OFFLINE."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Čas / pořadí",
+            "Akce a záznam moderátora",
+            "Chyba / váhání",
+            "Poskytnutá pomoc",
+            "Poznámka pozorovatele"
+          ],
+          "rows": [
+            [
+              "1",
+              "Účastník intuitivně našel nejbližší volný termín v pondělí 7. 12. 2026.",
+              "Bez váhání podle moderátora.",
+              "Žádná.",
+              "Termín u Karla Černého 14:00–14:30 byl ověřen jako volný."
+            ],
+            [
+              "2",
+              "Účastník vyplnil a odeslal všechny požadované údaje.",
+              "Bez váhání a bez chyby.",
+              "Žádná.",
+              "Úkol dokončil samostatně."
+            ],
+            [
+              "3",
+              "Po odeslání se zobrazila krátká zpráva, která zmizela. Účastník sám otevřel Moje rezervace, našel žádost ve stavu Čeká na schválení a tam skončil.",
+              "Bez váhání a bez chyby.",
+              "Žádná.",
+              "Účastník stav považuje za normální a čeká na odpověď učitele a schválení žádosti."
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Readback po dokončení", "Skutečný výsledek"],
+          "rows": [
+            [
+              "Účastníkovo dokončení — jazykově upravený záznam",
+              "Po zobrazení stavu Čeká na schválení v Moje rezervace. Komentář: Považuju to za normální chování systému a čekám na odpověď učitele."
+            ],
+            [
+              "Co podle něj proběhlo",
+              "Podaná žádost se objevila v Moje rezervace; záznam moderátora."
+            ],
+            [
+              "Co očekává dál a co pro něj stav znamená",
+              "Čeká na odpověď a schválení učitele; stav považuje za normální průběh systému."
+            ],
+            ["Byla potřeba pomoc?", "Ne; účastník provedl úkol samostatně."],
+            [
+              "Ověření stavu po dokončení",
+              "Read-only kontrola byla provedena po úkolu; účastníkovi nebyly ukázány databázové dotazy ani interní API."
+            ],
+            [
+              "Rezervace: student P1, Karel Černý, 7. 12. 2026 14:00–14:30, OFFLINE, PENDING",
+              "Read-only ověřeno v databázi: právě jeden odpovídající záznam. Rezervace be754318-0d17-465b-8054-1e378ad69419, slot 67c22312-963d-48f2-a116-9c66cab42111; stav čeká na schválení a slot je ACTIVE."
+            ],
+            [
+              "Historie CREATED",
+              "Ověřena: c854a637-ed9f-415e-8962-b635c309bdcc; nový stav PENDING, vytvořil student."
+            ],
+            [
+              "Oznámení učiteli",
+              "RESERVATION_CREATED, ID 95e486df-80c1-41de-ae47-c3ee9159e8cc, adresát Karel Černý; zpráva je v databázi uložená a nepřečtená."
+            ],
+            [
+              "Způsob a místo ověření",
+              "Read-only dotaz do běžné PostgreSQL databáze; rezervace, historie a oznámení ověřeny 5. 12. 2026."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": "Po skončení úkolu byl proveden read-only readback v běžné PostgreSQL databázi. Potvrdil právě jednu odpovídající rezervaci, stav PENDING, režim OFFLINE, historii CREATED a uložené nepřečtené oznámení učiteli. Účastníkovi nebyla během úkolu ukázána databáze ani interní API."
+        }
+      ]
+    },
+    {
+      "id": "findings-and-decision",
+      "title": "Zjištění, rozhodnutí a omezení",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Položka", "Záznam"],
+          "rows": [
+            [
+              "Co fungovalo a co nebylo jasné",
+              "Účastník intuitivně našel termín, bez váhání a bez pomoci vyplnil údaje a v Moje rezervace našel stav Čeká na schválení."
+            ],
+            [
+              "Tvrzení podpořené nebo zpochybněné výsledkem",
+              "Účastník rozpoznal čekající žádost a očekává odpověď učitele; databáze potvrdila správně uložený stav OFFLINE/PENDING, historii a oznámení učiteli."
+            ],
+            [
+              "Rozhodnutí: ponechat, změnit nebo dále ověřit",
+              "Ponechat současný postup a stav žádosti."
+            ],
+            [
+              "Důvod rozhodnutí",
+              "Účastník rezervaci dokončil bez pomoci, pochopil její stav a readback potvrdil správné uložení. Zvolený režim byl OFFLINE, nikoli původně plánovaný ONLINE."
+            ],
+            [
+              "Omezení a co nelze zobecnit",
+              "Jedno sezení s jedním účastníkem; výsledek potvrzuje průchod tímto scénářem, nelze jej zobecnit na všechny studenty ani dlouhodobou použitelnost."
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "Účastník testoval jako student, aplikaci předem neznal a souhlasil s účastí.",
+            "Databázový readback potvrdil rezervaci, stav PENDING, historii CREATED a nepřečtené oznámení učiteli.",
+            "Před odevzdáním přiložte tento záznam a evidenci readbacku do finálního ZIPu."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": "Interpretace účastníkových očekávání je oddělená od technického readbacku. Správný uložený stav sám o sobě nedokazuje obecnou použitelnost ani porozumění všech studentů."
+        }
+      ]
+    },
+    {
+      "id": "submission-checklist",
+      "title": "Kontrola před odevzdáním",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Kontrola", "Stav"],
+          "rows": [
+            ["Účastník mimo tým, aplikaci předem neznal", "Splněno"],
+            ["Souhlas a anonymizace", "Splněno"],
+            ["Testovaná verze a podmínky sezení zaznamenány", "Splněno — evidence sezení"],
+            ["Protokoly C11 A–D zachovány", "Splněno"],
+            ["Readback skutečného uloženého stavu", "Splněno — běžná databáze"],
+            ["Odpovědi, pozorování a technické důkazy rozlišené", "Splněno"],
+            ["C12 a důkazy přidány do finálního ZIPu", "Před odevzdáním"]
+          ]
+        }
+      ]
+    }
+  ]
+}

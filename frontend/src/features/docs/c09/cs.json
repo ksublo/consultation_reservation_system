@@ -103,7 +103,12 @@
             [
               "Frontend",
               "npm ci, npm test, npm run typecheck, npm run lint, npm run build",
-              "PASS dne 5. 12. 2026 na main@dab2413 — 15/15 testů, typecheck a build; lint 0 errors a 1 existující warning."
+              "PASS dne 5. 12. 2026 na main@69d9c2a — 15/15 testů, typecheck a build; lint 0 errors a 1 existující warning."
+            ],
+            [
+              "Formátování frontend",
+              "npm run format:check",
+              "PASS dne 5. 12. 2026 na main@69d9c2a — všechny soubory odpovídají Prettier formátování."
             ],
             [
               "Dependency audit",

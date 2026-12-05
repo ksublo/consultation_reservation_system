@@ -106,7 +106,12 @@
             [
               "Frontend",
               "npm ci, npm test, npm run typecheck, npm run lint, npm run build",
-              "PASS on 5 Dec 2026 on main@dab2413 — 15/15 tests, typecheck and build; lint 0 errors and 1 existing warning."
+              "PASS on 5 Dec 2026 on main@69d9c2a — 15/15 tests, typecheck and build; lint 0 errors and 1 existing warning."
+            ],
+            [
+              "Frontend formatting",
+              "npm run format:check",
+              "PASS on 5 Dec 2026 on main@69d9c2a — all files match Prettier formatting."
             ],
             [
               "Dependency audit",
