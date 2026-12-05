@@ -6,8 +6,8 @@ This reassessment supersedes the stale C09 status recorded on 16 November. It in
 
 | Item | Current identification |
 |---|---|
-| Repository revision | `main@dab241327841908d39a442b909f3b79cf977727e` (`test: verify concurrent reservation expiry and log scheduler delay`, 5 Dec 2026) |
-| Current backend code revision | `dab241327841908d39a442b909f3b79cf977727e`, clean working tree at verification |
+| Repository revision | `main@69d9c2ab6696d70a5ea0eaeef593e22983961058` (`Fix/all before end`, 5 Dec 2026) |
+| Verified backend code revision | `dab241327841908d39a442b909f3b79cf977727e`; backend source is unchanged between this tested commit and current HEAD |
 | C08 implementation | PR #67 merge `3a49a89`; original implementation commit `a5cf9d9` has the same source tree |
 | Before-change baseline | `main@99210f0`, Flyway V14 |
 | Frontend check environment | Windows, Node `v22.22.3`, npm `11.15.0`; commit `dab241327841908d39a442b909f3b79cf977727e`, checked 5 Dec 2026 |
@@ -27,10 +27,11 @@ Before remediation on 5 December, `npm audit` reported two development-only tran
 
 | Check | Version/date | Actual result |
 |---|---|---|
-| Frontend tests | Commit `dab241327841908d39a442b909f3b79cf977727e`, 5 Dec 2026 | PASS — 15 tests in 5 files |
-| Frontend typecheck | Same checkout and date | PASS — `npm run typecheck` |
-| Frontend production build | Same checkout and date | PASS — `npm run build` |
-| Frontend lint | Same checkout and date | PASS — 0 errors; 1 existing Fast Refresh warning at `HistoryPeriodFilter.tsx:34` |
+| Frontend tests | Current HEAD `69d9c2ab6696d70a5ea0eaeef593e22983961058`, 5 Dec 2026 | PASS — 15 tests in 5 files |
+| Frontend formatting | Same HEAD and date | PASS — `npm run format:check`; all files match Prettier formatting |
+| Frontend typecheck | Same HEAD and date | PASS — `npm run typecheck` |
+| Frontend production build | Same HEAD and date | PASS — `npm run build` |
+| Frontend lint | Same HEAD and date | PASS — 0 errors; 1 existing Fast Refresh warning at `HistoryPeriodFilter.tsx:34` |
 | Full dependency audit | Updated lockfile, 5 Dec 2026 | PASS — 0 vulnerabilities; patched versions are `cross-spawn@7.1.2` and `minimatch@11.0.10` |
 | Backend full suite, C08 change | Final C08 working tree on 22 Nov 2026; evidence recorded in `0403f72`, but no separate tested SHA is stated | PASS — 47/47. Includes create/availability at the exact cutoff. This run predates the C10 outage-handling changes. |
 | Backend full suite, C10 change | C10 record reports `c79b072` plus the uncommitted logging fix. It does not record a separate Maven run date or tested SHA; the fix was later committed as `cf56a603b169ad5c092a6c066193c5077b08df4d` on 17 Nov 2026. | PASS — 46 tests, 0 failures, 0 errors, 0 skipped. This run predates the later C08 boundary correction. |
@@ -49,7 +50,7 @@ The detailed historical C08 test results and the separately identified baseline 
 - Scheduler delay is measured and emitted on every poll as `maxCutoffDelayMs`; the log also reports cancelled count and poll duration. The team accepts reviewing these logs and does not require centralized alerting for this release.
 - Backend downtime delays automatic processing until recovery; synchronous checks on reservation reads and late approval provide additional safeguards.
 - The team accepts log-based operational observation for this release; the scheduler metric does not route alerts to operators.
-- The verification above is tied to commit `dab241327841908d39a442b909f3b79cf977727e`; frontend tests/typecheck/lint/build and dependency audit were previously checked on the same committed tree on 5 Dec 2026.
+- The backend and Compose verification above is tied to commit `dab241327841908d39a442b909f3b79cf977727e`; backend source is unchanged at current HEAD `69d9c2a`. Frontend tests/typecheck/lint/build and Prettier were rerun on current HEAD; dependency audit was checked against the unchanged lockfile on 5 Dec 2026.
 
 ## Historical C09 snapshot — 16 November 2026
 

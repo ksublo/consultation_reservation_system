@@ -368,7 +368,7 @@ Pravidla nyní vlastní jedna služba. Samostatnou třídu pro rozhodovací prav
 
 ## C08 — Automatické storno neschválených rezervací
 
-Implementační reference je commit `a5cf9d99bfa860a31a6cccfc870edc8e4bc6d4c4` na větvi `feat/auto-cancel-unapproved-reservations` ([PR #67](https://github.com/ksublo/consultation_reservation_system/pull/67)). Tento oddíl popisuje tento kód; dokumentační změny jsou na `main`.
+Základní implementační reference je commit `a5cf9d99bfa860a31a6cccfc870edc8e4bc6d4c4` na větvi `feat/auto-cancel-unapproved-reservations` ([PR #67](https://github.com/ksublo/consultation_reservation_system/pull/67)). Pozdější sjednocení hranice a ověření souběhu schedulerů a měření zpoždění jsou doložené v C09 na commitu `dab241327841908d39a442b909f3b79cf977727e`.
 
 ### Vlastnictví pravidla a běh
 
@@ -380,6 +380,6 @@ Nový stav `EXPIRED` nepřibyl. Rezervace přejde z `PENDING` do `CANCELLED`, p�
 
 ### Cutoff a ověřené limity
 
-Schválení i ruční storno jsou zakázány při `startsAt <= now + 3 h`; UI deaktivuje odpovídající ovládání na stejné hranici. Vytvoření rezervace ale odmítá pouze čas dřívější než `now + 3 h`, takže přesnou hranici stále přijímá a scheduler ji může bezprostředně poté stornovat. Jde o známý nesjednocený okraj, nikoli o vlastnost vyřešenou C08.
+Vytvoření rezervace i nabídka dostupnosti vyžadují `startsAt > now + 3 h`; přesná tříhodinová hranice je uzavřená. Schválení i ruční storno jsou rovněž zakázány při `startsAt <= now + 3 h` a UI na stejné hranici deaktivuje odpovídající akce. Integrační testy ověřují přesnou hranici i souběh dvou schedulerů nad stejnou rezervací. Scheduler v logu každého běhu uvádí počet storen, maximální zpoždění od cutoffu a dobu běhu.
 
-Scheduler může při běžném provozu reagovat s prodlevou intervalu a během výpadku backendu neběží; po restartu se prošlé žádosti dohledají. Testy pokrývají hranici, opakované zpracování, rollback auditu/oznámení, přímé API odmítnutí a frontendové disabled stavy. Samostatný test závodu více instancí scheduleru a provozní monitoring prodlevy doloženy nejsou. Výsledky a přesné počty jsou v [evidence C08](evidence-and-evolution.md#c08-verification-evidence--automatické-storno-neschválených-rezervací).
+Scheduler může při běžném provozu reagovat s prodlevou intervalu a během výpadku backendu neběží; po restartu se prošlé žádosti dohledají. Testy pokrývají hranici, opakované zpracování, rollback auditu/oznámení, přímé API odmítnutí, frontendové disabled stavy a souběh dvou schedulerů. Prodleva je zaznamenána v aplikačních logách; centrální alerty nejsou pro aktuální release požadované. Výsledky a přesné počty jsou v [evidence C08](evidence-and-evolution.md#c08-verification-evidence--automatické-storno-neschválených-rezervací) a [záznamu C09](C09_release_candidate.md).
