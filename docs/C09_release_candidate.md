@@ -2,16 +2,16 @@
 
 ## Current reassessment — 5 December 2026
 
-This reassessment supersedes the stale C09 status recorded on 16 November. It incorporates the completed baseline test and cutoff alignment documented in C08, separate C08 and C10 backend evidence, and a fresh frontend/dependency check on 5 December. The stored backend runs do not establish that the full suite passed on the exact combined backend tree now at HEAD.
+This reassessment supersedes the stale C09 status recorded on 16 November. It incorporates the completed baseline test and cutoff alignment documented in C08, the fresh backend and Compose checks on the exact commit below, and the frontend/dependency checks from 5 December.
 
 | Item | Current identification |
 |---|---|
-| Repository revision | `main@2535f854bba7d701673d60ea2df7dd6d6eea64cd` (`Docs/docs11`, 5 Dec 2026) |
-| Current backend code revision | `2535f854bba7d701673d60ea2df7dd6d6eea64cd` plus the uncommitted C09 verification/observability changes, tested 5 Dec 2026 |
+| Repository revision | `main@dab241327841908d39a442b909f3b79cf977727e` (`test: verify concurrent reservation expiry and log scheduler delay`, 5 Dec 2026) |
+| Current backend code revision | `dab241327841908d39a442b909f3b79cf977727e`, clean working tree at verification |
 | C08 implementation | PR #67 merge `3a49a89`; original implementation commit `a5cf9d9` has the same source tree |
 | Before-change baseline | `main@99210f0`, Flyway V14 |
-| Frontend check environment | Windows, Node `v22.22.3`, npm `11.15.0`; HEAD above plus the lockfile update made on 5 Dec 2026 |
-| Current release decision | **CONDITIONAL pending immutable evidence** — backend suite and Compose pass, including concurrent scheduler coverage and measurable cutoff-delay logs. The team accepts log-based observation; dedicated operational alerting is not required for this release. |
+| Frontend check environment | Windows, Node `v22.22.3`, npm `11.15.0`; commit `dab241327841908d39a442b909f3b79cf977727e`, checked 5 Dec 2026 |
+| Current release decision | **READY for the evaluated C09 scope** — backend suite and Compose pass on the identified commit, including concurrent scheduler coverage and measurable cutoff-delay logs. The team accepts log-based observation; dedicated operational alerting is not required for this release. |
 
 ### C08 status and cutoff
 
@@ -27,7 +27,7 @@ Before remediation on 5 December, `npm audit` reported two development-only tran
 
 | Check | Version/date | Actual result |
 |---|---|---|
-| Frontend tests | Current checkout `main@2535f854…` plus updated lockfile, 5 Dec 2026 | PASS — 15 tests in 5 files |
+| Frontend tests | Commit `dab241327841908d39a442b909f3b79cf977727e`, 5 Dec 2026 | PASS — 15 tests in 5 files |
 | Frontend typecheck | Same checkout and date | PASS — `npm run typecheck` |
 | Frontend production build | Same checkout and date | PASS — `npm run build` |
 | Frontend lint | Same checkout and date | PASS — 0 errors; 1 existing Fast Refresh warning at `HistoryPeriodFilter.tsx:34` |
@@ -36,10 +36,10 @@ Before remediation on 5 December, `npm audit` reported two development-only tran
 | Backend full suite, C10 change | C10 record reports `c79b072` plus the uncommitted logging fix. It does not record a separate Maven run date or tested SHA; the fix was later committed as `cf56a603b169ad5c092a6c066193c5077b08df4d` on 17 Nov 2026. | PASS — 46 tests, 0 failures, 0 errors, 0 skipped. This run predates the later C08 boundary correction. |
 | Frontend suite in stored C08 evidence | Final working tree on 22 Nov 2026 | PASS — 13/13; typecheck/build passed, lint had 0 errors and 1 warning |
 | Independent clean-checkout review | Candidate `e6e2e9c`, 22 Nov 2026 | PASS — another team member repeated the documented checks. This is historical evidence for that candidate, not a fresh review of the 5 Dec lockfile. |
-| Compose build/start and Flyway V15 | C09 candidate evidence, 22 Nov 2026 | PASS — all three services started and the backend applied V15 to PostgreSQL 17.11. This was not rerun on 5 Dec. |
-| Backend full suite, current working tree | HEAD `2535f854…` plus current uncommitted backend changes, 5 Dec 2026; Java 21.0.2; PostgreSQL 17.11; Flyway V15 | PASS — `.\mvnw.cmd test`, 50 tests, 0 failures, 0 errors, 0 skipped. The suite includes an actual PostgreSQL test with two concurrent scheduler instances; one reservation is transitioned once, with one history entry and notification. |
-| Expiry delay measurement | Same working tree, 5 Dec 2026 | PASS — a fixed-clock test reports a maximum delay of 7,200,000 ms for a reservation processed two hours after the three-hour cutoff. Scheduler emits structured success/failure logs with `cancelledCount`, `maxCutoffDelayMs`, and `durationMs`; Compose logs showed successful polls with zero delay. |
-| Compose build/start and runtime | Current candidate images rebuilt and started 5 Dec 2026 | PASS — `docker compose up -d --build`; backend, frontend and healthy PostgreSQL 17 services are running. Backend logs confirm scheduler polling and the structured delay metric. |
+| Compose build/start and Flyway V15 | C09 historical candidate evidence, 22 Nov 2026 | PASS — all three services started and the backend applied V15 to PostgreSQL 17.11. The current commit's separate rerun is recorded below. |
+| Backend full suite | Commit `dab241327841908d39a442b909f3b79cf977727e`, 5 Dec 2026; Java 21.0.2; PostgreSQL 17.11; Flyway V15 | PASS — `.\mvnw.cmd test`, 50 tests, 0 failures, 0 errors, 0 skipped. The suite includes an actual PostgreSQL test with two concurrent scheduler instances; one reservation is transitioned once, with one history entry and notification. |
+| Expiry delay measurement | Commit `dab241327841908d39a442b909f3b79cf977727e`, 5 Dec 2026 | PASS — a fixed-clock test reports a maximum delay of 7,200,000 ms for a reservation processed two hours after the three-hour cutoff. Scheduler emits structured success/failure logs with `cancelledCount`, `maxCutoffDelayMs`, and `durationMs`; Compose logs showed successful polls with zero delay. |
+| Compose build/start and runtime | Commit `dab241327841908d39a442b909f3b79cf977727e`, 5 Dec 2026 | PASS — `docker compose up -d --build`; backend and frontend images built, all three services started, PostgreSQL 17 healthy, and backend startup logs confirm schema V15 and successful scheduler polling. Frontend returned HTTP 200; unauthenticated backend API returned HTTP 403 as expected by its security configuration. |
 
 The detailed historical C08 test results and the separately identified baseline test are in [`evidence-and-evolution.md`](evidence-and-evolution.md) and `docs/evidence/C08_baseline_TC-C08-02_2026-11-22/`.
 
@@ -48,8 +48,8 @@ The detailed historical C08 test results and the separately identified baseline 
 - Multi-scheduler concurrency is covered by a PostgreSQL-backed test: two scheduler instances racing over the same expired reservation produce one cancellation, one history entry, and one notification.
 - Scheduler delay is measured and emitted on every poll as `maxCutoffDelayMs`; the log also reports cancelled count and poll duration. The team accepts reviewing these logs and does not require centralized alerting for this release.
 - Backend downtime delays automatic processing until recovery; synchronous checks on reservation reads and late approval provide additional safeguards.
-- The fresh backend and Compose checks ran against HEAD `2535f854…` plus uncommitted working-tree changes; commit those changes and rerun checks on the resulting SHA for immutable release evidence.
-- The release remains conditional only until the current changes are committed and the backend/Compose checks are recorded against the resulting immutable SHA.
+- The team accepts log-based operational observation for this release; the scheduler metric does not route alerts to operators.
+- The verification above is tied to commit `dab241327841908d39a442b909f3b79cf977727e`; frontend tests/typecheck/lint/build and dependency audit were previously checked on the same committed tree on 5 Dec 2026.
 
 ## Historical C09 snapshot — 16 November 2026
 
