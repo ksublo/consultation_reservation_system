@@ -44,7 +44,7 @@
             ],
             [
               "Application version running during the session",
-              "A separate application commit/tag from the session was not recorded. The C12 commit adds the validation record and its frontend presentation; by itself it does not identify the exact source snapshot used to run the application."
+              "According to the moderator, the application was tested at commit 38d32948951f013ced8a04fccd5a795b5465b519 (PR #78)."
             ],
             ["Anonymous code and participant role", "P1 — student, target user."],
             [
@@ -271,8 +271,8 @@
             ["Participant outside the team and unfamiliar with the app", "Complete"],
             ["Consent and anonymization", "Complete"],
             [
-              "Commit associated with the C12 record included",
-              "Complete — 38d32948951f013ced8a04fccd5a795b5465b519"
+              "Tested application revision and C12 record commit included",
+              "Complete — 38d32948951f013ced8a04fccd5a795b5465b519 (PR #78)"
             ],
             ["Exact start time, interface language, browser and device recorded", "Not recorded"],
             ["C11 protocols A–D preserved", "Complete"],

@@ -44,7 +44,7 @@
             ],
             [
               "Verze aplikace spuštěná během sezení",
-              "Samostatný commit/tag aplikace nebyl zaznamenán. Commit C12 přidává dokumentaci a její frontendové zobrazení; sám o sobě nedokládá přesný zdrojový snapshot spuštěné aplikace."
+              "Podle potvrzení moderátorky proběhlo testování aplikace na commitu 38d32948951f013ced8a04fccd5a795b5465b519 (PR #78)."
             ],
             ["Anonymní kód a role účastníka", "P1 — student, cílový uživatel."],
             [
@@ -271,8 +271,8 @@
             ["Účastník mimo tým, aplikaci předem neznal", "Splněno"],
             ["Souhlas a anonymizace", "Splněno"],
             [
-              "Commit související se záznamem C12 uveden",
-              "Splněno — 38d32948951f013ced8a04fccd5a795b5465b519"
+              "Testovaná revize aplikace a commit záznamu C12 uvedeny",
+              "Splněno — 38d32948951f013ced8a04fccd5a795b5465b519 (PR #78)"
             ],
             ["Přesný začátek, jazyk rozhraní, prohlížeč a zařízení zaznamenány", "Nezaznamenáno"],
             ["Protokoly C11 A–D zachovány", "Splněno"],
