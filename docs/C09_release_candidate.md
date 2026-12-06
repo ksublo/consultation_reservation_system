@@ -20,8 +20,9 @@ TypeScript checking, production build and formatting of all changed JSON
 documents. Lint returned **0 errors and 1 existing Fast Refresh warning** at
 `HistoryPeriodFilter.tsx:34`. Node 22.23.2 / npm 10.9.8 were used with existing
 installed dependencies. `frontend-checks.txt` contains the console output;
-the initial documentation-label assertion failure is separately retained and
-explained in the evidence README. No test assertions were weakened.
+the initial documentation-label assertion failure is explained in the evidence
+README. Its obsolete console dump was removed; the passing output is retained.
+No test assertions were weakened.
 
 Decision: **CONDITIONAL**. Automated verification does not establish the build
 used in the C12 human session or replace its missing original SQL output.

@@ -50,8 +50,8 @@ JSON files. The final run began at 14:59:55 local time on 6 December 2026.
 The first frontend run passed 19/20: the documentation renderer test expected
 the release-decision label that the copy edit had shortened. The label was
 restored while retaining the corrected baseline and limitations; no test was
-removed or weakened. `frontend-initial.txt` preserves that failed attempt;
-`frontend-checks.txt` records the subsequent verification.
+removed or weakened. `frontend-checks.txt` records the subsequent passing
+verification.
 
 ## C12 recovery query
 

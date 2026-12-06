@@ -97,13 +97,13 @@
               "F2 — missing automated evidence for overlapping reservations",
               "ACCEPTED",
               "ReservationCreationPersistenceTests against PostgreSQL rejects an occupied slot and overlapping interval while allowing adjacent intervals on both sides.",
-              "The 2 Nov 2026 C07 run passed all 37 backend tests against PostgreSQL; see C07 Verification Evidence."
+              "The evidence records 31 backend tests historically on 26 Oct 2026; the C07 run on commit 31a22ad records 37/37 tests against PostgreSQL on 2 Nov 2026. Current verification is documented separately in C09."
             ],
             [
               "F3 — secondary endpoint bypassed the reservation lifecycle when cancelling a slot",
               "ACCEPTED",
               "Both slot-cancellation endpoints use the authenticated actor and delegate the reservation transition to ReservationService, including authorization, cutoff, reason, history and notification.",
-              "ReservationAuthorizationTests covers spoofed-identity regressions and the owner's successful path; the complete suite passed in the current C07 run."
+              "ReservationAuthorizationTests covers spoofed-identity regressions and the owner's successful path; current verification is documented separately in C09."
             ],
             [
               "B1, R1, R4, R5, A2, A4, Q1, Q3",
@@ -137,7 +137,7 @@
               "2. Architecture",
               "React → Spring Boot API → ReservationService → PostgreSQL. ReservationService owns the lifecycle, history and notifications; PostgreSQL protects active-slot exclusivity.",
               "docs/architecture-and-decisions.md ADR-01; backend/src/main/java/consultation_reservation_backend/service/ReservationService.java; V1 migration.",
-              "Show the existing diagram against the source baseline and confirm the transaction boundary."
+              "Show the existing diagram against source baseline 3c25e78 and confirm the transaction boundary."
             ],
             [
               "3. Detailed design",
@@ -148,8 +148,8 @@
             [
               "4. Verification",
               "Creation persistence, authorization, approval persistence and cancellation persistence have corresponding automated test classes.",
-              "ReservationCreationPersistenceTests; ReservationAuthorizationTests; ReservationApprovalPersistenceTests; ReservationCancellationPersistenceTests. C07 Verification Evidence records 37 backend tests passed on 2 Nov 2026.",
-              "The full backend and frontend checks were rerun for the C07 working tree; see the evidence record and its commit limitation."
+              "ReservationCreationPersistenceTests; ReservationAuthorizationTests; ReservationApprovalPersistenceTests; ReservationCancellationPersistenceTests. C07 Verification Evidence records 31 backend tests historically on 26 Oct 2026 and 37 backend tests passed on 2 Nov 2026.",
+              "The C07 record is historical; its 37-test result is tied to commit 31a22ad. Current backend and frontend checks are documented separately in C09."
             ],
             [
               "5. C06 engineering decision",
@@ -162,7 +162,7 @@
         {
           "type": "note",
           "variant": "info",
-          "content": "The references identify what to open during review. The 2 Nov 2026 test results apply to C07 commit 31a22ad on fix/docs-c07&corrections, including the documented R-01 fix."
+          "content": "The references identify what to open during review. The C07 result is historical: 37 backend tests were recorded on 2 Nov 2026 for commit 31a22ad. Current concurrent approval is covered by newer C09 tests."
         }
       ]
     },

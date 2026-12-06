@@ -8,6 +8,27 @@ const translate = ((key: string) => key) as TFunction
 describe('DocumentationPage structured evidence', () => {
   afterEach(cleanup)
 
+  it.each(['cs', 'en'] as const)(
+    'opens every documentation tab in %s with working section links',
+    (language) => {
+      render(<DocumentationPage language={language} t={translate} />)
+
+      const tabs = screen.getAllByRole('tab')
+      expect(tabs).toHaveLength(13)
+      for (const tab of tabs) {
+        fireEvent.click(tab)
+        expect(tab.getAttribute('aria-selected')).toBe('true')
+        expect(screen.getAllByRole('heading', { level: 1 }).length).toBeGreaterThan(0)
+        for (const link of screen.queryAllByRole('link', { hidden: true })) {
+          const href = link.getAttribute('href')
+          if (href?.startsWith('#')) {
+            expect(document.getElementById(href.slice(1)), href).not.toBeNull()
+          }
+        }
+      }
+    },
+  )
+
   it('opens the C10 operational evidence in both languages', () => {
     const page = render(<DocumentationPage language="cs" t={translate} />)
 

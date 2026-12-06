@@ -6,6 +6,11 @@
       "title": "B. Refine the Architecture Drivers",
       "blocks": [
         {
+          "type": "note",
+          "variant": "info",
+          "content": "Historical C03/C04 architecture record: the findings below about missing locks describe the implementation at that stage. The current implementation locks the reservation during approval and the student during creation; concurrency is covered by ReservationApprovalPersistenceTests and ReservationCreationPersistenceTests. See C09 and SUBMISSION.md for current verification results and scope."
+        },
+        {
           "type": "paragraph",
           "content": "A driver is a requirement, constraint, or risk that influences architecture. It explains what the system must handle and why; it does not prescribe the technical solution. We selected four drivers from C02 and the C03A investigation."
         },

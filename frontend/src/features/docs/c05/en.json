@@ -254,7 +254,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Failure contract: validation and authorization errors occur before mutation. A technical failure after confirm() may alter the in-memory object but must leave no confirmed reservation or new history/notification in the database. This requires a call through Spring's transaction proxy with all writes participating in the same transaction. Direct unit-test calls do not prove rollback. Status codes here describe ApiException; HTTP filters or validation may reject requests earlier."
+          "content": "Failure contract: validation and authorization errors occur before mutation. A technical failure after confirm() may alter the in-memory object but must leave no confirmed reservation or new history/notification in the database. This requires a call through Spring's transaction proxy with all writes participating in the same transaction. Direct unit-test calls do not prove rollback. Status codes 400/401/403/404/409 here describe ApiException; HTTP filters or validation may reject requests earlier."
         },
         {
           "type": "paragraph",

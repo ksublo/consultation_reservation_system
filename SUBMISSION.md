@@ -1,5 +1,22 @@
 # Final project submission — Consultify
 
+## Working-tree review — 6 December 2026
+
+The review started at `8fbad1e` and includes uncommitted documentation corrections,
+the removal of the obsolete failed frontend log, a CI step that runs frontend
+tests, and two additional tests covering all documentation tabs and section links
+in Czech and English. Backend sources are unchanged. The clean backend rerun
+passed **57/57** against the isolated PostgreSQL database; the updated frontend
+passed **22/22**, typecheck, build and formatting. Lint has 0 errors and the same
+existing Fast Refresh warning. The saved 20-test frontend report and source
+hashes below describe the earlier verification snapshot, not these later edits.
+No new human validation or deployment smoke test was performed.
+
+An uncovered backend validation limitation remains: slot duration is converted
+to whole minutes before checking the allowed durations, so extra seconds can be
+accepted. The current suite does not cover that boundary. The C12 evidence gaps
+listed below also remain open.
+
 ## 1. Identification
 
 - **Project / domain:** Consultify — university consultation reservation system.

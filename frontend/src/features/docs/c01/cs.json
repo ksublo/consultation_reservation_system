@@ -83,7 +83,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Proč je relevantní: tento požadavek mění lifecycle rezervace, pravidla dostupnosti, oprávnění pedagoga, auditní historii i uživatelské rozhraní. V C01 šlo o budoucí změnu; v C02 byla přijata baseline v0.2 a dnes je realizována stavem PENDING a akcí schválení pedagoga."
+          "content": "Proč je relevantní: tento požadavek mění lifecycle rezervace, pravidla dostupnosti, oprávnění pedagoga, auditní historii i uživatelské rozhraní. V C01 šlo o budoucí změnu; v C02 byla přijata baseline v0.2 a dnes je realizována stavem PENDING a akcí schválení pedagoga do CONFIRMED."
         }
       ]
     },

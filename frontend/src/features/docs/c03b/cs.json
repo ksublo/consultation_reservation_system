@@ -6,6 +6,11 @@
       "title": "B. Zpřesnění architektonických driverů",
       "blocks": [
         {
+          "type": "note",
+          "variant": "info",
+          "content": "Historický architektonický záznam C03/C04: níže uvedené nálezy o chybějícím zamykání popisují tehdejší stav. Aktuální implementace zamyká rezervaci při schválení a studenta při vytváření žádosti; souběh ověřují ReservationApprovalPersistenceTests a ReservationCreationPersistenceTests. Aktuální výsledky a rozsah ověření jsou v C09 a SUBMISSION.md."
+        },
+        {
           "type": "paragraph",
           "content": "Driver je požadavek, omezení nebo riziko, které ovlivňuje návrh architektury. Driver popisuje, co systém musí zvládnout a proč; sám o sobě ještě neurčuje technické řešení. Z C02 a části C03A jsme vybrali čtyři drivery."
         },
