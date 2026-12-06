@@ -1,0 +1,59 @@
+
+> consultation-reservation-frontend@0.0.1 test
+> vitest run
+
+
+ RUN  v5.0.3 /home/netopus/Desktop/uni/consultation_reservation_system/frontend
+
+
+ Test Files  6 passed (6)
+      Tests  20 passed (20)
+   Start at  14:59:55
+   Duration  2.39s (environment 49%, tests 28%, transform 11%, import 11%)
+
+
+> consultation-reservation-frontend@0.0.1 typecheck
+> tsc --noEmit
+
+
+> consultation-reservation-frontend@0.0.1 build
+> vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 76 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                   0.49 kB │ gzip:   0.30 kB
+dist/assets/c05-approval-sequence-BbA41fWT.svg                    6.23 kB │ gzip:   1.56 kB
+dist/assets/c03b-create-reservation-sequence-en-DiqF1d-a.svg      7.34 kB │ gzip:   1.98 kB
+dist/assets/c03b-create-reservation-sequence-CwUtztk_.svg         7.38 kB │ gzip:   2.14 kB
+dist/assets/c05-reservation-lifecycle-FiiT9ODu.svg               11.40 kB │ gzip:   2.84 kB
+dist/assets/c03b-context-use-cases-Cx3la_Pe.png                 102.27 kB
+dist/assets/c02-reservation-state-DAEgmiWu.png                  155.48 kB
+dist/assets/c02-use-cases-BdKGueuc.png                          230.10 kB
+dist/assets/c03b-create-reservation-class-Dov4iYeH.png          333.50 kB
+dist/assets/c03b-domain-model-BC3FchUw.png                      493.96 kB
+dist/assets/c03b-create-reservation-sequence-Djy6_C9e.png       515.20 kB
+dist/assets/consultation-reservations-wordmark-ClCCqVbU.png     604.15 kB
+dist/assets/c03b-runtime-deployment-ecIBIoWg.png                779.76 kB
+dist/assets/c02-activity-diagram-WcYtbQlg.png                   960.26 kB
+dist/assets/c03b-static-architecture-DfS8cjXg.png             1,283.67 kB
+dist/assets/c03b-approval-sequence-De5JpYG1.png               2,066.20 kB
+dist/assets/index-CPbeqAHP.css                                  127.89 kB │ gzip:  15.76 kB
+dist/assets/index-D-v4YJ5l.js                                   306.78 kB │ gzip:  90.90 kB
+dist/assets/DocumentationPage-BXytQicN.js                       416.86 kB │ gzip: 126.10 kB
+
+✓ built in 459ms
+
+> consultation-reservation-frontend@0.0.1 lint
+> eslint .
+
+
+/home/netopus/Desktop/uni/consultation_reservation_system/frontend/src/components/HistoryPeriodFilter.tsx
+  34:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+✖ 1 problem (0 errors, 1 warning)
+
+Checking formatting...
+All matched files use Prettier code style!

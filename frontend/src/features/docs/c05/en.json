@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "content": "We design teacher approval of a reservation in ReservationService.approve, within the reservation management responsibility from C03. The operation changes a pending request to confirmed and records its history and a student notification."
+          "content": "We design teacher approval of a reservation in ReservationService.approve, within the reservation management responsibility from C03. The operation changes a pending request to confirmed and records its history and a student notification. This is the historical C05 design; the C08 extension in docs/architecture-and-decisions.md specifies current behavior. Approval now uses findByIdForUpdate and commits automatic cancellation before returning 409 at the three-hour cutoff."
         },
         {
           "type": "table",

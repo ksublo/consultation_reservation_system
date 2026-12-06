@@ -11,12 +11,12 @@
         },
         {
           "type": "paragraph",
-          "content": "From the project root, run docker compose up --build. See README.md and DOCKER.md. Frontend commands are in frontend/package.json; on Windows, backend tests can be run with backend/mvnw.cmd test."
+          "content": "Start with docker compose up --build from the repository root. Backend tests: bash backend/mvnw -f backend/pom.xml test; Windows: backend\\mvnw.cmd -f backend/pom.xml test. Use the isolated PostgreSQL setup in DOCKER.md, Backend verification."
         },
         {
           "type": "note",
           "variant": "warning",
-          "content": "The checked-out baseline was main@0a58dd7086dc1cb7546b3cad1bc3af92d3c2b892. This index and the FINAL section follow that revision; replace the revision with the actual final commit before packaging and ensure the ZIP contains that same revision."
+          "content": "Submission baseline: fix/pre-submission-review@36f618694b727c01bdbb4c77317f6413eb49a575 plus the documentation/evidence changes listed in SUBMISSION.md. Application fixes are committed."
         }
       ]
     },
@@ -121,7 +121,7 @@
             ],
             [
               "Detailed design",
-              "docs/architecture-and-decisions.md: C05 Detailed Design, OP-05 / REQ-05."
+              "docs/architecture-and-decisions.md: C05 Detailed Design, OP-05 / REQ-05. Historical C05 baseline, superseded by C08 for locking and late approval."
             ],
             [
               "Implementation",
@@ -133,7 +133,7 @@
             ],
             [
               "Executed results",
-              "docs/C09_release_candidate.md: backend 50/50 and Compose on commit dab241327841908d39a442b909f3b79cf977727e (5 Dec 2026); frontend checks and audit have their own stated revisions."
+              "docs/C09_release_candidate.md, Submission verification — 6 December 2026: fresh backend 57/57 on unchanged backend sources of 36f6186; saved reports in docs/evidence/submission-verification-2026-12-06/. Earlier Compose and audit runs remain historical."
             ],
             [
               "Change, validation and operations",
@@ -143,7 +143,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Limitations: C12 is one local session with one participant. He selected OFFLINE instead of the planned ONLINE mode; the deviation is documented. Only method B was executed; methods A, C and D remain plans. This result does not establish general accessibility or long-term usability."
+          "content": "Limitations: C12 is one local session with one participant. He selected OFFLINE instead of the planned ONLINE mode; the deviation is documented. Only method B was executed; methods A, C and D remain plans. This result does not establish general accessibility or long-term usability. OFFLINE was selected although C11-B required ONLINE. No prior protocol amendment is evidenced, so the ONLINE condition was unmet. Understanding of PENDING was observed only in this OFFLINE flow. Moderator-reported readback; original SQL output is missing. Recovery query: docs/evidence/C12_readback.sql. The local lookup on 6 Dec returned 0 rows; that does not disprove a session in another environment."
         }
       ]
     },
@@ -249,7 +249,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Release decision: CONDITIONAL for the current working tree. The historical READY status in C09 applies only to its identified commit. Frontend checks, isolated Compose/runtime smoke checks and the complete backend suite (57/57) passed on the current working tree; the final revision can be identified after it is committed."
+          "content": "Release decision: CONDITIONAL for the current working tree (the identified source baseline plus documented evidence corrections). See SUBMISSION.md and docs/C09_release_candidate.md for fresh verification and exact version scope. C12 still lacks the original session build identity and SQL output; the ONLINE condition was unmet. Historical runs are not new test results."
         }
       ]
     }

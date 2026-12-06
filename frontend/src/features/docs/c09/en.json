@@ -24,18 +24,18 @@
             ["Baseline", "main@99210f0; Flyway V14 before the change."],
             [
               "Candidate",
-              "Historical C09 candidate: main@69d9c2ab6696d70a5ea0eaeef593e22983961058. The current working tree contains later security fixes and has no final commit yet."
+              "Submission baseline: fix/pre-submission-review@36f618694b727c01bdbb4c77317f6413eb49a575 plus the documentation/evidence changes listed in SUBMISSION.md. Application fixes are committed."
             ],
             [
               "Decision",
-              "The historical candidate on the identified SHA was READY for its evaluated scope. Subsequent fixes passed the complete backend suite (57/57), frontend checks and isolated Compose/runtime checks on the current working tree. The decision remains CONDITIONAL until this verified working tree is committed and identified as the final revision."
+              "CONDITIONAL. See SUBMISSION.md and docs/C09_release_candidate.md for fresh verification and exact version scope. C12 still lacks the original session build identity and SQL output; the ONLINE condition was unmet. Historical runs are not new test results. The 5 Dec 57/57 backend and Compose runs remain historical records without an exact tested SHA."
             ]
           ]
         },
         {
           "type": "note",
           "variant": "warning",
-          "content": "Historical C09 verification is tied to its identified commits; the historical READY record does not cover later fixes. On the current working tree, all frontend tests passed 20/20, typecheck and build passed, and lint had 0 errors with 1 pre-existing warning. The complete backend suite passed 57/57 (Java 21.0.12, isolated PostgreSQL 17.11, Flyway V16). An isolated Compose/runtime smoke test checked migrations, slot creation, a PENDING student request and notification access controls. The decision remains CONDITIONAL until this verified working tree is committed and identified as the final revision."
+          "content": "CONDITIONAL. See SUBMISSION.md and docs/C09_release_candidate.md for fresh verification and exact version scope. C12 still lacks the original session build identity and SQL output; the ONLINE condition was unmet. Historical runs are not new test results. The 5 Dec 57/57 backend and Compose runs remain historical records without an exact tested SHA."
         }
       ]
     },

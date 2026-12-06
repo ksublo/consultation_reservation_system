@@ -11,12 +11,12 @@
         },
         {
           "type": "paragraph",
-          "content": "Spuštění z kořene projektu: docker compose up --build. Další kroky jsou v README.md a DOCKER.md. Frontendové příkazy jsou ve frontend/package.json; backendové testy lze spustit příkazem backend/mvnw.cmd test ve Windows."
+          "content": "Spuštění z kořene: docker compose up --build. Backendové testy: bash backend/mvnw -f backend/pom.xml test; Windows: backend\\mvnw.cmd -f backend/pom.xml test. Izolovaná PostgreSQL je popsána v DOCKER.md, Backend verification."
         },
         {
           "type": "note",
           "variant": "warning",
-          "content": "Výchozí kontrolovaná revize byla main@0a58dd7086dc1cb7546b3cad1bc3af92d3c2b892. Tento index a sekce FINAL následují po ní; před zabalením nahraďte identifikaci revize skutečným finálním commitem a ověřte, že ZIP obsahuje tutéž revizi."
+          "content": "Baseline odevzdání: fix/pre-submission-review@36f618694b727c01bdbb4c77317f6413eb49a575 plus změny dokumentace/evidence uvedené v SUBMISSION.md. Opravy aplikace jsou commitnuté."
         }
       ]
     },
@@ -121,7 +121,7 @@
             ],
             [
               "Detailní návrh",
-              "docs/architecture-and-decisions.md: C05 Detailed Design, OP-05 / REQ-05."
+              "docs/architecture-and-decisions.md: C05 Detailed Design, OP-05 / REQ-05. Historická baseline C05, doplněná C08 pro zámky a pozdní schválení."
             ],
             [
               "Implementace",
@@ -133,7 +133,7 @@
             ],
             [
               "Provedené výsledky",
-              "docs/C09_release_candidate.md: backend 50/50 a Compose na commitu dab241327841908d39a442b909f3b79cf977727e (5. 12. 2026); frontend kontroly a audit mají vlastní uvedené revize."
+              "docs/C09_release_candidate.md, Submission verification — 6 December 2026: nový backendový běh 57/57 nad nezměněným backendem 36f6186; uložené výsledky v docs/evidence/submission-verification-2026-12-06/. Starší Compose a audit zůstávají historické."
             ],
             [
               "Validace a provoz",
@@ -143,7 +143,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Omezení: C12 představuje jedno lokální sezení s jedním účastníkem. Účastník vybral OFFLINE místo plánovaného ONLINE režimu; odchylka je zaznamenaná. Provedena byla pouze metoda B, metody A, C a D z C11 zůstávají plány. Výsledek neprokazuje obecnou přístupnost ani dlouhodobou použitelnost."
+          "content": "Omezení: C12 představuje jedno lokální sezení s jedním účastníkem. Účastník vybral OFFLINE místo plánovaného ONLINE režimu; odchylka je zaznamenaná. Provedena byla pouze metoda B, metody A, C a D z C11 zůstávají plány. Výsledek neprokazuje obecnou přístupnost ani dlouhodobou použitelnost. Byl zvolen OFFLINE, ačkoli C11-B vyžadoval ONLINE. Předchozí změna protokolu není doložena, podmínka ONLINE tedy nebyla splněna. Porozumění PENDING bylo pozorováno pouze v tomto OFFLINE průchodu. Readback uvádí moderátor; původní SQL výstup chybí. Dotaz: docs/evidence/C12_readback.sql. Lokální kontrola 6. 12. vrátila 0 řádků; tím nevyvrací sezení v jiném prostředí."
         }
       ]
     },
@@ -249,7 +249,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Release rozhodnutí: CONDITIONAL pro aktuální pracovní strom. Historické READY v C09 platí jen pro tam uvedený commit. Frontendové kontroly, izolovaný Compose/runtime smoke test a kompletní backendová sada 57/57 prošly na aktuálním pracovním stromu; finální revizi lze určit po jeho commitnutí."
+          "content": "Release rozhodnutí: CONDITIONAL pro aktuální pracovní strom (identifikovaná zdrojová baseline plus popsané opravy evidence). Nové ověření a přesný rozsah revize jsou v SUBMISSION.md a docs/C09_release_candidate.md. C12 stále nemá identifikaci původního buildu a SQL výstup; podmínka ONLINE nebyla splněna. Historické běhy nejsou nové výsledky."
         }
       ]
     }

@@ -24,18 +24,18 @@
             ["Baseline", "main@99210f0; před změnou Flyway V14."],
             [
               "Kandidát",
-              "Historický C09 kandidát: main@69d9c2ab6696d70a5ea0eaeef593e22983961058. Aktuální pracovní strom obsahuje následné bezpečnostní opravy a dosud nemá finální commit."
+              "Baseline odevzdání: fix/pre-submission-review@36f618694b727c01bdbb4c77317f6413eb49a575 plus změny dokumentace/evidence uvedené v SUBMISSION.md. Opravy aplikace jsou commitnuté."
             ],
             [
               "Rozhodnutí",
-              "Historický kandidát na uvedeném SHA byl READY pro vyhodnocený rozsah. Následné opravy prošly kompletní backendovou sadou 57/57, frontendovými kontrolami a izolovanými Compose/runtime testy na aktuálním pracovním stromu. Rozhodnutí zůstává CONDITIONAL, dokud nebude ověřený pracovní strom commitnut a identifikován jako konečná revize."
+              "CONDITIONAL. Nové ověření a přesný rozsah revize jsou v SUBMISSION.md a docs/C09_release_candidate.md. C12 stále nemá identifikaci původního buildu a SQL výstup; podmínka ONLINE nebyla splněna. Historické běhy nejsou nové výsledky. Backendový běh 57/57 a Compose z 5. 12. jsou historické záznamy bez přesného testovaného SHA."
             ]
           ]
         },
         {
           "type": "note",
           "variant": "warning",
-          "content": "Historické ověření C09 je vázáno na uvedené commity a READY záznam se na pozdější opravy nevztahuje. Na aktuálním pracovním stromu prošly frontendové testy 20/20, typecheck, build a kompletní backendová sada 57/57 (Java 21.0.12, izolovaná PostgreSQL 17.11, Flyway V16); lint má 0 chyb a jedno dříve existující varování. Izolovaný Compose/runtime smoke ověřil migrace, tvorbu termínu, rezervaci PENDING a ochranu notifikací. Rozhodnutí zůstává CONDITIONAL, dokud nebude ověřený pracovní strom commitnut a identifikován jako konečná revize."
+          "content": "CONDITIONAL. Nové ověření a přesný rozsah revize jsou v SUBMISSION.md a docs/C09_release_candidate.md. C12 stále nemá identifikaci původního buildu a SQL výstup; podmínka ONLINE nebyla splněna. Historické běhy nejsou nové výsledky. Backendový běh 57/57 a Compose z 5. 12. jsou historické záznamy bez přesného testovaného SHA."
         }
       ]
     },

@@ -8,7 +8,7 @@ Tento záznam zachycuje provedení **metody B — strukturovaného rozhovoru a p
 - **Validační otázka:** Co student očekává pod pojmem „rezervováno“ a chápe při použití aplikace, že odeslaná žádost čeká na schválení učitelem?
 - **Proč tato metoda:** Rozhovor zjišťuje, co účastník považuje za potvrzenou konzultaci; praktická sonda ověřuje, zda po odeslání žádosti správně rozpozná stav čekající na učitele.
 - **Protokol:** `docs/C11_validation_plan.md`, oddíl B.
-- **Změny protokolu:** V sobotu byl vybrán nejbližší volný termín na pondělí 7. 12. 2026. Účastník zvolil `OFFLINE` místo původně plánovaného `ONLINE`; tato odchylka je v záznamu zachována.
+- **Odchylka od protokolu:** V sobotu byl vybrán nejbližší volný termín na pondělí 7. 12. 2026. Účastník zvolil `OFFLINE` místo předepsaného `ONLINE`. Předem schválená změna protokolu není doložena; podmínka režimu ONLINE tedy nebyla splněna. Pozorování porozumění stavu PENDING zůstává použitelné pouze v popsaném rozsahu. Původní protokol se zpětně nemění.
 
 ## 2. Účastník a podmínky
 
@@ -16,7 +16,7 @@ Tento záznam zachycuje provedení **metody B — strukturovaného rozhovoru a p
 |---|---|
 | Datum, čas a časové pásmo | 5. 12. 2026 (sobota); rezervace vytvořena v 18:33:10 Europe/Budapest. Přesný začátek sezení nebyl zaznamenán. |
 | Commit záznamu C12 | [`38d32948951f013ced8a04fccd5a795b5465b519`](https://github.com/ksublo/consultation_reservation_system/commit/38d32948951f013ced8a04fccd5a795b5465b519), PR #78; commit byl vytvořen v 19:30 Europe/Budapest. |
-| Verze aplikace spuštěná během sezení | Podle potvrzení moderátorky proběhlo testování aplikace na commitu [`38d32948951f013ced8a04fccd5a795b5465b519`](https://github.com/ksublo/consultation_reservation_system/commit/38d32948951f013ced8a04fccd5a795b5465b519) z PR #78. |
+| Verze aplikace spuštěná během sezení | Neověřena. Dříve uvedený commit `38d32948951f013ced8a04fccd5a795b5465b519` vznikl až v 19:30, po rezervaci v 18:33. Jde o commit záznamu, nikoli doloženou identitu běžící aplikace. Pro doplnění je potřeba tehdejší checkout SHA a případný diff, nebo identifikace nasazeného buildu. Pozdější automatické testy tento údaj nenahrazují. |
 | Anonymní označení | P1; jméno se v tomto záznamu neuvádí. |
 | Role účastníka | Student. |
 | Vztah k cílovému uživateli | Cílový uživatel — student provádějící rezervaci konzultace. |
@@ -71,14 +71,14 @@ Read-only readback byl proveden po dokončení úkolu. Účastníkovi během úk
 | Uložená událost historie `CREATED` | Ověřena; ID události `c854a637-ed9f-415e-8962-b635c309bdcc`. |
 | Oznámení učiteli typu `RESERVATION_CREATED` | Ověřeno v databázi, adresátem je učitel Karel Černý; zpráva je uložená a dosud nepřečtená. |
 | ID testovací rezervace (jen ID, bez tokenů nebo osobních údajů) | `be754318-0d17-465b-8054-1e378ad69419`. |
-| Způsob a umístění důkazu — např. read-only SQL výpis | Read-only dotaz do běžné PostgreSQL databáze; výsledky rezervace, historie a oznámení ověřeny 5. 12. 2026. |
+| Způsob a umístění důkazu — např. read-only SQL výpis | Moderátor uvádí readback z 5. 12. 2026; původní SQL výstup není přiložen. Reprodukovatelný anonymizovaný dotaz a stav dostupnosti důkazu: `docs/evidence/C12_readback.sql`. Kontrola zdejší lokální databáze 6. 12. 2026 nenašla uvedené ID rezervace (0 řádků); nevyvrací tím záznam z jiného prostředí. Pro nezávislé ověření je potřeba výstup z původní databáze. |
 
 ## 6. Zjištění, rozhodnutí a omezení
 
 - **Co fungovalo podle záměru:** Podle moderátora účastník intuitivně našel volný termín, vyplnil údaje bez váhání a sám zkontroloval „Moje rezervace“. Po zmizení krátké zprávy našel žádost ve stavu „Čeká na schválení“.
-- **Co účastníkovi nebylo jasné nebo nefungovalo:** Moderátor nehlásí nejasnost ani chybu; účastníkovi nebyla poskytnuta pomoc. Účastníkovo shrnutí je zaznamenáno jako jazykově upravená parafráze, ne jako doslovný přepis.
+- **Co účastníkovi nebylo jasné nebo nefungovalo:** Moderátor nehlásí váhání ani poskytnutou pomoc. Přesto nebyla splněna podmínka ONLINE: uložený režim je dle záznamu OFFLINE. Příčina této odchylky není doložena. Účastníkovo shrnutí je parafráze, ne doslovný přepis.
 - **Jaké tvrzení výsledek podporuje nebo zpochybňuje:** Účastník samostatně dokončil žádost, rozpoznal stav čekající na učitele a očekává odpověď. Databáze potvrzuje jednu uloženou rezervaci `PENDING` v režimu `OFFLINE`, historii `CREATED` i nepřečtené oznámení učiteli.
-- **Rozhodnutí — ponechat, změnit nebo dále ověřit:** Ponechat současný postup a stav žádosti.
+- **Rozhodnutí — ponechat, změnit nebo dále ověřit:** Ponechat zjištění o porozumění čekajícímu stavu; podmínku ONLINE označit jako nesplněnou. Doplnit původní identifikaci běhu a SQL důkaz, pokud jsou dostupné. Nové ověření ONLINE provést jako samostatný datovaný běh, nikoli přepis tohoto sezení.
 - **Proč:** Účastník se bez pomoci dostal od výběru termínu k žádosti čekající na schválení, porozuměl jejímu stavu a readback potvrdil uložení i navazující záznamy. Testovaný režim byl `OFFLINE`.
 - **Omezení:** Jedno sezení s jedním účastníkem; výsledek potvrzuje průchod tímto scénářem a nelze jej zobecnit na všechny studenty ani na dlouhodobou použitelnost.
 
@@ -88,10 +88,9 @@ Interpretace nesmí zaměnit názor účastníka za technický důkaz ani techni
 
 - [x] Zúčastnil se člověk mimo tým, který aplikaci dosud neznal.
 - [x] Účastník souhlasil; v záznamu není jeho jméno ani zbytečné osobní údaje.
-- [x] Testovaná revize aplikace i commit záznamu C12 jsou uvedeny výše.
+- [ ] Testovaná revize aplikace je nezávisle doložena; známý je pouze commit záznamu C12.
 - [ ] Přesný začátek sezení, jazyk rozhraní, prohlížeč a zařízení nebyly zaznamenány; známé datum a čas vytvoření rezervace jsou uvedeny výše.
 - [x] Byly zachovány všechny čtyři připravené protokoly C11 A–D.
-- [x] Skutečný výsledek sondy byl ověřen vůči uloženému stavu.
+- [ ] Původní SQL důkaz je přiložen; zatím je k dispozici pouze shrnutí readbacku moderátorem.
 - [x] Odpovědi, pozorování, interpretace, rozhodnutí a omezení jsou od sebe rozlišené.
 - [ ] Výsledek C12 a odkazy na potřebnou evidenci jsou zahrnuty ve finálním ZIPu.
-

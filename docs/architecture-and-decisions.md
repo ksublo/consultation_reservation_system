@@ -209,6 +209,22 @@ Původní záznam výše zůstává historickým rozsahem rozhodnutí z 8. 10.; 
 
 ## C05 Detailed Design
 
+**Historical baseline and current design:** The C05 contract and diagrams below
+describe the historical C05 snapshot, not the complete current approval path.
+For the submitted implementation, read them together with the C08 extension
+below (`C08`, scheduler and approval guard) and the C07 verification in
+`evidence-and-evolution.md`. `ReservationService.get` now calls
+`ReservationRepository.findByIdForUpdate` with `PESSIMISTIC_WRITE` to serialize
+concurrent transitions. After identity, ownership and PENDING checks, approval
+requires `startsAt > now + 3 h`. At or after that cutoff it commits automatic
+cancellation, history and notification, then returns 409 through
+`noRollbackFor = ApiException.class`. Thus a late-approval 409 is deliberately
+not a no-write rejection. Other precondition failures leave state unchanged;
+technical persistence failures still roll back the transaction. The historical
+unlocked lookup and no-write failure diagram below are superseded in these
+respects. Current tests: `ReservationApprovalPersistenceTests` and
+`ReservationExpiryPersistenceTests`.
+
 ### 1. Vybraná jednotka a cíl návrhu
 
 Rozpracováváme **schválení rezervace pedagogem** v metodě `ReservationService.approve`. Tato jednotka patří do správy rezervací z C03. Jejím cílem je bezpečně změnit čekající žádost na potvrzenou a společně se změnou uložit historii a oznámení studentovi.

@@ -20,7 +20,7 @@
             ["Odkaz na protokol", "docs/C11_validation_plan.md, oddíl B"],
             [
               "Případné změny protokolu a důvod",
-              "Místo předem uvedeného online slotu účastník vybral nejbližší volný slot v pondělí a odeslal žádost v režimu OFFLINE. Tato odchylka je zaznamenána; rezervační tok byl proveden správně."
+              "Byl zvolen OFFLINE, ačkoli C11-B vyžadoval ONLINE. Předchozí změna protokolu není doložena, podmínka ONLINE tedy nebyla splněna. Porozumění PENDING bylo pozorováno pouze v tomto OFFLINE průchodu."
             ]
           ]
         }
@@ -44,7 +44,7 @@
             ],
             [
               "Verze aplikace spuštěná během sezení",
-              "Podle potvrzení moderátorky proběhlo testování aplikace na commitu 38d32948951f013ced8a04fccd5a795b5465b519 (PR #78)."
+              "Původní build sezení neověřen: commit 38d3294 z 19:30 zaznamenává sezení až po rezervaci v 18:33. Je potřeba původní checkout SHA a diff nebo identifikace nasazeného buildu. Nové automatické testy nedokládají historickou verzi."
             ],
             ["Anonymní kód a role účastníka", "P1 — student, cílový uživatel."],
             [
@@ -212,7 +212,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Po skončení úkolu byl proveden read-only readback v běžné PostgreSQL databázi. Potvrdil právě jednu odpovídající rezervaci, stav PENDING, režim OFFLINE, historii CREATED a uložené nepřečtené oznámení učiteli. Účastníkovi nebyla během úkolu ukázána databáze ani interní API."
+          "content": "Readback popisuje moderátor; původní SQL výstup není přiložen. Dotaz pro jeho získání je v docs/evidence/C12_readback.sql. Lokální kontrola 6. 12. nenašla uvedené ID rezervace (0 řádků); tím nevyvrací sezení v jiném prostředí. Nový výstup musí mít vlastní datum a nesmí být vydáván za původní důkaz."
         }
       ]
     },
@@ -234,7 +234,7 @@
             ],
             [
               "Rozhodnutí: ponechat, změnit nebo dále ověřit",
-              "Ponechat současný postup a stav žádosti."
+              "Ponechat pozorování o porozumění PENDING. Označit ONLINE jako nesplněné; doplnit původní identifikaci buildu sezení a SQL výstup, pokud jsou dostupné. Nové ověření ONLINE zaznamenat jako samostatné sezení."
             ],
             [
               "Důvod rozhodnutí",
@@ -242,7 +242,7 @@
             ],
             [
               "Omezení a co nelze zobecnit",
-              "Jedno sezení s jedním účastníkem; výsledek potvrzuje průchod tímto scénářem, nelze jej zobecnit na všechny studenty ani dlouhodobou použitelnost."
+              "Jedno sezení s jedním účastníkem; výsledek potvrzuje průchod tímto scénářem, nelze jej zobecnit na všechny studenty ani dlouhodobou použitelnost. Byl zvolen OFFLINE, ačkoli C11-B vyžadoval ONLINE. Předchozí změna protokolu není doložena, podmínka ONLINE tedy nebyla splněna. Porozumění PENDING bylo pozorováno pouze v tomto OFFLINE průchodu. Původní build sezení neověřen: commit 38d3294 z 19:30 zaznamenává sezení až po rezervaci v 18:33. Je potřeba původní checkout SHA a diff nebo identifikace nasazeného buildu. Nové automatické testy nedokládají historickou verzi."
             ]
           ]
         },
@@ -272,11 +272,14 @@
             ["Souhlas a anonymizace", "Splněno"],
             [
               "Testovaná revize aplikace a commit záznamu C12 uvedeny",
-              "Splněno — 38d32948951f013ced8a04fccd5a795b5465b519 (PR #78)"
+              "Neúplné — commit záznamu znám; build sezení neověřen"
             ],
             ["Přesný začátek, jazyk rozhraní, prohlížeč a zařízení zaznamenány", "Nezaznamenáno"],
             ["Protokoly C11 A–D zachovány", "Splněno"],
-            ["Readback skutečného uloženého stavu", "Splněno — běžná databáze"],
+            [
+              "Readback skutečného uloženého stavu",
+              "Uvádí moderátor; původní SQL výstup chybí. Viz docs/evidence/C12_readback.sql."
+            ],
             ["Odpovědi, pozorování a technické důkazy rozlišené", "Splněno"],
             ["C12 a důkazy přidány do finálního ZIPu", "Před odevzdáním"]
           ]

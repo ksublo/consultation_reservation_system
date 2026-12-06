@@ -1,6 +1,35 @@
 # C09 — Release candidate record
 
-## Post-review status — 5 December 2026
+## Submission verification — 6 December 2026
+
+Source baseline: `fix/pre-submission-review@36f618694b727c01bdbb4c77317f6413eb49a575`,
+plus the documentation/evidence changes listed in `SUBMISSION.md`. Application
+implementation and test sources are unchanged. The application fixes are
+already committed; references below to an uncommitted working tree describe
+the historical 5 December run only.
+
+A fresh Java 21.0.12 clean backend run passed **57 tests, 0 failures, 0 errors,
+0 skipped** on 6 December, using the separate `consultify-submission-check`
+PostgreSQL database on port 55439 and Flyway V16. The sandboxed attempt failed
+to initialize Mockito's instrumentation; the same suite outside that restriction
+passed. Commands and per-suite results are preserved in
+`docs/evidence/submission-verification-2026-12-06/`.
+
+After the documentation corrections, the frontend rerun passed **20/20 tests**,
+TypeScript checking, production build and formatting of all changed JSON
+documents. Lint returned **0 errors and 1 existing Fast Refresh warning** at
+`HistoryPeriodFilter.tsx:34`. Node 22.23.2 / npm 10.9.8 were used with existing
+installed dependencies. `frontend-checks.txt` contains the console output;
+the initial documentation-label assertion failure is separately retained and
+explained in the evidence README. No test assertions were weakened.
+
+Decision: **CONDITIONAL**. Automated verification does not establish the build
+used in the C12 human session or replace its missing original SQL output.
+C12's ONLINE criterion was unmet; no prior amendment is evidenced. The earlier
+Compose/runtime smoke and independent clean-checkout review remain historical
+evidence; they were not repeated as part of this backend rerun.
+
+## Historical post-review status — 5 December 2026
 
 The security and consistency fixes now in the working tree are newer than the evaluated commit `69d9c2ab6696d70a5ea0eaeef593e22983961058`. The READY decision and execution results below remain valid only for the identified historical revisions; they do not establish release readiness for these new changes. Current decision: **CONDITIONAL until the verified working tree is committed and that final revision is identified**. On this working tree, frontend tests passed 20/20 across all test files, typecheck and production build passed, and lint had 0 errors with 1 existing Fast Refresh warning. The complete backend suite passed **57/57** on 5 December 2026 in a Linux/Maven container using Java 21.0.12 and isolated PostgreSQL 17.11; Flyway applied all 16 migrations through V16. Backend `mvnw -DskipTests package` also compiled successfully. A fresh isolated Compose build/start passed: PostgreSQL became healthy, frontend returned HTTP 200, and the unauthenticated slots API returned 403. A runtime smoke check denied cross-teacher slot creation (403), created an owner slot and PENDING student request, and verified the teacher notification could neither be listed nor marked read by the student, even with a forged `userId` query. The temporary Compose project and database container are removed after verification. The current checks apply to this working tree; they must not be attributed to an uncommitted SHA.
 

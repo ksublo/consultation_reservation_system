@@ -41,10 +41,12 @@ Další frontendové příkazy: `npm run build`, `npm test`, `npm run lint`, `np
 Backend spusťte s nakonfigurovaným PostgreSQL připojením z `backend/`:
 
 ```sh
-./mvnw spring-boot:run --spring.profiles.active=local
+bash ./mvnw spring-boot:run -Dspring-boot.run.profiles=local
 ```
 
 Ve Windows použijte `mvnw.cmd`. Formátování zajišťuje Google Java Format (`mvn fmt:format`, `mvn fmt:check`).
+
+Backendové testy vyžadují Java 21 a PostgreSQL. Reprodukovatelný postup s izolovanou testovací databází je v [DOCKER.md — Backend verification](DOCKER.md#backend-verification).
 
 ## Dokumentace
 
