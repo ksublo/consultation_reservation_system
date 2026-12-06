@@ -209,6 +209,24 @@ Původní záznam výše zůstává historickým rozsahem rozhodnutí z 8. 10.; 
 
 ## C05 Detailed Design
 
+**Historická výchozí verze a aktuální návrh:** Níže uvedený kontrakt a diagramy
+zachycují historický stav C05, nikoli celý aktuální průběh schvalování.
+Pro odevzdávanou implementaci je nutné zohlednit také níže uvedené rozšíření C08
+(plánovač a časovou kontrolu při schválení) a ověření C07 v souboru
+`evidence-and-evolution.md`. Metoda `ReservationService.get` nyní volá
+`ReservationRepository.findByIdForUpdate` se zámkem `PESSIMISTIC_WRITE`, který
+zajišťuje postupné zpracování souběžných změn stavu téže rezervace. Po ověření
+identity, vlastnictví termínu a stavu PENDING schválení vyžaduje splnění podmínky
+`startsAt > now + 3 h`. Přesně na této hranici nebo později systém uloží
+automatické storno, historii a oznámení a následně vrátí 409. Nastavení
+`noRollbackFor = ApiException.class` zajistí, že se tyto změny nevrátí zpět.
+Odpověď 409 při pozdním schválení tedy záměrně zahrnuje změnu uloženého stavu.
+Nesplnění ostatních vstupních podmínek stav nemění; technické chyby při ukládání
+nadále vedou k vrácení celé transakce zpět. Historické načítání bez zámku
+a diagram odmítnutí bez zápisu uvedené níže jsou v těchto bodech nahrazeny
+aktuálním návrhem. Aktuální ověření pokrývají testy
+`ReservationApprovalPersistenceTests` a `ReservationExpiryPersistenceTests`.
+
 ### 1. Vybraná jednotka a cíl návrhu
 
 Rozpracováváme **schválení rezervace pedagogem** v metodě `ReservationService.approve`. Tato jednotka patří do správy rezervací z C03. Jejím cílem je bezpečně změnit čekající žádost na potvrzenou a společně se změnou uložit historii a oznámení studentovi.

@@ -19,23 +19,23 @@
             ],
             [
               "Tested source",
-              "Commit main@dab241327841908d39a442b909f3b79cf977727e (5 Dec 2026), clean working tree; C08 implementation is in 3a49a89, with the same source tree as a5cf9d9."
+              "Historical backend/Compose verification commit main@dab241327841908d39a442b909f3b79cf977727e (5 Dec 2026); frontend and audit checks were run on main@69d9c2ab6696d70a5ea0eaeef593e22983961058. C08 implementation is in 3a49a89, with the same source tree as a5cf9d9."
             ],
             ["Baseline", "main@99210f0; Flyway V14 before the change."],
             [
               "Candidate",
-              "Current candidate: main@dab241327841908d39a442b909f3b79cf977727e; package-lock.json was updated and checked on 5 Dec 2026."
+              "Submission baseline: fix/pre-submission-review@36f618694b727c01bdbb4c77317f6413eb49a575 plus the documentation/evidence changes listed in SUBMISSION.md. Application fixes are committed."
             ],
             [
               "Decision",
-              "READY for the evaluated C09 scope — the backend suite and Compose pass on the identified SHA, including concurrent scheduler coverage and cancellation-delay measurement. The team accepts log-based observation; dedicated operational alerts are not required for this release."
+              "CONDITIONAL. See SUBMISSION.md and docs/C09_release_candidate.md for fresh verification and exact version scope. C12 still lacks the original session build identity and SQL output; the ONLINE condition was unmet. Historical runs are not new test results. The 5 Dec 57/57 backend and Compose runs remain historical records without an exact tested SHA."
             ]
           ]
         },
         {
           "type": "note",
           "variant": "warning",
-          "content": "The TC-C08-02 baseline test completed on 22 Nov 2026, and creation and availability now use the same closed three-hour boundary. On 5 Dec 2026, the complete backend suite passed 50/50 and Docker Compose was built and started on commit dab241327841908d39a442b909f3b79cf977727e. Two-scheduler concurrency is covered by an integration test. The team accepts observing delay through logs and does not require dedicated operational alerts for this release. Decision: READY for the evaluated C09 scope."
+          "content": "CONDITIONAL. See SUBMISSION.md and docs/C09_release_candidate.md for fresh verification and exact version scope. C12 still lacks the original session build identity and SQL output; the ONLINE condition was unmet. Historical runs are not new test results. The 5 Dec 57/57 backend and Compose runs remain historical records without an exact tested SHA."
         }
       ]
     },

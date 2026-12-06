@@ -20,7 +20,7 @@
             ["Protocol reference", "docs/C11_validation_plan.md, section B"],
             [
               "Protocol amendments and rationale",
-              "The nearest available Monday slot was used during the Saturday session. The participant selected OFFLINE instead of the planned ONLINE mode; this deviation is recorded."
+              "OFFLINE was selected although C11-B required ONLINE. No prior protocol amendment is evidenced, so the ONLINE condition was unmet. Understanding of PENDING was observed only in this OFFLINE flow."
             ]
           ]
         }
@@ -36,16 +36,26 @@
           "rows": [
             [
               "Date, time and time zone",
-              "5 Dec 2026 (Saturday); reservation created at 18:33:10 Europe/Budapest; session start time is in the session evidence"
+              "5 Dec 2026 (Saturday); reservation created at 18:33:10 Europe/Budapest. The exact session start time was not recorded."
             ],
-            ["Tested commit/tag", "Recorded in the session evidence."],
+            [
+              "Commit recording C12",
+              "38d32948951f013ced8a04fccd5a795b5465b519 (PR #78), created 5 Dec 2026 at 19:30 Europe/Budapest."
+            ],
+            [
+              "Application version running during the session",
+              "Original session build unverified: the 19:30 commit 38d3294 records the session after the 18:33 booking. Supply the actual checkout SHA plus local diff or deployed build identity. New automated tests cannot establish the historical version."
+            ],
             ["Anonymous code and participant role", "P1 — student, target user."],
             [
               "Target user or proxy; previous experience",
               "Target user; unfamiliar with the application; usually arranges university consultations by email."
             ],
             ["Participant consent", "Yes, confirmed by the moderator."],
-            ["Interface language, browser and device", "Recorded in the session evidence."],
+            [
+              "Interface language, browser and device",
+              "The interface language, browser and device were not recorded."
+            ],
             [
               "Local environment and test data",
               "Application testing was performed locally; the database readback used PostgreSQL."
@@ -202,7 +212,7 @@
         },
         {
           "type": "paragraph",
-          "content": "After the task, a read-only readback was performed against the regular PostgreSQL database. It confirmed one matching reservation, status PENDING, mode OFFLINE, a CREATED history event and a stored unread teacher notification. The participant was not shown the database or internal API."
+          "content": "Moderator-reported readback; original SQL output is missing. Recovery query: docs/evidence/C12_readback.sql. The local lookup on 6 Dec returned 0 rows; that does not disprove a session in another environment."
         }
       ]
     },
@@ -224,7 +234,7 @@
             ],
             [
               "Decision: keep, change or investigate further",
-              "Keep the current flow and request status."
+              "Retain the observation about understanding PENDING. Mark ONLINE as unmet; obtain the original session build identity and SQL output if available. Any new ONLINE study must be recorded as a separate session."
             ],
             [
               "Rationale for the decision",
@@ -232,7 +242,7 @@
             ],
             [
               "Limitations and what cannot be generalized",
-              "One participant and one session; this validates this scenario only and cannot be generalized to all students or long-term usability."
+              "One participant and one session; this validates this scenario only and cannot be generalized to all students or long-term usability. OFFLINE was selected although C11-B required ONLINE. No prior protocol amendment is evidenced, so the ONLINE condition was unmet. Understanding of PENDING was observed only in this OFFLINE flow. Original session build unverified: the 19:30 commit 38d3294 records the session after the 18:33 booking. Supply the actual checkout SHA plus local diff or deployed build identity. New automated tests cannot establish the historical version."
             ]
           ]
         },
@@ -260,9 +270,16 @@
           "rows": [
             ["Participant outside the team and unfamiliar with the app", "Complete"],
             ["Consent and anonymization", "Complete"],
-            ["Tested version and session conditions recorded", "Complete — session evidence"],
+            [
+              "Tested application revision and C12 record commit included",
+              "Incomplete — documentation commit known; session build unverified"
+            ],
+            ["Exact start time, interface language, browser and device recorded", "Not recorded"],
             ["C11 protocols A–D preserved", "Complete"],
-            ["Readback of persisted state", "Complete — regular database"],
+            [
+              "Readback of persisted state",
+              "Reported by moderator; original SQL output missing. See docs/evidence/C12_readback.sql."
+            ],
             [
               "Participant responses separated from observations and technical evidence",
               "Complete"

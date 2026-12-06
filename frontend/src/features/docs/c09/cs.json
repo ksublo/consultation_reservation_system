@@ -19,23 +19,23 @@
             ],
             [
               "Testovaný zdroj",
-              "Commit main@dab241327841908d39a442b909f3b79cf977727e (5. 12. 2026), čistý pracovní strom; C08 implementace je v 3a49a89, shodná se zdrojovým stromem a5cf9d9."
+              "Historický backend/Compose ověřovací commit main@dab241327841908d39a442b909f3b79cf977727e (5. 12. 2026); frontend a audit byly ověřeny na main@69d9c2ab6696d70a5ea0eaeef593e22983961058. C08 implementace je v 3a49a89, shodná se zdrojovým stromem a5cf9d9."
             ],
             ["Baseline", "main@99210f0; před změnou Flyway V14."],
             [
               "Kandidát",
-              "Aktuální kandidát: main@dab241327841908d39a442b909f3b79cf977727e; package-lock.json aktualizován a ověřen 5. 12. 2026."
+              "Baseline odevzdání: fix/pre-submission-review@36f618694b727c01bdbb4c77317f6413eb49a575 plus změny dokumentace/evidence uvedené v SUBMISSION.md. Opravy aplikace jsou commitnuté."
             ],
             [
               "Rozhodnutí",
-              "READY pro ověřený rozsah C09 — backendová sada a Compose procházejí na uvedeném SHA, včetně souběžného testu schedulerů a měření zpoždění storna. Tým přijímá kontrolu logů; samostatné provozní alerty pro toto vydání nejsou požadované."
+              "CONDITIONAL. Nové ověření a přesný rozsah revize jsou v SUBMISSION.md a docs/C09_release_candidate.md. C12 stále nemá identifikaci původního buildu a SQL výstup; podmínka ONLINE nebyla splněna. Historické běhy nejsou nové výsledky. Backendový běh 57/57 a Compose z 5. 12. jsou historické záznamy bez přesného testovaného SHA."
             ]
           ]
         },
         {
           "type": "note",
           "variant": "warning",
-          "content": "TC-C08-02 baseline test byl 22. 11. 2026 dokončen a vytvoření i dostupnost nyní používají stejnou uzavřenou tříhodinovou hranici. Dne 5. 12. 2026 prošla celá backendová sada 50/50 a Docker Compose byl sestaven a spuštěn na commitu dab241327841908d39a442b909f3b79cf977727e. Souběh dvou schedulerů je integračně otestován. Tým přijímá sledování zpoždění přes logy a samostatné provozní alerty pro toto vydání nepožaduje. Rozhodnutí je READY pro ověřený rozsah C09."
+          "content": "CONDITIONAL. Nové ověření a přesný rozsah revize jsou v SUBMISSION.md a docs/C09_release_candidate.md. C12 stále nemá identifikaci původního buildu a SQL výstup; podmínka ONLINE nebyla splněna. Historické běhy nejsou nové výsledky. Backendový běh 57/57 a Compose z 5. 12. jsou historické záznamy bez přesného testovaného SHA."
         }
       ]
     },

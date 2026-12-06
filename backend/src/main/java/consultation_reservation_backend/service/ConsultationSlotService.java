@@ -3,6 +3,7 @@ package consultation_reservation_backend.service;
 import consultation_reservation_backend.api.*;
 import consultation_reservation_backend.domain.*;
 import consultation_reservation_backend.repository.ConsultationSlotRepository;
+import consultation_reservation_backend.security.AuthenticatedUser;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.LocalTime;
@@ -33,17 +34,23 @@ public class ConsultationSlotService {
     this.clock = clock;
   }
 
-  public SlotResponse create(CreateSlotRequest request) {
+  public SlotResponse create(CreateSlotRequest request, AuthenticatedUser actor) {
+    if (actor == null)
+      throw new ApiException(HttpStatus.UNAUTHORIZED, "Authentication is required.");
+    if (actor.activeRole() != UserRole.TEACHER)
+      throw new ApiException(HttpStatus.FORBIDDEN, "Only a teacher can create slots.");
+    if (!actor.id().equals(request.teacherId()))
+      throw new ApiException(HttpStatus.FORBIDDEN, "Teachers can create slots only for themselves.");
     if (!request.allowsOnline() && !request.allowsOffline())
       throw new ApiException(
           HttpStatus.BAD_REQUEST, "A slot must allow online or in-person consultations.");
     if (!request.endsAt().isAfter(request.startsAt()))
       throw new ApiException(HttpStatus.BAD_REQUEST, "Slot end must be after its start.");
-    if (!request.startsAt().isAfter(OffsetDateTime.now()))
+    if (!request.startsAt().isAfter(OffsetDateTime.now(clock)))
       throw new ApiException(HttpStatus.BAD_REQUEST, "A slot must start in the future.");
     validateDuration(request);
     validateWorkingHours(request);
-    AppUser teacher = users.get(request.teacherId());
+    AppUser teacher = users.get(actor.id());
     if (!teacher.hasRole(UserRole.TEACHER))
       throw new ApiException(HttpStatus.FORBIDDEN, "Only a teacher can create slots.");
     try {

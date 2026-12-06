@@ -4,28 +4,27 @@ import type { Language, TFunction } from '../../i18n'
 import { localeFor } from '../../i18n'
 import type { ConsultationSlot, Reservation, Session, Teacher, Toast } from '../../types/api'
 import { canCreateReservationAt } from './reservation-cutoff'
+import {
+  CONSULTATION_TIME_ZONE,
+  dateFromKey,
+  monthGridDays,
+  pragueDateKey,
+} from '../../utils/prague-time'
 
-const timeZone = 'Europe/Prague'
 const weekdays = {
   cs: ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'],
   en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
 }
-const slotDateKey = (value: string) =>
-  new Intl.DateTimeFormat('sv-SE', { timeZone }).format(new Date(value))
+const slotDateKey = (value: string) => pragueDateKey(new Date(value))
 const dateKey = (date: Date) =>
-  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+  `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}-${String(date.getUTCDate()).padStart(2, '0')}`
 const monthFor = (key: string) => {
   const [year, month] = key.split('-').map(Number)
-  return new Date(year, month - 1, 1)
+  return dateFromKey(`${year}-${String(month).padStart(2, '0')}-01`)
 }
-function calendarDays(month: Date): Date[] {
-  const start = new Date(month.getFullYear(), month.getMonth(), 1)
-  start.setDate(start.getDate() - ((start.getDay() + 6) % 7))
-  return Array.from({ length: 42 }, (_, index) => {
-    const day = new Date(start)
-    day.setDate(start.getDate() + index)
-    return day
-  })
+const dateKeyForMonth = (date: Date, offset: number) => {
+  const month = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + offset, 1, 12))
+  return dateKey(month)
 }
 const normalizeSearchText = (value: string) =>
   value
@@ -36,7 +35,7 @@ const normalizeSearchText = (value: string) =>
 
 function academicYearStartYear(value: Date) {
   const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone,
+    timeZone: CONSULTATION_TIME_ZONE,
     year: 'numeric',
     month: 'numeric',
   }).formatToParts(value)
@@ -62,16 +61,26 @@ export default function BookingPage({
 }: BookingPageProps) {
   const locale = localeFor(language)
   const timeFormatter = useMemo(
-    () => new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone }),
+    () =>
+      new Intl.DateTimeFormat(locale, {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: CONSULTATION_TIME_ZONE,
+      }),
     [locale],
   )
   const dateFormatter = useMemo(
     () =>
-      new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone }),
+      new Intl.DateTimeFormat(locale, {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        timeZone: CONSULTATION_TIME_ZONE,
+      }),
     [locale],
   )
   const monthFormatter = useMemo(
-    () => new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }),
+    () => new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }),
     [locale],
   )
   const [slots, setSlots] = useState<ConsultationSlot[]>([])
@@ -80,7 +89,7 @@ export default function BookingPage({
   const [teacherId, setTeacherId] = useState('')
   const [teacherQuery, setTeacherQuery] = useState('')
   const [selectedDate, setSelectedDate] = useState('')
-  const [month, setMonth] = useState(new Date())
+  const [month, setMonth] = useState(() => monthFor(pragueDateKey(new Date())))
   const [slotId, setSlotId] = useState('')
   const [reasonTitle, setReasonTitle] = useState('')
   const [reasonDescription, setReasonDescription] = useState('')
@@ -457,11 +466,7 @@ export default function BookingPage({
               <div className="calendar-header">
                 <button
                   type="button"
-                  onClick={() =>
-                    setMonth(
-                      (current) => new Date(current.getFullYear(), current.getMonth() - 1, 1),
-                    )
-                  }
+                  onClick={() => setMonth((current) => dateFromKey(dateKeyForMonth(current, -1)))}
                   aria-label={t('previousMonth')}
                 >
                   ‹
@@ -469,11 +474,7 @@ export default function BookingPage({
                 <strong>{monthFormatter.format(month)}</strong>
                 <button
                   type="button"
-                  onClick={() =>
-                    setMonth(
-                      (current) => new Date(current.getFullYear(), current.getMonth() + 1, 1),
-                    )
-                  }
+                  onClick={() => setMonth((current) => dateFromKey(dateKeyForMonth(current, 1)))}
                   aria-label={t('nextMonth')}
                 >
                   ›
@@ -485,10 +486,10 @@ export default function BookingPage({
                 ))}
               </div>
               <div className="calendar-grid">
-                {calendarDays(month).map((day) => {
+                {monthGridDays(month).map((day) => {
                   const key = dateKey(day)
-                  const otherMonth = day.getMonth() !== month.getMonth()
-                  const weekend = day.getDay() === 0 || day.getDay() === 6
+                  const otherMonth = day.getUTCMonth() !== month.getUTCMonth()
+                  const weekend = day.getUTCDay() === 0 || day.getUTCDay() === 6
                   const available = availableDays.has(key)
                   const occupied = teacherSlotDays.has(key) && !available
                   const selected = selectedDate === key
@@ -503,7 +504,7 @@ export default function BookingPage({
                       }}
                       className={`calendar-day ${available && !otherMonth ? 'available' : ''} ${occupied && !otherMonth ? 'occupied' : ''} ${selected ? 'selected' : ''} ${otherMonth ? 'other-month' : ''} ${weekend && !otherMonth ? 'weekend' : ''}`}
                     >
-                      <span>{day.getDate()}</span>
+                      <span>{day.getUTCDate()}</span>
                     </button>
                   )
                 })}
@@ -514,9 +515,7 @@ export default function BookingPage({
             <div className="section-title">
               <div className="slot-heading">
                 <h2>{t('availableSlots')}</h2>
-                <p>
-                  {selectedDate ? dateFormatter.format(new Date(`${selectedDate}T12:00:00`)) : ''}
-                </p>
+                <p>{selectedDate ? dateFormatter.format(dateFromKey(selectedDate)) : ''}</p>
               </div>
               <span className="count">
                 {freeVisibleSlots.length} {t('free')}

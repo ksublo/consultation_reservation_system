@@ -27,6 +27,7 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
       WEBAUTHN_RP_ID: localhost
       WEBAUTHN_ORIGIN: http://localhost:5173
+      APP_DEMO_ACCOUNTS_ENABLED: "true"
     depends_on:
       database:
         condition: service_healthy

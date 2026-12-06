@@ -56,7 +56,7 @@ export default function App() {
   async function loadNotifications(currentSession = session) {
     if (!currentSession) return
     try {
-      setNotifications(await api.getNotifications(currentSession.token, currentSession.userId))
+      setNotifications(await api.getNotifications(currentSession.token))
     } catch {
       setNotifications([])
     }
@@ -73,9 +73,7 @@ export default function App() {
   }, [toast])
   async function markNotificationRead(notificationId: string) {
     if (!session) return
-    await api
-      .markNotificationRead(session.token, session.userId, notificationId)
-      .catch(() => undefined)
+    await api.markNotificationRead(session.token, notificationId).catch(() => undefined)
     setNotifications((items) => items.filter((item) => item.id !== notificationId))
   }
   function setLanguage(nextLanguage: Language) {

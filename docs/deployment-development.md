@@ -52,7 +52,7 @@ Po prvním úspěšném nasazení zkopírujte veřejnou URL Render služby a vlo
 
 ## Samostatná databáze a demonstrační data
 
-Flyway v Supabase vytvoří také tabulky pro passkeys. Přihlásit se lze passkey nebo přímo loginem a heslem. Každý demo účet si může passkey založit pomocí demo hesla `password`; passkey tak zůstává pohodlnou možností, zatímco přihlášení heslem funguje i v nepodporovaném prohlížeči nebo zařízení.
+Flyway vytvoří také tabulky pro passkeys a označí předseedované účty jako demo účty. Demo účty lze použít jen v lokálním Compose / `local` profilu, kde je `APP_DEMO_ACCOUNTS_ENABLED=true`. Výchozí hodnota v ostatních prostředích je `false`, takže známé demo heslo neumožní přihlášení ani založení passkey. Tuto volbu nezapínejte ve veřejně dostupném nasazení.
 
 ## Omezení bezplatných plánů
 

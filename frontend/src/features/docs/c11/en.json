@@ -8,7 +8,7 @@
         {
           "type": "note",
           "variant": "info",
-          "content": "PREPARED / NOT RUN means: C11 preparation is complete; the C12 study has not been conducted. The assignment requires completed A–D protocols but explicitly leaves actual results empty. Concrete tasks, questions, cards, criteria and checks are prepared below. NOT RUN applies only to future observations, timings, quotations and results; it does not mean the plan is missing."
+          "content": "The C11 plan is prepared; method B was executed and is recorded in C12. The blank records for A, C and D remain NOT RUN. They are retained as protocols and do not mean the method B session did not occur."
         },
         {
           "type": "paragraph",
@@ -437,18 +437,18 @@
               "done": true
             },
             {
-              "label": "Instructor-selected C12 method recorded — NOT RUN",
-              "done": false
+              "label": "Selected method B and its result are recorded in C12",
+              "done": true
             },
             {
-              "label": "Participant observations and actual readbacks — NOT RUN",
-              "done": false
+              "label": "Methods A, C and D remain unexecuted — NOT RUN",
+              "done": true
             }
           ]
         },
         {
           "type": "paragraph",
-          "content": "The completed checks review the **plan**, not the product-validation result. The final two items intentionally remain open for C12. The full participant cards, SQL readbacks and blank forms are in `docs/C11_validation_plan.md`."
+          "content": "The checks review plan completeness and its link to the executed method B. That method's record and readback are in C12; the blank A, C and D protocols remain NOT RUN."
         }
       ]
     }

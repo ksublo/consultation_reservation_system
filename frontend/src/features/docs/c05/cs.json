@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "content": "Rozpracováváme schválení rezervace pedagogem v metodě ReservationService.approve. Tato jednotka patří do správy rezervací z C03. Jejím cílem je bezpečně změnit čekající žádost na potvrzenou a společně se změnou uložit historii a oznámení studentovi."
+          "content": "Rozpracováváme schválení rezervace pedagogem v metodě ReservationService.approve. Tato jednotka patří do správy rezervací z C03. Jejím cílem je bezpečně změnit čekající žádost na potvrzenou a společně se změnou uložit historii a oznámení studentovi. Historický návrh C05; aktuální chování doplňuje C08 v docs/architecture-and-decisions.md. Schválení používá findByIdForUpdate a na tříhodinové hranici uloží automatické storno před vrácením 409."
         },
         {
           "type": "table",

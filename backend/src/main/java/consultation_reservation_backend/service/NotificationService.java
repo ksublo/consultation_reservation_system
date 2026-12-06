@@ -1,9 +1,12 @@
 package consultation_reservation_backend.service;
 
 import consultation_reservation_backend.api.NotificationResponse;
+import consultation_reservation_backend.api.ApiException;
 import consultation_reservation_backend.domain.*;
 import consultation_reservation_backend.repository.NotificationRepository;
+import consultation_reservation_backend.security.AuthenticatedUser;
 import java.util.*;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,14 +24,22 @@ public class NotificationService {
   }
 
   @Transactional(readOnly = true)
-  public List<NotificationResponse> list(UUID userId) {
-    return notifications.findByRecipientIdAndReadAtIsNullOrderByCreatedAtDesc(userId).stream()
+  public List<NotificationResponse> list(AuthenticatedUser actor) {
+    if (actor == null)
+      throw new ApiException(HttpStatus.UNAUTHORIZED, "Authentication is required.");
+    return notifications
+        .findByRecipientIdAndReadAtIsNullOrderByCreatedAtDesc(actor.id())
+        .stream()
         .map(NotificationResponse::from)
         .toList();
   }
 
   @Transactional
-  public void markRead(UUID userId, UUID notificationId) {
-    notifications.findByIdAndRecipientId(notificationId, userId).ifPresent(Notification::markRead);
+  public void markRead(AuthenticatedUser actor, UUID notificationId) {
+    if (actor == null)
+      throw new ApiException(HttpStatus.UNAUTHORIZED, "Authentication is required.");
+    notifications
+        .findByIdAndRecipientId(notificationId, actor.id())
+        .ifPresent(Notification::markRead);
   }
 }

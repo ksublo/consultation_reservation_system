@@ -1,0 +1,257 @@
+{
+  "title": "Závěrečné odevzdání · Consultify",
+  "sections": [
+    {
+      "id": "identification",
+      "title": "Identifikace a spuštění",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": "Consultify — rezervační systém konzultací na univerzitě. Tým: Fatima Tangatarova (tan0075), Kseniia Blokhina (blo0021). Repository: https://github.com/ksublo/consultation_reservation_system."
+        },
+        {
+          "type": "paragraph",
+          "content": "Spuštění z kořene: docker compose up --build. Backendové testy: bash backend/mvnw -f backend/pom.xml test; Windows: backend\\mvnw.cmd -f backend/pom.xml test. Izolovaná PostgreSQL je popsána v DOCKER.md, Backend verification."
+        },
+        {
+          "type": "note",
+          "variant": "warning",
+          "content": "Baseline odevzdání: fix/pre-submission-review@36f618694b727c01bdbb4c77317f6413eb49a575 plus změny dokumentace/evidence uvedené v SUBMISSION.md. Opravy aplikace jsou commitnuté."
+        }
+      ]
+    },
+    {
+      "id": "product-status",
+      "title": "Stav produktu",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Funkce",
+            "Specifikace",
+            "Návrh",
+            "Implementace",
+            "Ověření",
+            "Evidence / omezení"
+          ],
+          "rows": [
+            [
+              "Vytvoření rezervace",
+              "ANO",
+              "ANO",
+              "ANO",
+              "ANO",
+              "C02 OP-01 / REQ-01; ReservationService.create a testy backendu; C09 evidence."
+            ],
+            [
+              "Kontrola dostupnosti",
+              "ANO",
+              "ANO",
+              "ANO",
+              "ANO",
+              "C02 OP-02 / REQ-02; API dostupnosti, tříhodinová hranice a C08 testy."
+            ],
+            [
+              "Potvrzení rezervace",
+              "ANO",
+              "ANO",
+              "ANO",
+              "ANO",
+              "C02 OP-05 / REQ-05; schvaluje vlastník termínu, detaily níže."
+            ],
+            [
+              "Zrušení rezervace",
+              "ANO",
+              "ANO",
+              "ANO",
+              "ANO",
+              "C02 OP-04 / REQ-04; autorizace, stav, historie a persistence testy."
+            ],
+            [
+              "Schvalovací tok v0.2",
+              "ANO",
+              "ANO",
+              "ANO",
+              "ANO",
+              "Nová žádost je PENDING; potvrzení provede pedagog. C12 ověřil vytvoření žádosti, ne následné schválení."
+            ],
+            [
+              "Pravidla a invarianty",
+              "ANO",
+              "ANO",
+              "ANO",
+              "ANO v uvedeném rozsahu",
+              "Aktivní rezervace brání dvojí rezervaci; vlastník termínu schvaluje; expirace a hranice jsou v C08/C09 evidenci."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": "Výsledky testů jsou vázané na verze a data uvedené v docs/C09_release_candidate.md; nejsou automaticky výsledky nového finálního commitu."
+        }
+      ]
+    },
+    {
+      "id": "feature-evidence",
+      "title": "Dokončená funkcionalita: schválení žádosti pedagogem",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": "Student odešle žádost o konkrétní konzultační termín. Žádost čeká ve stavu PENDING a pedagog, který termín vlastní, ji může schválit změnou na CONFIRMED; server ověřuje identitu, oprávnění a platný stav a zaznamená změnu lifecycle."
+        },
+        {
+          "type": "table",
+          "headers": ["Část návaznosti", "Existující evidence a přesný lokátor"],
+          "rows": [
+            [
+              "Požadavky a scénáře",
+              "frontend/src/features/docs/c02/cs.json a en.json: c02-approve, c02-3 až c02-6, c02-8; docs/evidence-and-evolution.md, Evidence C02."
+            ],
+            [
+              "Use case, stav a pravidla",
+              "frontend/src/features/docs/c02/; docs/intent-and-change.md; docs/architecture-and-decisions.md, C05 Detailed Design."
+            ],
+            [
+              "Architektura a ADR",
+              "docs/architecture-and-decisions.md: C03 AS-IS a ADR-01 včetně návazné aktualizace z 2026-10-26."
+            ],
+            [
+              "Sekvenční a lifecycle diagram",
+              "docs/diagrams/c05-approval-sequence.svg a docs/diagrams/c05-reservation-lifecycle.dot."
+            ],
+            [
+              "Detailní návrh",
+              "docs/architecture-and-decisions.md: C05 Detailed Design, OP-05 / REQ-05. Historická baseline C05, doplněná C08 pro zámky a pozdní schválení."
+            ],
+            [
+              "Implementace",
+              "backend/src/main/java/consultation_reservation_backend/service/ReservationService.java, metoda approve; navazující doménové a notification/history služby ve stejném stromu."
+            ],
+            [
+              "Testy",
+              "backend/src/test/java/consultation_reservation_backend/ReservationApprovalDesignTests.java, ReservationApprovalPersistenceTests.java, ReservationAuthorizationTests.java, ReservationExpiryPersistenceTests.java."
+            ],
+            [
+              "Provedené výsledky",
+              "docs/C09_release_candidate.md, Submission verification — 6 December 2026: nový backendový běh 57/57 nad nezměněným backendem 36f6186; uložené výsledky v docs/evidence/submission-verification-2026-12-06/. Starší Compose a audit zůstávají historické."
+            ],
+            [
+              "Validace a provoz",
+              "docs/C11_validation_plan.md a docs/C12_validation_execution_template.md; C10 v docs/evidence-and-evolution.md."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": "Omezení: C12 představuje jedno lokální sezení s jedním účastníkem. Účastník vybral OFFLINE místo plánovaného ONLINE režimu; odchylka je zaznamenaná. Provedena byla pouze metoda B, metody A, C a D z C11 zůstávají plány. Výsledek neprokazuje obecnou přístupnost ani dlouhodobou použitelnost. Byl zvolen OFFLINE, ačkoli C11-B vyžadoval ONLINE. Předchozí změna protokolu není doložena, podmínka ONLINE tedy nebyla splněna. Porozumění PENDING bylo pozorováno pouze v tomto OFFLINE průchodu. Readback uvádí moderátor; původní SQL výstup chybí. Dotaz: docs/evidence/C12_readback.sql. Lokální kontrola 6. 12. vrátila 0 řádků; tím nevyvrací sezení v jiném prostředí."
+        }
+      ]
+    },
+    {
+      "id": "deliverables-index",
+      "title": "Index existujících výstupů C01–C12",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Část", "Existující dokumenty a evidence"],
+          "rows": [
+            [
+              "C01",
+              "docs/intent-and-change.md; docs/evidence-and-evolution.md, Engineering Spike; frontend/src/features/docs/c01/."
+            ],
+            [
+              "C02",
+              "frontend/src/features/docs/c02/; Evidence C02 v docs/evidence-and-evolution.md; historická baseline a v0.2."
+            ],
+            [
+              "C03–C04",
+              "docs/architecture-and-decisions.md: C03, ADR-01 a C03B L2 (quality/measurement); frontend C03A/C03B. C04 je zahrnuto v C03B, není samostatným reportem."
+            ],
+            [
+              "C05",
+              "docs/architecture-and-decisions.md, C05 Detailed Design; docs/evidence-and-evolution.md, C05 DD Verification Evidence; docs/diagrams/ a backendové testy."
+            ],
+            [
+              "C06",
+              "docs/C06_Assessment_consultation_reservation_system.md a frontend/src/features/docs/c06/. Hodnocení zůstává zachováno jako evidované."
+            ],
+            [
+              "C07 / CP1",
+              "docs/C07_Complete_Assignment.html; frontend C07; původní PDF v frontend/public/docs/c07/AC07_Technicka_obhajoba.pdf a CC07_Executive_project_status.pdf. Starší počty jsou historický snapshot."
+            ],
+            [
+              "C08",
+              "docs/intent-and-change.md, docs/architecture-and-decisions.md, docs/evidence-and-evolution.md a docs/evidence/C08_baseline_TC-C08-02_2026-11-22/; frontend C08."
+            ],
+            [
+              "C09",
+              "docs/C09_release_candidate.md a frontend C09; evidence je označena commitem a datem."
+            ],
+            [
+              "C10",
+              "C10 v docs/evidence-and-evolution.md, docs/C09_release_candidate.md a frontend C10."
+            ],
+            [
+              "C11",
+              "docs/C11_validation_plan.md a frontend C11; protokoly A–D jsou připravené, provedena byla jen metoda B."
+            ],
+            [
+              "C12",
+              "docs/C12_validation_execution_template.md a frontend C12: rozhovor, praktická sonda a read-only PostgreSQL readback."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pre-submission-fixes",
+      "title": "Úpravy před odevzdáním",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": "Při závěrečné kontrole byly nalezeny následující problémy a opraveny uvedeným způsobem."
+        },
+        {
+          "type": "table",
+          "headers": ["Nalezený problém", "Provedená oprava"],
+          "rows": [
+            [
+              "Přihlášený uživatel mohl vytvořit účet s rolí pedagoga.",
+              "Endpoint pro vytváření uživatelů byl odstraněn; zůstalo potřebné načítání seznamu pedagogů."
+            ],
+            [
+              "Termín bylo možné vytvořit pod identitou jiného pedagoga.",
+              "Vytvoření termínu nyní vyžaduje roli pedagoga a shodu ID s přihlášeným účtem."
+            ],
+            [
+              "Uživatel mohl načíst nebo označit jako přečtenou cizí notifikaci.",
+              "Načítání i označení notifikace se nyní řídí přihlášeným příjemcem."
+            ],
+            [
+              "Některé chyby API se zobrazovaly v nepřeloženém jazyce.",
+              "Známé chyby jsou lokalizované; neznámá chyba a nedostupný server zobrazí obecnou hlášku ve zvoleném jazyce."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "title": "Závěrečné technické zhodnocení",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "content": "Lze předvést výběr termínu a podání žádosti studentem, schválení pedagogem, autorizaci a ukládání lifecycle. Tvrzení podporují testy a commitově vymezená C09 evidence. C12 navíc zaznamenává, že jeden účastník samostatně podal lokální žádost a našel stav čekající na schválení; jde pouze o pozorování tohoto sezení."
+        },
+        {
+          "type": "paragraph",
+          "content": "Klíčové rozhodnutí ADR-01: identita aktéra pochází z ověřeného přihlášení a pravidla lifecycle jsou v backendové službě. To sjednocuje kontrolu vlastnictví a auditní historii, za cenu soustředění doménové logiky v této službě."
+        },
+        {
+          "type": "paragraph",
+          "content": "Release rozhodnutí: CONDITIONAL pro aktuální pracovní strom (identifikovaná zdrojová baseline plus popsané opravy evidence). Nové ověření a přesný rozsah revize jsou v SUBMISSION.md a docs/C09_release_candidate.md. C12 stále nemá identifikaci původního buildu a SQL výstup; podmínka ONLINE nebyla splněna. Historické běhy nejsou nové výsledky."
+        }
+      ]
+    }
+  ]
+}
