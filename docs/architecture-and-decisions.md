@@ -209,21 +209,23 @@ Původní záznam výše zůstává historickým rozsahem rozhodnutí z 8. 10.; 
 
 ## C05 Detailed Design
 
-**Historical baseline and current design:** The C05 contract and diagrams below
-describe the historical C05 snapshot, not the complete current approval path.
-For the submitted implementation, read them together with the C08 extension
-below (`C08`, scheduler and approval guard) and the C07 verification in
-`evidence-and-evolution.md`. `ReservationService.get` now calls
-`ReservationRepository.findByIdForUpdate` with `PESSIMISTIC_WRITE` to serialize
-concurrent transitions. After identity, ownership and PENDING checks, approval
-requires `startsAt > now + 3 h`. At or after that cutoff it commits automatic
-cancellation, history and notification, then returns 409 through
-`noRollbackFor = ApiException.class`. Thus a late-approval 409 is deliberately
-not a no-write rejection. Other precondition failures leave state unchanged;
-technical persistence failures still roll back the transaction. The historical
-unlocked lookup and no-write failure diagram below are superseded in these
-respects. Current tests: `ReservationApprovalPersistenceTests` and
-`ReservationExpiryPersistenceTests`.
+**Historická výchozí verze a aktuální návrh:** Níže uvedený kontrakt a diagramy
+zachycují historický stav C05, nikoli celý aktuální průběh schvalování.
+Pro odevzdávanou implementaci je nutné zohlednit také níže uvedené rozšíření C08
+(plánovač a časovou kontrolu při schválení) a ověření C07 v souboru
+`evidence-and-evolution.md`. Metoda `ReservationService.get` nyní volá
+`ReservationRepository.findByIdForUpdate` se zámkem `PESSIMISTIC_WRITE`, který
+zajišťuje postupné zpracování souběžných změn stavu téže rezervace. Po ověření
+identity, vlastnictví termínu a stavu PENDING schválení vyžaduje splnění podmínky
+`startsAt > now + 3 h`. Přesně na této hranici nebo později systém uloží
+automatické storno, historii a oznámení a následně vrátí 409. Nastavení
+`noRollbackFor = ApiException.class` zajistí, že se tyto změny nevrátí zpět.
+Odpověď 409 při pozdním schválení tedy záměrně zahrnuje změnu uloženého stavu.
+Nesplnění ostatních vstupních podmínek stav nemění; technické chyby při ukládání
+nadále vedou k vrácení celé transakce zpět. Historické načítání bez zámku
+a diagram odmítnutí bez zápisu uvedené níže jsou v těchto bodech nahrazeny
+aktuálním návrhem. Aktuální ověření pokrývají testy
+`ReservationApprovalPersistenceTests` a `ReservationExpiryPersistenceTests`.
 
 ### 1. Vybraná jednotka a cíl návrhu
 
