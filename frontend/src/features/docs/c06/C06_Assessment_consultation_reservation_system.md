@@ -145,7 +145,6 @@ Result: VERIFIED FINDING
 Pozn.: tým cestu uvádí v C03B G3/J jako „separate task“, ale nepopisuje, že obchází autentizovanou identitu.
 ```
 
-*(vyplníl hodnocený tým)*
 ## Owner disposition
 
 | Finding | ACCEPTED / REJECTED / DEFERRED | Reason/evidence | Action / no-change |

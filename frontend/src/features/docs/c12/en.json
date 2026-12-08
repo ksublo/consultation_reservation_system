@@ -44,7 +44,7 @@
             ],
             [
               "Application version running during the session",
-              "Original session build unverified: the 19:30 commit 38d3294 records the session after the 18:33 booking. Supply the actual checkout SHA plus local diff or deployed build identity. New automated tests cannot establish the historical version."
+              "According to the moderator, the application was tested at revision b9e1c782f4e82692d9c05fa397264e2aafdc11d3 (PR #78)."
             ],
             ["Anonymous code and participant role", "P1 — student, target user."],
             [
@@ -234,7 +234,7 @@
             ],
             [
               "Decision: keep, change or investigate further",
-              "Retain the observation about understanding PENDING. Mark ONLINE as unmet; obtain the original session build identity and SQL output if available. Any new ONLINE study must be recorded as a separate session."
+              "Retain the observation about understanding PENDING and the tested revision b9e1c782f4e82692d9c05fa397264e2aafdc11d3 reported by the moderator. Mark ONLINE as unmet; the original SQL output is missing. Any new ONLINE study must be recorded as a separate session."
             ],
             [
               "Rationale for the decision",
@@ -242,7 +242,7 @@
             ],
             [
               "Limitations and what cannot be generalized",
-              "One participant and one session; this validates this scenario only and cannot be generalized to all students or long-term usability. OFFLINE was selected although C11-B required ONLINE. No prior protocol amendment is evidenced, so the ONLINE condition was unmet. Understanding of PENDING was observed only in this OFFLINE flow. Original session build unverified: the 19:30 commit 38d3294 records the session after the 18:33 booking. Supply the actual checkout SHA plus local diff or deployed build identity. New automated tests cannot establish the historical version."
+              "One participant and one session; this validates this scenario only and cannot be generalized to all students or long-term usability. OFFLINE was selected although C11-B required ONLINE. No prior protocol amendment is evidenced, so the ONLINE condition was unmet. Understanding of PENDING was observed only in this OFFLINE flow. The tested revision b9e1c782f4e82692d9c05fa397264e2aafdc11d3 is recorded as reported by the moderator; the original SQL output is missing."
             ]
           ]
         },
@@ -272,7 +272,7 @@
             ["Consent and anonymization", "Complete"],
             [
               "Tested application revision and C12 record commit included",
-              "Incomplete — documentation commit known; session build unverified"
+              "Complete — tested revision b9e1c782f4e82692d9c05fa397264e2aafdc11d3 reported by the moderator; C12 record commit 38d32948951f013ced8a04fccd5a795b5465b519"
             ],
             ["Exact start time, interface language, browser and device recorded", "Not recorded"],
             ["C11 protocols A–D preserved", "Complete"],

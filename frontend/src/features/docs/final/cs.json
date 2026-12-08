@@ -143,7 +143,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Omezení: C12 představuje jedno lokální sezení s jedním účastníkem. Účastník vybral OFFLINE místo plánovaného ONLINE režimu; odchylka je zaznamenaná. Provedena byla pouze metoda B, metody A, C a D z C11 zůstávají plány. Výsledek neprokazuje obecnou přístupnost ani dlouhodobou použitelnost. Byl zvolen OFFLINE, ačkoli C11-B vyžadoval ONLINE. Předchozí změna protokolu není doložena, podmínka ONLINE tedy nebyla splněna. Porozumění PENDING bylo pozorováno pouze v tomto OFFLINE průchodu. Readback uvádí moderátor; původní SQL výstup chybí. Dotaz: docs/evidence/C12_readback.sql. Lokální kontrola 6. 12. vrátila 0 řádků; tím nevyvrací sezení v jiném prostředí."
+          "content": "Omezení: C12 představuje jedno lokální sezení s jedním účastníkem. Testovaná revize aplikace b9e1c782f4e82692d9c05fa397264e2aafdc11d3 je uvedena podle potvrzení moderátorky. Účastník vybral OFFLINE místo plánovaného ONLINE režimu; odchylka je zaznamenaná. Provedena byla pouze metoda B, metody A, C a D z C11 zůstávají plány. Výsledek neprokazuje obecnou přístupnost ani dlouhodobou použitelnost. Podmínka ONLINE nebyla splněna. Porozumění PENDING bylo pozorováno pouze v tomto OFFLINE průchodu. Readback uvádí moderátor; původní SQL výstup chybí. Dotaz: docs/evidence/C12_readback.sql. Lokální kontrola 6. 12. vrátila 0 řádků; tím nevyvrací sezení v jiném prostředí."
         }
       ]
     },
@@ -173,7 +173,7 @@
             ],
             [
               "C06",
-              "docs/C06_Assessment_consultation_reservation_system.md a frontend/src/features/docs/c06/. Hodnocení zůstává zachováno jako evidované."
+              "Původní hodnocení je v kořeni repozitáře: C06_Assessment_consultation_reservation_system.md. Vyplněné stanovisko týmu a tabulka oprav jsou v docs/C06_Assessment_consultation_reservation_system.md a frontend/src/features/docs/c06/."
             ],
             [
               "C07 / CP1",
@@ -249,7 +249,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Release rozhodnutí: CONDITIONAL pro aktuální pracovní strom (identifikovaná zdrojová baseline plus popsané opravy evidence). Nové ověření a přesný rozsah revize jsou v SUBMISSION.md a docs/C09_release_candidate.md. C12 stále nemá identifikaci původního buildu a SQL výstup; podmínka ONLINE nebyla splněna. Historické běhy nejsou nové výsledky."
+          "content": "Release rozhodnutí: CONDITIONAL pro aktuální pracovní strom (identifikovaná zdrojová baseline plus popsané opravy evidence). Nové ověření a přesný rozsah revize jsou v SUBMISSION.md a docs/C09_release_candidate.md. C12 uvádí testovanou revizi b9e1c782f4e82692d9c05fa397264e2aafdc11d3 podle potvrzení moderátorky; původní SQL výstup chybí a podmínka ONLINE nebyla splněna. Historické běhy nejsou nové výsledky."
         }
       ]
     }

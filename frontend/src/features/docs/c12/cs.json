@@ -44,7 +44,7 @@
             ],
             [
               "Verze aplikace spuštěná během sezení",
-              "Původní build sezení neověřen: commit 38d3294 z 19:30 zaznamenává sezení až po rezervaci v 18:33. Je potřeba původní checkout SHA a diff nebo identifikace nasazeného buildu. Nové automatické testy nedokládají historickou verzi."
+              "Podle potvrzení moderátorky proběhlo testování aplikace na revizi b9e1c782f4e82692d9c05fa397264e2aafdc11d3 (PR #78)."
             ],
             ["Anonymní kód a role účastníka", "P1 — student, cílový uživatel."],
             [
@@ -234,7 +234,7 @@
             ],
             [
               "Rozhodnutí: ponechat, změnit nebo dále ověřit",
-              "Ponechat pozorování o porozumění PENDING. Označit ONLINE jako nesplněné; doplnit původní identifikaci buildu sezení a SQL výstup, pokud jsou dostupné. Nové ověření ONLINE zaznamenat jako samostatné sezení."
+              "Ponechat pozorování o porozumění PENDING a testovanou revizi b9e1c782f4e82692d9c05fa397264e2aafdc11d3 uvedenou podle potvrzení moderátorky. Označit ONLINE jako nesplněné; původní SQL výstup chybí. Nové ověření ONLINE zaznamenat jako samostatné sezení."
             ],
             [
               "Důvod rozhodnutí",
@@ -242,7 +242,7 @@
             ],
             [
               "Omezení a co nelze zobecnit",
-              "Jedno sezení s jedním účastníkem; výsledek potvrzuje průchod tímto scénářem, nelze jej zobecnit na všechny studenty ani dlouhodobou použitelnost. Byl zvolen OFFLINE, ačkoli C11-B vyžadoval ONLINE. Předchozí změna protokolu není doložena, podmínka ONLINE tedy nebyla splněna. Porozumění PENDING bylo pozorováno pouze v tomto OFFLINE průchodu. Původní build sezení neověřen: commit 38d3294 z 19:30 zaznamenává sezení až po rezervaci v 18:33. Je potřeba původní checkout SHA a diff nebo identifikace nasazeného buildu. Nové automatické testy nedokládají historickou verzi."
+              "Jedno sezení s jedním účastníkem; výsledek potvrzuje průchod tímto scénářem, nelze jej zobecnit na všechny studenty ani dlouhodobou použitelnost. Byl zvolen OFFLINE, ačkoli C11-B vyžadoval ONLINE. Předchozí změna protokolu není doložena, podmínka ONLINE tedy nebyla splněna. Porozumění PENDING bylo pozorováno pouze v tomto OFFLINE průchodu. Testovaná revize b9e1c782f4e82692d9c05fa397264e2aafdc11d3 je uvedena podle potvrzení moderátorky; původní SQL výstup chybí."
             ]
           ]
         },
@@ -272,7 +272,7 @@
             ["Souhlas a anonymizace", "Splněno"],
             [
               "Testovaná revize aplikace a commit záznamu C12 uvedeny",
-              "Neúplné — commit záznamu znám; build sezení neověřen"
+              "Splněno — testovaná revize b9e1c782f4e82692d9c05fa397264e2aafdc11d3 uvedena podle potvrzení moderátorky; commit záznamu C12 je 38d32948951f013ced8a04fccd5a795b5465b519"
             ],
             ["Přesný začátek, jazyk rozhraní, prohlížeč a zařízení zaznamenány", "Nezaznamenáno"],
             ["Protokoly C11 A–D zachovány", "Splněno"],

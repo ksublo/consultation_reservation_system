@@ -58,6 +58,8 @@ Projektové podklady a rozhodnutí jsou v `docs/`; aplikační dokumentace je zo
 | [`docs/architecture-and-decisions.md`](docs/architecture-and-decisions.md) | Architektura, datový model a technická rozhodnutí včetně C08 |
 | [`docs/evidence-and-evolution.md`](docs/evidence-and-evolution.md)         | Testovací evidence, výsledky etap a omezení                  |
 | [`docs/deployment-development.md`](docs/deployment-development.md)         | Vývojové a nasazovací podklady                               |
+| [`C06_Assessment_consultation_reservation_system.md`](C06_Assessment_consultation_reservation_system.md) | Původní hodnocení C06 předané hodnotícím týmem |
+| [`docs/C06_Assessment_consultation_reservation_system.md`](docs/C06_Assessment_consultation_reservation_system.md) | Vyplněné stanovisko týmu a přehled oprav nálezů C06 |
 | [`docs/C11_validation_plan.md`](docs/C11_validation_plan.md)               | Plán čtyř metod validace C11; metoda B je provedena v C12   |
 | [`docs/C12_validation_execution_template.md`](docs/C12_validation_execution_template.md) | Výsledky rozhovoru, praktické sondy B a databázového readbacku |
 | [`docs/diagrams/`](docs/diagrams/)                                         | Zdrojové a vykreslené diagramy                               |
