@@ -72,6 +72,48 @@ function notificationStatusClass(type: string) {
   return 'neutral'
 }
 
+function notificationTitle(notification: Notification, t: TFunction) {
+  switch (notification.type) {
+    case 'RESERVATION_CREATED':
+      return t('notificationNewRequest')
+    case 'RESERVATION_APPROVED':
+      return t('notificationApproved')
+    case 'RESERVATION_CANCELLED':
+      return notification.cancelledByName
+        ? t('notificationCancelled')
+        : t('notificationAutoCancelled')
+    default:
+      return notification.title
+  }
+}
+
+function notificationMessage(notification: Notification, t: TFunction) {
+  let message: string
+  switch (notification.type) {
+    case 'RESERVATION_CREATED':
+      message = t('notificationRequestCreated').replace(
+        '{name}',
+        notification.studentName ?? t('student'),
+      )
+      break
+    case 'RESERVATION_APPROVED':
+      message = t('notificationRequestApproved').replace(
+        '{name}',
+        notification.teacherName ?? t('teacher'),
+      )
+      break
+    case 'RESERVATION_CANCELLED':
+      if (!notification.cancelledByName) return t('notificationRequestAutoCancelled')
+      message = t('notificationRequestCancelled').replace('{name}', notification.cancelledByName)
+      if (notification.cancellationNote?.trim())
+        message += ` ${t('notificationReason')}: ${notification.cancellationNote.trim()}`
+      break
+    default:
+      return notification.message
+  }
+  return message
+}
+
 function MenuIcon() {
   return (
     <span className="hamburger-icon" aria-hidden="true">
@@ -246,7 +288,7 @@ export default function Navigation({
               <button
                 className="icon-button notification-button"
                 type="button"
-                aria-label="Notifikace"
+                aria-label={t('notifications')}
                 onClick={openNotifications}
               >
                 <BellIcon />
@@ -268,7 +310,7 @@ export default function Navigation({
             <button
               className="icon-button mobile-notification-button"
               type="button"
-              aria-label="Notifikace"
+              aria-label={t('notifications')}
               onClick={openNotifications}
             >
               <BellIcon />
@@ -390,21 +432,21 @@ export default function Navigation({
               className="notification-modal"
               role="dialog"
               aria-modal="true"
-              aria-label="Notifikace"
+              aria-label={t('notifications')}
               onClick={(event) => event.stopPropagation()}
             >
               <div className="notification-modal-header">
-                <h2>Notifikace</h2>
+                <h2>{t('notifications')}</h2>
                 <button
                   type="button"
-                  aria-label="Zavřít"
+                  aria-label={t('closeNotifications')}
                   onClick={() => setNotificationsOpen(false)}
                 >
                   ×
                 </button>
               </div>
               {notifications.length === 0 ? (
-                <p className="notification-empty">Nemáte žádné notifikace.</p>
+                <p className="notification-empty">{t('notificationsEmpty')}</p>
               ) : (
                 <ul className="notification-list">
                   {notifications.map((notification) => (
@@ -420,8 +462,8 @@ export default function Navigation({
                       >
                         ×
                       </button>
-                      <strong>{notification.title}</strong>
-                      <span>{notification.message}</span>
+                      <strong>{notificationTitle(notification, t)}</strong>
+                      <span>{notificationMessage(notification, t)}</span>
                       {notificationSlot(notification, language) && (
                         <small>{notificationSlot(notification, language)}</small>
                       )}

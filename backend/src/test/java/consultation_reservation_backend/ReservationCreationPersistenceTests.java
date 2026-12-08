@@ -15,6 +15,9 @@ import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import javax.sql.DataSource;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -50,14 +53,9 @@ class ReservationCreationPersistenceTests {
 
   @DynamicPropertySource
   static void database(DynamicPropertyRegistry properties) {
-    properties.add(
-        "spring.datasource.url",
-        () ->
-            "jdbc:postgresql://localhost:5432/consultation_reservation?currentSchema="
-                + SCHEMA
-                + ",public");
-    properties.add("spring.datasource.username", () -> "consultation_reservation");
-    properties.add("spring.datasource.password", () -> "change-me");
+    properties.add("spring.datasource.url", () -> TestDatabase.url(SCHEMA));
+    properties.add("spring.datasource.username", TestDatabase::user);
+    properties.add("spring.datasource.password", TestDatabase::password);
     properties.add("spring.flyway.schemas", () -> SCHEMA);
     properties.add("spring.flyway.default-schema", () -> SCHEMA);
     properties.add("spring.jpa.properties.hibernate.default_schema", () -> SCHEMA);
@@ -158,6 +156,39 @@ class ReservationCreationPersistenceTests {
     assertFalse(availableIds.contains(exactBoundarySlotId));
     assertTrue(availableIds.contains(afterBoundarySlotId));
     assertEquals(ReservationStatus.PENDING, createAndGetStatus(afterBoundarySlotId));
+  }
+
+  @Test
+  void concurrentOverlappingRequestsByOneStudentAreSerialized() throws Exception {
+    var ready = new CountDownLatch(2);
+    var start = new CountDownLatch(1);
+    try (var executor = Executors.newFixedThreadPool(2)) {
+      var first =
+          executor.submit(
+              () -> concurrentCreate(blockedSlotId, ready, start));
+      var second =
+          executor.submit(
+              () -> concurrentCreate(overlappingSlotId, ready, start));
+      assertTrue(ready.await(5, TimeUnit.SECONDS));
+      start.countDown();
+
+      boolean firstCreated = first.get(10, TimeUnit.SECONDS);
+      boolean secondCreated = second.get(10, TimeUnit.SECONDS);
+      assertNotEquals(firstCreated, secondCreated);
+    }
+  }
+
+  private boolean concurrentCreate(UUID slotId, CountDownLatch ready, CountDownLatch start)
+      throws InterruptedException {
+    ready.countDown();
+    assertTrue(start.await(5, TimeUnit.SECONDS));
+    try {
+      create(slotId);
+      return true;
+    } catch (ApiException expectedConflict) {
+      assertEquals(409, expectedConflict.getStatus().value());
+      return false;
+    }
   }
 
   private ReservationStatus createAndGetStatus(UUID slotId) {

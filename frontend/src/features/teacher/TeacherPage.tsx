@@ -10,6 +10,13 @@ import HistoryPeriodFilter, {
 import type { Language, TFunction } from '../../i18n'
 import { localeFor } from '../../i18n'
 import type { ConsultationSlot, Reservation, Session, Toast } from '../../types/api'
+import {
+  CONSULTATION_TIME_ZONE,
+  dateFromKey,
+  monthGridDays,
+  pragueDateKey,
+  pragueDateTime,
+} from '../../utils/prague-time'
 
 type View = 'slots' | 'requests'
 
@@ -26,26 +33,14 @@ const weekdays = {
   en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
 }
 
-const key = (value: string) =>
-  new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Prague' }).format(new Date(value))
-
-const buildDays = (month: Date) => {
-  const start = new Date(month.getFullYear(), month.getMonth(), 1)
-  start.setDate(start.getDate() - ((start.getDay() + 6) % 7))
-
-  return Array.from({ length: 42 }, (_, index) => {
-    const day = new Date(start)
-    day.setDate(start.getDate() + index)
-    return day
-  })
-}
+const key = (value: string) => pragueDateKey(new Date(value))
 
 const localDateKey = (date: Date) =>
-  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+  `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}-${String(date.getUTCDate()).padStart(2, '0')}`
 
 const addDays = (date: Date, amount: number) => {
   const result = new Date(date)
-  result.setDate(result.getDate() + amount)
+  result.setUTCDate(result.getUTCDate() + amount)
   return result
 }
 
@@ -69,23 +64,28 @@ function generateSlotDrafts(
 ): SlotDraft[] {
   const [fromYear, fromMonth, fromDay] = dateFrom.split('-').map(Number)
   const [toYear, toMonth, toDay] = dateTo.split('-').map(Number)
-  const first = new Date(fromYear, fromMonth - 1, fromDay, 12)
-  const last = new Date(toYear, toMonth - 1, toDay, 12)
+  const first = dateFromKey(
+    `${fromYear}-${String(fromMonth).padStart(2, '0')}-${String(fromDay).padStart(2, '0')}`,
+  )
+  const last = dateFromKey(
+    `${toYear}-${String(toMonth).padStart(2, '0')}-${String(toDay).padStart(2, '0')}`,
+  )
   const [startHour, startMinute] = timeFrom.split(':').map(Number)
   const [endHour, endMinute] = timeTo.split(':').map(Number)
   const startOfWindow = startHour * 60 + startMinute
   const endOfWindow = endHour * 60 + endMinute
   const drafts: SlotDraft[] = []
 
-  for (const day = new Date(first); day <= last; day.setDate(day.getDate() + 1)) {
-    if (!daysOfWeek.includes(day.getDay())) continue
+  for (const day = new Date(first); day <= last; day.setUTCDate(day.getUTCDate() + 1)) {
+    if (!daysOfWeek.includes(day.getUTCDay())) continue
     for (
       let minute = startOfWindow;
       minute + durationMinutes <= endOfWindow;
       minute += durationMinutes + breakMinutes
     ) {
-      const startsAt = new Date(day)
-      startsAt.setHours(Math.floor(minute / 60), minute % 60, 0, 0)
+      const dateKey = localDateKey(day)
+      const time = `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`
+      const startsAt = pragueDateTime(dateKey, time)
       const endsAt = new Date(startsAt.getTime() + durationMinutes * 60_000)
       drafts.push({ startsAt: startsAt.toISOString(), endsAt: endsAt.toISOString() })
     }
@@ -107,7 +107,12 @@ const cancellationCutoffMs = 3 * 60 * 60 * 1000
 export default function TeacherPage({ session, onToast, view, language, t }: Props) {
   const locale = localeFor(language)
   const time = useMemo(
-    () => new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }),
+    () =>
+      new Intl.DateTimeFormat(locale, {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: CONSULTATION_TIME_ZONE,
+      }),
     [locale],
   )
   const dateFormatter = useMemo(
@@ -121,13 +126,15 @@ export default function TeacherPage({ session, onToast, view, language, t }: Pro
     [locale],
   )
   const monthFormatter = useMemo(
-    () => new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }),
+    () => new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }),
     [locale],
   )
   const [slots, setSlots] = useState<ConsultationSlot[]>([])
   const [requests, setRequests] = useState<Reservation[]>([])
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10))
-  const [month, setMonth] = useState(new Date())
+  const [date, setDate] = useState(() => pragueDateKey(new Date()))
+  const [month, setMonth] = useState(() =>
+    dateFromKey(pragueDateKey(new Date()).slice(0, 7) + '-01'),
+  )
   const [startTime, setStartTime] = useState('09:00')
   const [duration, setDuration] = useState('30')
   const [onlineAvailable, setOnlineAvailable] = useState(true)
@@ -135,8 +142,10 @@ export default function TeacherPage({ session, onToast, view, language, t }: Pro
   const [bulkOpen, setBulkOpen] = useState(false)
   const [bulkOnlineAvailable, setBulkOnlineAvailable] = useState(true)
   const [bulkOfflineAvailable, setBulkOfflineAvailable] = useState(true)
-  const [bulkDateFrom, setBulkDateFrom] = useState(localDateKey(new Date()))
-  const [bulkDateTo, setBulkDateTo] = useState(localDateKey(addDays(new Date(), 27)))
+  const [bulkDateFrom, setBulkDateFrom] = useState(() => pragueDateKey(new Date()))
+  const [bulkDateTo, setBulkDateTo] = useState(() =>
+    localDateKey(addDays(dateFromKey(pragueDateKey(new Date())), 27)),
+  )
   const [bulkDays, setBulkDays] = useState<number[]>([1, 3])
   const [bulkTimeFrom, setBulkTimeFrom] = useState('09:00')
   const [bulkTimeTo, setBulkTimeTo] = useState('12:00')
@@ -214,7 +223,7 @@ export default function TeacherPage({ session, onToast, view, language, t }: Pro
   async function add(event: FormEvent) {
     event.preventDefault()
     try {
-      const start = new Date(`${date}T${startTime}`).toISOString()
+      const start = pragueDateTime(date, startTime).toISOString()
       if (new Date(start).getTime() <= Date.now()) {
         onToast({ type: 'error', message: t('pastSlotCreateFailed') })
         return
@@ -223,7 +232,7 @@ export default function TeacherPage({ session, onToast, view, language, t }: Pro
       const [hours, minutes] = startTime.split(':').map(Number)
       const startsMinutes = hours * 60 + minutes
       const endsMinutes = startsMinutes + Number(duration)
-      const weekday = new Date(`${date}T12:00:00`).getDay()
+      const weekday = dateFromKey(date).getUTCDay()
 
       if (
         weekday === 0 ||
@@ -261,9 +270,7 @@ export default function TeacherPage({ session, onToast, view, language, t }: Pro
     )
       return []
     const rangeDays =
-      (new Date(`${bulkDateTo}T12:00:00`).getTime() -
-        new Date(`${bulkDateFrom}T12:00:00`).getTime()) /
-      86_400_000
+      (dateFromKey(bulkDateTo).getTime() - dateFromKey(bulkDateFrom).getTime()) / 86_400_000
     if (rangeDays < 0 || rangeDays > maxBulkRangeDays) return []
     return generateSlotDrafts(
       bulkDateFrom,
@@ -296,9 +303,7 @@ export default function TeacherPage({ session, onToast, view, language, t }: Pro
       return
     }
     const rangeDays =
-      (new Date(`${bulkDateTo}T12:00:00`).getTime() -
-        new Date(`${bulkDateFrom}T12:00:00`).getTime()) /
-      86_400_000
+      (dateFromKey(bulkDateTo).getTime() - dateFromKey(bulkDateFrom).getTime()) / 86_400_000
     if (rangeDays > maxBulkRangeDays) {
       setBulkError(t('bulkRangeTooLong'))
       return
@@ -584,7 +589,11 @@ export default function TeacherPage({ session, onToast, view, language, t }: Pro
             <div className="calendar-header">
               <button
                 type="button"
-                onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}
+                onClick={() =>
+                  setMonth(
+                    new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() - 1, 1, 12)),
+                  )
+                }
                 aria-label={t('previousMonth')}
               >
                 ‹
@@ -592,7 +601,11 @@ export default function TeacherPage({ session, onToast, view, language, t }: Pro
               <strong>{monthFormatter.format(month)}</strong>
               <button
                 type="button"
-                onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}
+                onClick={() =>
+                  setMonth(
+                    new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + 1, 1, 12)),
+                  )
+                }
                 aria-label={t('nextMonth')}
               >
                 ›
@@ -604,13 +617,13 @@ export default function TeacherPage({ session, onToast, view, language, t }: Pro
               ))}
             </div>
             <div className="calendar-grid">
-              {buildDays(month).map((day) => {
-                const dayKey = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(
+              {monthGridDays(month).map((day) => {
+                const dayKey = `${day.getUTCFullYear()}-${String(day.getUTCMonth() + 1).padStart(
                   2,
                   '0',
-                )}-${String(day.getDate()).padStart(2, '0')}`
-                const otherMonth = day.getMonth() !== month.getMonth()
-                const weekend = day.getDay() === 0 || day.getDay() === 6
+                )}-${String(day.getUTCDate()).padStart(2, '0')}`
+                const otherMonth = day.getUTCMonth() !== month.getUTCMonth()
+                const weekend = day.getUTCDay() === 0 || day.getUTCDay() === 6
                 const hasActiveSlot = slots.some(
                   (slot) => slot.status === 'ACTIVE' && key(slot.startsAt) === dayKey,
                 )
@@ -622,7 +635,7 @@ export default function TeacherPage({ session, onToast, view, language, t }: Pro
                     disabled={otherMonth || weekend}
                     onClick={() => setDate(dayKey)}
                   >
-                    {day.getDate()}
+                    {day.getUTCDate()}
                   </button>
                 )
               })}
@@ -645,7 +658,7 @@ export default function TeacherPage({ session, onToast, view, language, t }: Pro
               {t('bulkAddSlots')}
             </button>
           </div>
-          <p className="selected-slot-date">{dateFormatter.format(new Date(`${date}T12:00:00`))}</p>
+          <p className="selected-slot-date">{dateFormatter.format(dateFromKey(date))}</p>
           <div className="slot-list teacher-slots">
             {daySlots.map((slot) => {
               const occupied = requests.some(

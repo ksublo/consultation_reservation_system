@@ -47,6 +47,10 @@ export interface Notification {
   message: string
   startsAt: string | null
   endsAt: string | null
+  studentName: string | null
+  teacherName: string | null
+  cancelledByName: string | null
+  cancellationNote: string | null
   createdAt: string
   readAt: string | null
 }

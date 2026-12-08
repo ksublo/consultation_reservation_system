@@ -1,7 +1,10 @@
 package consultation_reservation_backend.api;
 
 import consultation_reservation_backend.service.NotificationService;
-import java.util.*;
+import consultation_reservation_backend.security.AuthenticatedUser;
+import java.util.List;
+import java.util.UUID;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -14,12 +17,13 @@ public class NotificationController {
   }
 
   @GetMapping
-  public List<NotificationResponse> list(@RequestParam UUID userId) {
-    return notifications.list(userId);
+  public List<NotificationResponse> list(@AuthenticationPrincipal AuthenticatedUser actor) {
+    return notifications.list(actor);
   }
 
   @PostMapping("/{notificationId}/read")
-  public void markRead(@PathVariable UUID notificationId, @RequestParam UUID userId) {
-    notifications.markRead(userId, notificationId);
+  public void markRead(
+      @PathVariable UUID notificationId, @AuthenticationPrincipal AuthenticatedUser actor) {
+    notifications.markRead(actor, notificationId);
   }
 }

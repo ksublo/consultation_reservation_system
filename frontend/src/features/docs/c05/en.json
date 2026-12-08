@@ -7,7 +7,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "content": "We design teacher approval of a reservation in ReservationService.approve, within the reservation management responsibility from C03. The operation changes a pending request to confirmed and records its history and a student notification."
+          "content": "We design teacher approval of a reservation in ReservationService.approve, within the reservation management responsibility from C03. The operation changes a pending request to confirmed and records its history and a student notification. This is the historical C05 design; the C08 extension in docs/architecture-and-decisions.md specifies current behavior. Approval now uses findByIdForUpdate and commits automatic cancellation before returning 409 at the three-hour cutoff."
         },
         {
           "type": "table",
@@ -254,7 +254,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Failure contract: validation and authorization errors occur before mutation. A technical failure after confirm() may alter the in-memory object but must leave no confirmed reservation or new history/notification in the database. This requires a call through Spring's transaction proxy with all writes participating in the same transaction. Direct unit-test calls do not prove rollback. Status codes here describe ApiException; HTTP filters or validation may reject requests earlier."
+          "content": "Failure contract: validation and authorization errors occur before mutation. A technical failure after confirm() may alter the in-memory object but must leave no confirmed reservation or new history/notification in the database. This requires a call through Spring's transaction proxy with all writes participating in the same transaction. Direct unit-test calls do not prove rollback. Status codes 400/401/403/404/409 here describe ApiException; HTTP filters or validation may reject requests earlier."
         },
         {
           "type": "paragraph",

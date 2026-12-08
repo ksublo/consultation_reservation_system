@@ -33,6 +33,9 @@ public class AppUser {
   private String passwordHash;
 
   @Column(nullable = false)
+  private boolean demoAccount;
+
+  @Column(nullable = false)
   private OffsetDateTime createdAt;
 
   @ManyToOne(fetch = FetchType.EAGER)
@@ -100,6 +103,10 @@ public class AppUser {
 
   public String getPasswordHash() {
     return passwordHash;
+  }
+
+  public boolean isDemoAccount() {
+    return demoAccount;
   }
 
   public Cabinet getCabinet() {

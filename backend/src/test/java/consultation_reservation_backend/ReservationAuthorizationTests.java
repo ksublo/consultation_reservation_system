@@ -71,6 +71,7 @@ class ReservationAuthorizationTests {
   private void login(AppUser user, UserRole role) {
     when(auth.authenticate(token)).thenReturn(new AuthenticatedUser(user.getId(), role));
     when(users.get(user.getId())).thenReturn(user);
+    when(users.getForUpdate(user.getId())).thenReturn(user);
   }
 
   private org.springframework.test.web.servlet.ResultActions request(String operation, String body)
@@ -140,6 +141,7 @@ class ReservationAuthorizationTests {
     var start = OffsetDateTime.now().plusDays(1);
     var slot = new ConsultationSlot(teacher, start, start.plusHours(1));
     when(slots.findById(slot.getId())).thenReturn(Optional.of(slot));
+    when(slots.findByIdForUpdate(slot.getId())).thenReturn(Optional.of(slot));
     when(reservations.findBySlotIdAndStatusIn(eq(slot.getId()), anyList()))
         .thenReturn(Optional.empty());
     when(reservations.countByStudentIdAndStatus(eq(student.getId()), any())).thenReturn(0L);
@@ -166,7 +168,7 @@ class ReservationAuthorizationTests {
     var historyEntry = org.mockito.ArgumentCaptor.forClass(ReservationHistory.class);
     verify(history).save(historyEntry.capture());
     assertSame(student, ReflectionTestUtils.getField(historyEntry.getValue(), "actor"));
-    verify(users).get(student.getId());
+    verify(users).getForUpdate(student.getId());
     verify(users, never()).get(outsider.getId());
   }
 
@@ -177,6 +179,7 @@ class ReservationAuthorizationTests {
     var start = OffsetDateTime.now().plusHours(2);
     var slot = new ConsultationSlot(teacher, start, start.plusHours(1));
     when(slots.findById(slot.getId())).thenReturn(Optional.of(slot));
+    when(slots.findByIdForUpdate(slot.getId())).thenReturn(Optional.of(slot));
 
     mvc.perform(
             post("/api/reservations")
@@ -198,6 +201,7 @@ class ReservationAuthorizationTests {
     login(student, UserRole.STUDENT);
     var slot = reservation.getSlot();
     when(slots.findById(slot.getId())).thenReturn(Optional.of(slot));
+    when(slots.findByIdForUpdate(slot.getId())).thenReturn(Optional.of(slot));
 
     mvc.perform(
             post("/api/slots/" + slot.getId() + "/cancel-with-reservation")
@@ -217,6 +221,7 @@ class ReservationAuthorizationTests {
     login(outsider, UserRole.TEACHER);
     var slot = reservation.getSlot();
     when(slots.findById(slot.getId())).thenReturn(Optional.of(slot));
+    when(slots.findByIdForUpdate(slot.getId())).thenReturn(Optional.of(slot));
 
     mvc.perform(
             post("/api/slots/" + slot.getId() + "/cancel")
@@ -236,6 +241,7 @@ class ReservationAuthorizationTests {
     login(teacher, UserRole.TEACHER);
     var slot = reservation.getSlot();
     when(slots.findById(slot.getId())).thenReturn(Optional.of(slot));
+    when(slots.findByIdForUpdate(slot.getId())).thenReturn(Optional.of(slot));
     when(reservations.findBySlotIdAndStatusIn(eq(slot.getId()), anyList()))
         .thenReturn(Optional.of(reservation));
 

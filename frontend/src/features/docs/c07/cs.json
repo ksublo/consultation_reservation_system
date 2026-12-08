@@ -143,13 +143,13 @@
               "3. Detailed design",
               "approve(): AuthenticatedUser + role TEACHER + vlastnictví + stav PENDING → CONFIRMED, history, notification. cancel(): autorizovaný student nebo vlastník slotu, cutoff, důvod, history, notification.",
               "C05 DD; ReservationService.approve(), cancel(), cancelSlotWithReservation().",
-              "Ukázat chybové větve 401/403/404/409 i úspěšnou cestu; neprezentovat souběžné schválení jako ověřené."
+              "Ukázat chybové větve 401/403/404/409 i úspěšnou cestu; souběžné schválení je doloženo novějšími PostgreSQL testy v C09."
             ],
             [
               "4. Verification",
               "Creation persistence, autorizace, approval persistence a cancellation persistence mají odpovídající automatické testovací třídy.",
               "ReservationCreationPersistenceTests; ReservationAuthorizationTests; ReservationApprovalPersistenceTests; ReservationCancellationPersistenceTests. Evidence-and-evolution.md zaznamenává historicky 31 testů dne 26. 10. 2026.",
-              "Aktuální C07 běh na commitu 31a22ad je doložen backendem proti PostgreSQL, frontend lint/typecheck/build a připojenými clean-start logy."
+              "Historický C07 běh na commitu 31a22ad je doložen 37 backendovými testy proti PostgreSQL; aktuální frontend a backend ověření jsou v C09."
             ],
             [
               "5. C06 engineering decision",
@@ -162,7 +162,7 @@
         {
           "type": "note",
           "variant": "info",
-          "content": "Reference v tabulce určují, co otevřít při review. Aktuální testovací výsledek musí odpovídat uvedenému commitu; 31 backendových testů je doloženo historicky k 26. 10. 2026."
+          "content": "Reference v tabulce určují, co otevřít při review. C07 výsledek je historický: 37 backendových testů je doloženo k 2. 11. 2026 na commitu 31a22ad. Aktuální souběžné schválení je ověřeno novějšími testy v C09."
         }
       ]
     },
